@@ -425,7 +425,7 @@ I am building my own.
             
             {/* Left Column: Big punchy headline + Author Portrait */}
             <div className="lg:col-span-6 flex flex-col">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-3">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
                 AUTOBIOGRAPHY &amp; MANIFESTO
               </span>
               <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight leading-tight mb-6">
@@ -443,7 +443,7 @@ I am building my own.
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060813] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-[10px] font-mono tracking-widest text-[#00a8ff] uppercase font-bold">FOUNDER &amp; BUILDER</p>
+                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">FOUNDER &amp; BUILDER</p>
                   <p className="text-xl font-display font-bold text-white uppercase">David Waihenya</p>
                   <p className="text-xs text-[#94a3b8]">BSc. Computer Science (First Class Honors) · University of Embu</p>
                 </div>
@@ -463,7 +463,7 @@ I am building my own.
             {/* Right Column: Prologue verbatim */}
             <div className="lg:col-span-6 space-y-6 font-sans text-base sm:text-lg text-[#d4d4d4] leading-relaxed pt-2">
               <div className="p-4 rounded-xl bg-[#090e1a] border border-[#1e293b] mb-4">
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#00a8ff]">
+                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff]">
                   PROLOGUE
                 </p>
                 <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white uppercase mt-1">
@@ -519,7 +519,7 @@ I am building my own.
             {/* Chapter 1 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 01
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -538,14 +538,14 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">Foundations &amp; Resilience</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">Foundations &amp; Resilience</span>
               </div>
             </div>
 
             {/* Chapter 2 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 02
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -564,14 +564,14 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">University of Embu · 2022</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">University of Embu · 2022</span>
               </div>
             </div>
 
             {/* Chapter 3 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 03
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -593,7 +593,7 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">Mozilla Challenge Winners</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">Mozilla Challenge Winners</span>
               </div>
             </div>
 
@@ -607,7 +607,7 @@ I am building my own.
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-widest block mb-2">
+            <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
               THE HARD ROAD
             </span>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight">
@@ -622,7 +622,7 @@ I am building my own.
               
               {/* Chapter 4 Card */}
               <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b]">
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 04
                 </span>
                 <h3 className="font-display font-bold text-2xl text-white uppercase mb-3">
@@ -638,7 +638,7 @@ I am building my own.
 
               {/* Chapter 5 Card */}
               <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b]">
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 05
                 </span>
                 <h3 className="font-display font-bold text-2xl text-white uppercase mb-3">
@@ -662,7 +662,7 @@ I am building my own.
             {/* Chapter 6 Featured Box */}
             <div className="lg:col-span-6 p-8 lg:p-10 rounded-2xl bg-gradient-to-br from-[#0c1424] via-[#090e1a] to-[#04060d] border border-[#00a8ff]/40 flex flex-col justify-between shadow-2xl">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 06
                 </span>
                 <h3 className="font-display font-extrabold text-3xl text-white uppercase mb-6 leading-tight">
@@ -680,7 +680,7 @@ I am building my own.
                     Many small businesses in Kenya spend hours answering the same questions, managing documents, following up with customers. What if software could take that work away?
                   </p>
                   <div className="p-4 rounded-xl bg-black/40 border border-white/10 my-4">
-                    <p className="text-xs font-mono text-[#00a8ff] uppercase mb-1">THE TURNING POINT QUESTION</p>
+                    <p className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-1">THE TURNING POINT QUESTION</p>
                     <p className="font-display font-bold text-white text-base sm:text-lg">
                       It was no longer: "How do I get a job?" <br />
                       It became: <span className="text-[#00a8ff]">"How can I create something valuable enough that people want to pay for it?"</span>
@@ -693,7 +693,7 @@ I am building my own.
               </div>
 
               <div className="pt-6 border-t border-[#1e293b] mt-6 flex items-center justify-between">
-                <span className="text-xs font-mono text-slate-400">Ventures Born: AI Solution Studio &amp; Davamos</span>
+                <span className="text-xs font-sans text-slate-400 font-medium">Ventures Born: AI Solution Studio &amp; Davamos</span>
                 <span className="text-xs font-bold text-[#00a8ff] uppercase">Applied AI</span>
               </div>
             </div>
@@ -712,7 +712,7 @@ I am building my own.
             {/* Chapter 7 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 07
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -731,14 +731,14 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">Research &amp; Mentorship</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">Research &amp; Mentorship</span>
               </div>
             </div>
 
             {/* Chapter 8 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 08
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -757,14 +757,14 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">BSc Computer Science</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">BSc Computer Science</span>
               </div>
             </div>
 
             {/* Chapter 9 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
                   CHAPTER 09
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -783,7 +783,7 @@ I am building my own.
                 </div>
               </div>
               <div className="pt-6 border-t border-[#1e293b] mt-6">
-                <span className="text-[11px] font-mono text-slate-500 uppercase">Execution &amp; Wealth</span>
+                <span className="text-xs font-sans text-slate-400 uppercase font-medium">Execution &amp; Wealth</span>
               </div>
             </div>
 
@@ -797,7 +797,7 @@ I am building my own.
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="p-8 lg:p-12 rounded-3xl bg-[#0a0f1d] border border-[#1e293b] max-w-4xl mx-auto shadow-2xl">
-            <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-widest block mb-3">
+            <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-3">
               CHAPTER 10 &amp; EPILOGUE
             </span>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight mb-6">
@@ -853,7 +853,7 @@ I am building my own.
       {/* 7. BLUE CTA CALLOUT BANNER */}
       <section className="w-full bg-[#0284c7] text-white py-20 lg:py-24 relative overflow-hidden">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10 text-center relative z-10">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-200 block mb-3">
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-sky-200 block mb-3">
             THE OFFICIAL ROADMAP BOOK
           </span>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight mb-4">
@@ -929,7 +929,7 @@ I am building my own.
                 </button>
 
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/90 to-transparent p-5 pt-8 pointer-events-none">
-                  <p className="text-[10px] font-mono tracking-widest text-[#00a8ff] uppercase font-bold">PERMANENT RECORD</p>
+                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">PERMANENT RECORD</p>
                   <p className="text-sm font-display font-bold text-white uppercase mt-0.5">BSc Computer Science · First Class Honors</p>
                   <p className="text-xs text-[#94a3b8]">University of Embu · Class of 2026</p>
                 </div>

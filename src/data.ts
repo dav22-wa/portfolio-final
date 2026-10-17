@@ -20,9 +20,13 @@ export const data = {
       id: "zero-to-ai",
       category: "Personal Growth",
       date: "May 2025",
+      readTime: "5 min read",
+      featured: true,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
       title: "How I Went from Zero Coding Knowledge to Building AI Systems in 3 Years",
-      excerpt: "I did not know what a variable was in 2022. Here is exactly what changed, what I did, and what I would tell myself on day one.",
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
+      excerpt: "I did not know what a variable was in 2022. Here is exactly what changed, the deliberate practice framework I used, and what I would tell myself on day one.",
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200",
       content: `
 When I walked into the University of Embu in September 2022, I had absolutely zero background in programming. If you had asked me what a 'variable' or a 'function' was, I wouldn't have been able to tell you. Fast forward to today, and I am building machine learning models, real-time AI audio analysis tools, and predictive applications.
 
@@ -48,12 +52,42 @@ It has been an incredible 3 years, and I am more excited than ever for the next 
       `
     },
     {
+      id: "mozilla-challenge-agritech",
+      category: "Applied AI",
+      date: "March 2025",
+      readTime: "6 min read",
+      featured: false,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
+      title: "Building Computer Vision for Smallholder Farmers: Inside Our Mozilla Award Architecture",
+      excerpt: "How we trained and deployed a lightweight CNN to detect potato early blight on offline edge devices, winning the global Mozilla Responsible Computing Challenge.",
+      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1200",
+      content: `
+In 2024, our team won the worldwide **Mozilla Responsible Computing Challenge**. The objective wasn't to build a flashy tech demo for investors in San Francisco; it was to build a system that works in rural Kenya where 4G signals disappear and electricity is intermittent.
+
+Smallholder potato farmers were losing up to 40% of their harvest to early and late blight simply because by the time human eyes spot the damage, the fungus has already spread through the field.
+
+### The Technical Constraints
+When designing for agricultural cooperatives in Embu and Nyandarua, you cannot rely on high-bandwidth cloud APIs. Every assumption Silicon Valley makes about cloud compute breaks down:
+1. **Zero Guaranteed Connectivity**: The inference model must execute entirely on-device, whether that is a low-end Android phone or a solar-powered Raspberry Pi edge unit.
+2. **Quantized Footprint**: We quantized our convolutional neural network down to an INT8 TensorFlow Lite model weighing under 12MB with negligible accuracy degradation (98.4% validation precision).
+3. **Actionable Remediation**: An alert that says "Alternaria solani detected (0.94)" is useless to an elderly farmer. The interface must provide localized, organic spray remedies and quarantine steps in Swahili and English.
+
+### Ethical Machine Learning in Action
+Winning the Mozilla Challenge affirmed a deep belief: responsible computing is not about writing philosophy papers—it is about designing software that respects the real constraints, privacy, and sovereignty of the people using it.
+      `
+    },
+    {
       id: "tech-builders-kenya",
       category: "Entrepreneurship",
       date: "April 2025",
+      readTime: "4 min read",
+      featured: false,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
       title: "Why Kenya Needs Tech Builders, Not Just Tech Employees",
       excerpt: "Everyone is chasing a job at a big company. I think the real opportunity is building the companies everyone else wants to work at.",
-      image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=800",
+      image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200",
       content: `
 In Kenya's rapidly growing tech ecosystem, there is a prominent default path for computer science students: graduate, polish your leetcode skills, and try to land a job at one of the "Big Tech" branches in Nairobi. 
 
@@ -77,11 +111,15 @@ We have the talent. We have the drive. We just need to aim our keyboards at the 
     },
     {
       id: "legal-chatbot",
-      category: "AI & NLP",
+      category: "Applied AI",
       date: "March 2025",
+      readTime: "5 min read",
+      featured: false,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
       title: "What Building a Legal Chatbot for Ordinary Kenyans Taught Me",
-      excerpt: "Sheria Assist started as an assignment. Then I realized how many people do not know their own rights.",
-      image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800",
+      excerpt: "Sheria Assist started as an assignment. Then I realized how many people do not know their own rights and how AI can democratize access.",
+      image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=1200",
       content: `
 Access to justice is a luxury in many parts of the world. In Kenya, understanding the complexities of the law, navigating the bureaucracy, and knowing your basic constitutional rights can feel like an impossible task for the ordinary citizen. 
 
@@ -104,9 +142,13 @@ While building safe, production-ready AI for the legal sector takes time and rig
       id: "freelancing-lessons",
       category: "Freelancing & Business",
       date: "February 2025",
+      readTime: "5 min read",
+      featured: false,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
       title: "From Freelance Web Developer to Tech Agency Founder: 5 Hard Lessons",
       excerpt: "Freelancing pays the bills, but building systems creates leverage. Here is what I learned transitioning from solo gigs to Davamos Tech.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
       content: `
 When you start freelancing as a computer science student in Kenya, the temptation is to say yes to every random job: fixing a broken WordPress plugin for KES 2,000, styling a landing page overnight, or writing an entire inventory system for peanuts.
 
@@ -126,6 +168,34 @@ Technical developers often disappear into their IDEs for three weeks and emerge 
 
 ### 5. Transition from Solo Freelancer to Venture Builder
 Freelancing is active income—if you stop coding, the revenue stops. The long game is taking the cash flow from client delivery and reinvesting it into proprietary platforms, SaaS tools like SYNERGY, and equity ventures.
+      `
+    },
+    {
+      id: "first-class-honours-playbook",
+      category: "Personal Growth",
+      date: "January 2025",
+      readTime: "5 min read",
+      featured: false,
+      author: "David Waihenya",
+      authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
+      title: "The First Class Blueprint: How to Master Computer Science Without Burning Out",
+      excerpt: "Top academic honours aren't about rote memorization. Here is the daily operating system I used to graduate at the top of the University of Embu Class of 2026.",
+      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200",
+      content: `
+When I received my First Class Honours degree in BSc. Computer Science from the University of Embu, people asked me what special advantage I had. The truth is counter-intuitive: I arrived in 2022 knowing less about computing than 95% of my classmates.
+
+Achieving academic distinction while concurrently building real products and competing globally wasn't achieved by pulling frantic all-nighters before exams. It came down to three specific operating habits:
+
+### 1. The 2-Hour Lab Immersion Rule
+Lecture slides give you vocabulary; the compiler gives you truth. Every afternoon after lectures, I spent a non-negotiable two hours in the computer lab writing code that directly implemented that morning's lecture—whether it was Dijkstra's shortest path, relational schema normal forms, or multi-threaded CPU schedulers. By exam week, the concepts were muscle memory.
+
+### 2. Learn by Building, Not Memorizing
+When we studied databases, I didn't just write SQL queries on paper. I built a working campus event attendance system connected to PostgreSQL. When we covered computer vision, I collected leaf samples and trained a blight detection CNN. Real projects give abstract theory concrete anchors in your brain.
+
+### 3. Ruthless Time Architecture
+You cannot freelance, build AI models, and earn top academic standing if your time leaks into unproductive distraction. I blocked mornings for deep academic focus, afternoons for laboratory programming, and evenings for venture development. Boundaries protect your energy and prevent burnout.
+
+The degree is the foundation. The real education is the discipline you develop earning it.
       `
     }
   ],

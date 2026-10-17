@@ -133,11 +133,6 @@ export function Footer({ onNavigate }: FooterProps) {
                     Testimonials
                   </button>
                 </li>
-                <li>
-                  <button onClick={() => handleLinkClick('brand')} className="hover:text-[#00a8ff] transition-colors cursor-pointer">
-                    Brand Identity Spec
-                  </button>
-                </li>
               </ul>
             </div>
 

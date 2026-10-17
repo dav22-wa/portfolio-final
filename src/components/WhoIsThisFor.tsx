@@ -99,7 +99,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                 className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 p-8 lg:p-10 flex flex-col justify-between transition-all duration-300 relative rounded-2xl shadow-xl group hover:-translate-y-1.5"
               >
                 {/* Visual Corner Tag */}
-                <div className="absolute top-6 right-6 text-[10px] font-mono font-bold tracking-widest uppercase py-1 px-2.5 rounded-md bg-[#131b2e] border border-[#1e293b] text-[#00a8ff]">
+                <div className="absolute top-6 right-6 text-xs font-sans font-bold tracking-wider uppercase py-1 px-2.5 rounded-md bg-[#131b2e] border border-[#1e293b] text-[#00a8ff]">
                   {card.badge}
                 </div>
 
@@ -178,7 +178,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                 <activeData.icon className="w-6 h-6" />
               </div>
 
-              <span className="text-[10px] font-mono text-[#00a8ff] uppercase font-bold tracking-widest block mb-1">
+              <span className="text-xs font-sans text-[#00a8ff] uppercase font-bold tracking-wider block mb-1">
                 {activeData.badge}
               </span>
               <h3 className="text-2xl font-display font-extrabold text-white uppercase mb-2">

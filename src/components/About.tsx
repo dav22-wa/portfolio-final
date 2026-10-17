@@ -27,7 +27,7 @@ export function About({ onNavigate }: AboutProps) {
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.7 }}
           >
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-4 font-sans">
               <Code2 className="w-4 h-4 text-[#00a8ff]" />
               <span>MY STORY · THE BUILDER'S JOURNEY</span>
             </div>
@@ -55,7 +55,7 @@ export function About({ onNavigate }: AboutProps) {
                 <Trophy className="w-5 h-5 text-[#e5b927] shrink-0" />
                 <div>
                   <p className="text-xs font-bold text-white uppercase">Mozilla Challenge Winner</p>
-                  <p className="text-[11px] text-[#94a3b8]">Global Award for Responsible Computing 2024</p>
+                  <p className="text-xs text-[#94a3b8]">Global Award for Responsible Computing 2024</p>
                 </div>
               </div>
 
@@ -63,7 +63,7 @@ export function About({ onNavigate }: AboutProps) {
                 <GraduationCap className="w-5 h-5 text-[#00a8ff] shrink-0" />
                 <div>
                   <p className="text-xs font-bold text-white uppercase">First Class Honours Graduate</p>
-                  <p className="text-[11px] text-[#94a3b8]">University of Embu · BSc Computer Science (2026)</p>
+                  <p className="text-xs text-[#94a3b8]">University of Embu · BSc Computer Science (2026)</p>
                 </div>
               </div>
             </div>
@@ -71,7 +71,7 @@ export function About({ onNavigate }: AboutProps) {
             <div className="flex flex-wrap gap-4">
               <button 
                 onClick={handleNavigateStory}
-                className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold tracking-wider hover:bg-white hover:text-black hover:shadow-[0_0_20px_rgba(0,168,255,0.4)] transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase inline-flex items-center gap-2"
               >
                 <span>READ MY FULL STORY</span>
                 <ArrowRight className="w-4 h-4" />
@@ -99,7 +99,7 @@ export function About({ onNavigate }: AboutProps) {
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/85 to-transparent p-6">
-                <p className="text-[10px] font-mono tracking-widest text-[#00a8ff] uppercase font-bold">EMBU, KENYA</p>
+                <p className="text-xs font-bold tracking-wider text-[#00a8ff] uppercase font-sans">EMBU, KENYA</p>
                 <p className="text-lg font-display font-extrabold text-white uppercase mt-0.5">Dave Waihenya</p>
                 <p className="text-xs text-[#94a3b8]">BSc. Computer Science First Class Honours · Class of 2026</p>
                 <blockquote className="mt-3 text-xs italic text-slate-300 border-l-2 border-[#00a8ff] pl-3">

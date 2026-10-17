@@ -92,7 +92,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
                     <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] group-hover:scale-105 transition-transform">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold tracking-widest text-[#00a8ff] bg-[#00a8ff]/10 px-3 py-1 rounded-full uppercase border border-[#00a8ff]/20">
+                    <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] bg-[#00a8ff]/10 px-3 py-1 rounded-full uppercase border border-[#00a8ff]/20">
                       {venture.status}
                     </span>
                   </div>
@@ -104,7 +104,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                     {venture.role}
                   </p>
-                  <p className="text-[11px] font-mono font-semibold text-[#00a8ff] mb-4">
+                  <p className="text-xs font-sans font-semibold text-[#00a8ff] mb-4">
                     {venture.tagline}
                   </p>
 
@@ -115,7 +115,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
                   {/* Tech stack */}
                   <div className="flex flex-wrap gap-1.5 mb-6">
                     {venture.stack.map(st => (
-                      <span key={st} className="text-[10px] font-mono font-medium text-slate-300 bg-[#131b2e] px-2.5 py-1 rounded-md border border-[#1e293b]">
+                      <span key={st} className="text-xs font-sans font-medium text-slate-300 bg-[#131b2e] px-2.5 py-1 rounded-md border border-[#1e293b]">
                         {st}
                       </span>
                     ))}
@@ -125,7 +125,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
                 {/* Bottom link & metric */}
                 <div className="pt-6 border-t border-[#1e293b] flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-mono text-slate-500 uppercase">Key Indicator</p>
+                    <p className="text-xs font-sans text-slate-400 uppercase font-medium">Key Indicator</p>
                     <p className="text-xs font-bold text-white uppercase">{venture.metric}</p>
                   </div>
 

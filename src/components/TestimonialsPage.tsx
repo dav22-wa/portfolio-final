@@ -801,7 +801,7 @@ export function TestimonialsPage({ onNavigate }: { onNavigate?: (page: string) =
                   </div>
 
                   {/* Time badge */}
-                  <div className="absolute top-3 right-3 bg-black/75 px-2 py-0.5 rounded text-[10px] font-mono text-white/90">
+                  <div className="absolute top-3 right-3 bg-black/75 px-2.5 py-1 rounded text-xs font-sans font-medium text-white/90">
                     {story.videoDuration}
                   </div>
 
@@ -896,7 +896,7 @@ export function TestimonialsPage({ onNavigate }: { onNavigate?: (page: string) =
                   </div>
 
                   {/* Duration stamp */}
-                  <div className="absolute top-2 right-2 bg-black/70 px-1.5 py-0.5 rounded text-[9px] font-mono text-white/80">
+                  <div className="absolute top-2 right-2 bg-black/75 px-2 py-0.5 rounded text-xs font-sans font-medium text-white/80">
                     {story.videoDuration}
                   </div>
 
@@ -1056,7 +1056,7 @@ export function TestimonialsPage({ onNavigate }: { onNavigate?: (page: string) =
                         >
                           {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                         </button>
-                        <span className="font-mono text-[11px] text-white/80">0:42 / {selectedStory.videoDuration}</span>
+                        <span className="font-sans font-medium text-xs text-white/80">0:42 / {selectedStory.videoDuration}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -1103,7 +1103,7 @@ export function TestimonialsPage({ onNavigate }: { onNavigate?: (page: string) =
                   </h5>
                   <div className="flex flex-wrap gap-2">
                     {selectedStory.techStack.map((tech) => (
-                      <span key={tech} className="px-2.5 py-1 rounded bg-[#060813] border border-[#1e293b] text-xs font-mono text-[#00a8ff]">
+                      <span key={tech} className="px-2.5 py-1 rounded bg-[#060813] border border-[#1e293b] text-xs font-sans font-medium text-[#00a8ff]">
                         {tech}
                       </span>
                     ))}

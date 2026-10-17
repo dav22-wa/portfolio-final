@@ -117,7 +117,7 @@ export function Achievements({ onNavigate }: AchievementsProps) {
               <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] mb-6">
                 <Trophy className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] block mb-2">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] block mb-2">
                 GLOBAL AWARD · 2024
               </span>
               <h3 className="font-display font-extrabold text-2xl text-white uppercase tracking-tight mb-2">
@@ -144,7 +144,7 @@ export function Achievements({ onNavigate }: AchievementsProps) {
               <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] mb-6">
                 <GraduationCap className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] block mb-2">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] block mb-2">
                 ACADEMIC DISTINCTION · CLASS OF 2026
               </span>
               <h3 className="font-display font-extrabold text-2xl text-white uppercase tracking-tight mb-2">
@@ -171,7 +171,7 @@ export function Achievements({ onNavigate }: AchievementsProps) {
               <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] mb-6">
                 <Award className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] block mb-2">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] block mb-2">
                 INSTITUTIONAL COMMENDATION
               </span>
               <h3 className="font-display font-extrabold text-2xl text-white uppercase tracking-tight mb-2">
@@ -201,9 +201,9 @@ export function Achievements({ onNavigate }: AchievementsProps) {
               {certifications.map((cert, index) => (
                 <div key={index} className="p-6 rounded-xl bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/40 transition-colors">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-mono font-bold text-[#00a8ff] uppercase">{cert.issuer}</span>
-                    <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded ${
-                      cert.status.includes('Completed') ? 'bg-emerald-500/10 text-emerald-400' : 'bg-[#00a8ff]/10 text-[#00a8ff]'
+                    <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider">{cert.issuer}</span>
+                    <span className={`text-xs font-sans font-semibold uppercase px-2.5 py-0.5 rounded-full ${
+                      cert.status.includes('Completed') ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-[#00a8ff]/10 text-[#00a8ff] border border-[#00a8ff]/20'
                     }`}>
                       {cert.status}
                     </span>
@@ -252,7 +252,7 @@ export function Achievements({ onNavigate }: AchievementsProps) {
               {keynoteTopics.map((topic, i) => (
                 <div key={i} className="p-6 rounded-xl bg-[#0e1424] border border-[#1e293b] flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] font-mono text-[#00a8ff] font-bold uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-sans text-[#00a8ff] font-bold uppercase tracking-wider block mb-2">
                       Keynote Topic 0{i + 1}
                     </span>
                     <h4 className="text-lg font-display font-bold text-white uppercase mb-3">

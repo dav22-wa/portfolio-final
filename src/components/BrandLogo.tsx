@@ -118,7 +118,7 @@ export function BrandLogo({
             DAVID WAIHENYA
           </span>
           <span
-            className={`text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.2em] uppercase mt-1 ${
+            className={`text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase mt-1 ${
               variant === 'monochrome-black' ? 'text-neutral-500' : 'text-[#00a8ff]'
             }`}
           >

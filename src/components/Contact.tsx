@@ -82,7 +82,7 @@ export function Contact() {
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/85 to-transparent p-5">
-                <p className="text-[10px] font-mono tracking-widest text-[#00a8ff] uppercase font-bold">DIRECT INQUIRIES</p>
+                <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">DIRECT INQUIRIES</p>
                 <p className="text-lg font-display font-extrabold text-white uppercase mt-0.5">Dave Waihenya</p>
                 <p className="text-xs text-[#94a3b8]">Embu &amp; Naivasha, Kenya · Available Globally</p>
               </div>
@@ -95,7 +95,7 @@ export function Contact() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-mono text-slate-400 uppercase">LOCATION</p>
+                  <p className="text-xs font-sans font-medium text-slate-400 uppercase tracking-wider">LOCATION</p>
                   <p className="text-sm font-bold text-white">University of Embu &amp; Naivasha, Kenya</p>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export function Contact() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-mono text-slate-400 uppercase">EMAIL</p>
+                  <p className="text-xs font-sans font-medium text-slate-400 uppercase tracking-wider">EMAIL</p>
                   <a href="mailto:davidwaihenya254@gmail.com" className="text-sm font-bold text-white hover:text-[#00a8ff] transition-colors">
                     davidwaihenya254@gmail.com
                   </a>
@@ -117,7 +117,7 @@ export function Contact() {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-mono text-slate-400 uppercase">PHONE / WHATSAPP</p>
+                  <p className="text-xs font-sans font-medium text-slate-400 uppercase tracking-wider">PHONE / WHATSAPP</p>
                   <a href="tel:+254792477722" className="text-sm font-bold text-white hover:text-[#00a8ff] transition-colors">
                     +254 792 477 722
                   </a>

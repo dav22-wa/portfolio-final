@@ -75,10 +75,6 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     {
       title: 'Testimonials',
       id: 'testimonials'
-    },
-    {
-      title: 'Brand Identity',
-      id: 'brand'
     }
   ];
 
@@ -272,6 +268,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               Careers
             </button>
 
+            {/* Blog */}
+            <button
+              onClick={() => handleNavClick('blog')}
+              className={`text-xs font-bold uppercase tracking-wider transition-colors py-2 cursor-pointer ${
+                currentPage === 'blog' ? 'text-[#00a8ff]' : 'text-[#d4d4d4] hover:text-[#00a8ff]'
+              }`}
+            >
+              Blog
+            </button>
+
             {/* About Dropdown */}
             <div 
               ref={aboutRef}
@@ -446,8 +452,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               </button>
 
               <button
-                onClick={() => scrollToSection('blog')}
-                className="text-left text-sm font-bold uppercase tracking-wider text-[#d4d4d4] hover:text-[#00a8ff] py-2 cursor-pointer"
+                onClick={() => handleNavClick('blog')}
+                className={`text-left text-sm font-bold uppercase tracking-wider py-2 cursor-pointer ${
+                  currentPage === 'blog' ? 'text-[#00a8ff]' : 'text-[#d4d4d4] hover:text-[#00a8ff]'
+                }`}
               >
                 Blog
               </button>

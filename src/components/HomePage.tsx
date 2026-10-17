@@ -27,6 +27,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { data } from '../data';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -203,7 +204,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300 font-sans"
             >
-              <span className="px-3 py-1 rounded-full bg-[#00a8ff]/20 text-[#00a8ff] border border-[#00a8ff]/40 font-mono font-bold text-xs uppercase">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#00a8ff]/15 text-[#00a8ff] border border-[#00a8ff]/30 font-sans font-bold text-xs uppercase tracking-wider">
                 The Story I Am Still Building
               </span>
               <span className="text-slate-400">
@@ -356,7 +357,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             
             {/* Left Column: Authentic Autobiographical Story */}
             <div className="lg:col-span-6 xl:col-span-7 max-w-xl text-left">
-              <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-3">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
                 THE STORY I AM STILL BUILDING
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-6">
@@ -528,7 +529,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
                   {/* Top Author Tag */}
                   <div className="relative z-10 text-center border-b border-[#fbbf24]/40 pb-3">
-                    <p className="text-[9px] sm:text-[10px] font-mono tracking-widest text-[#fef08a] uppercase font-black">
+                    <p className="text-xs font-sans tracking-wider text-[#fef08a] uppercase font-bold">
                       THE KENYAN ROADMAP PLAYBOOK
                     </p>
                     <p className="font-display font-extrabold text-sm sm:text-base tracking-widest text-white uppercase mt-0.5">
@@ -708,166 +709,105 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
       </section>
 
       {/* 9. READ OUR BLOG: GET THE LATEST BUILDER INSIGHTS */}
-      <section className="relative w-full py-20 lg:py-28 bg-[#060813] border-b border-[#1e293b]">
+      <section id="blog" className="relative w-full py-20 lg:py-28 bg-[#060813] border-b border-[#1e293b]">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
           
           {/* Section Header */}
-          <div className="text-left mb-10 lg:mb-14">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-2">
-              READ OUR BLOG
-            </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-3">
-              GET THE LATEST BUILDER INSIGHTS
-            </h2>
-            <p className="text-slate-400 font-sans text-base sm:text-lg max-w-3xl">
-              Actionable insights, proven engineering playbooks, and real lessons on AI, Python architectures, SaaS, and building sustainable tech income in Africa.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
+            <div className="text-left max-w-2xl">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                ESSAYS &amp; FIELD NOTES
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-3">
+                GET THE LATEST BUILDER INSIGHTS
+              </h2>
+              <p className="text-slate-400 font-sans text-base sm:text-lg">
+                Authentic field notes on machine learning systems, navigating campus to First Class Honours, and scaling software ventures from Kenya.
+              </p>
+            </div>
+
+            <button
+              onClick={() => onNavigate('blog')}
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] hover:text-white transition-colors cursor-pointer self-start md:self-end"
+            >
+              <span>View All Essays</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* 3-Column Article Card Grid (Dave's authentic essays) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            
-            {/* Article 1 */}
-            <div 
-              onClick={() => setActiveModal('blog-1')}
-              className="bg-[#0e121d] border border-[#1e293b] rounded-2xl overflow-hidden group cursor-pointer hover:border-[#00a8ff]/60 transition-all duration-300 shadow-xl flex flex-col justify-between"
-            >
-              {/* Thumbnail Container */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                <img 
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" 
-                  alt="From Campus to Cash"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-125"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
-                
-                {/* Bold Thumbnail Title overlay */}
-                <div className="absolute inset-x-4 bottom-4">
-                  <p className="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight leading-none drop-shadow-md">
-                    Campus to Cash
-                  </p>
-                </div>
-
-                {/* Category Pill Tag */}
-                <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                  CAREER &amp; WEALTH
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex flex-col justify-between flex-1">
+          {/* 3-Column Article Card Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {data.blog.slice(0, 3).map((post, index) => (
+              <article
+                key={post.id}
+                onClick={() => {
+                  if (onSelectPost) {
+                    onSelectPost(post.id);
+                  } else {
+                    onNavigate('blog');
+                  }
+                }}
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between text-left"
+              >
                 <div>
-                  <h3 className="font-sans font-bold text-lg sm:text-xl text-[#00a8ff] group-hover:text-white transition-colors leading-snug mb-3">
-                    The 5 Steps I Used to Go From Zero Code in 2022 to First Class Honors and Paid Clients
-                  </h3>
-                  <p className="text-xs font-bold text-[#00a8ff] uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    <span>READ MORE</span>
-                    <span>»</span>
-                  </p>
+                  {/* Thumbnail Container */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060813]">
+                    <img 
+                      src={post.image} 
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      onError={(e) => {
+                        e.currentTarget.src = "/assets/hero.jpeg";
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e1424] via-transparent to-transparent opacity-50" />
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#060813]/85 backdrop-blur-md text-white font-sans text-[11px] font-bold uppercase tracking-wider border border-white/10">
+                      {post.category}
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-7">
+                    {/* Quiet unboxed metadata */}
+                    <div className="flex items-center gap-2 text-xs font-sans text-slate-400 mb-3">
+                      <span>{post.date}</span>
+                      <span aria-hidden="true" className="text-slate-600">·</span>
+                      <span>{post.readTime || '5 min read'}</span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-[#00a8ff] transition-colors leading-snug mb-3 uppercase">
+                      {post.title}
+                    </h3>
+
+                    {/* Excerpt */}
+                    <p className="text-xs sm:text-sm text-slate-400 font-sans leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-6 border-t border-[#1e293b] mt-4">
-                  <span className="text-[11px] font-mono text-slate-400">
-                    September 21, 2026
-                  </span>
+                {/* Bottom Card Action */}
+                <div className="px-6 sm:px-7 pb-6 pt-2">
+                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#00a8ff] transition-colors uppercase tracking-wider">
+                    <span>Read Article</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#00a8ff]" />
+                  </div>
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
+          </div>
 
-            {/* Article 2 */}
-            <div 
-              onClick={() => setActiveModal('blog-2')}
-              className="bg-[#0e121d] border border-[#1e293b] rounded-2xl overflow-hidden group cursor-pointer hover:border-[#00a8ff]/60 transition-all duration-300 shadow-xl flex flex-col justify-between"
+          {/* Bottom Explore Strip */}
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => onNavigate('blog')}
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#00a8ff] hover:text-[#00a8ff] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
             >
-              {/* Thumbnail Container */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                <img 
-                  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" 
-                  alt="When Reality Hits"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-125"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
-                
-                {/* Bold Thumbnail Title overlay */}
-                <div className="absolute inset-x-4 bottom-4">
-                  <p className="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight leading-none drop-shadow-md">
-                    When Reality Hits
-                  </p>
-                </div>
-
-                {/* Category Pill Tag */}
-                <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                  REALITY &amp; ACTION
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="font-sans font-bold text-lg sm:text-xl text-[#00a8ff] group-hover:text-white transition-colors leading-snug mb-3">
-                    Why Rent Doesn't Care You Graduated With First Class (And What to Build Instead)
-                  </h3>
-                  <p className="text-xs font-bold text-[#00a8ff] uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    <span>READ MORE</span>
-                    <span>»</span>
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-[#1e293b] mt-4">
-                  <span className="text-[11px] font-mono text-slate-400">
-                    September 14, 2026
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Article 3 */}
-            <div 
-              onClick={() => setActiveModal('blog-3')}
-              className="bg-[#0e121d] border border-[#1e293b] rounded-2xl overflow-hidden group cursor-pointer hover:border-[#00a8ff]/60 transition-all duration-300 shadow-xl flex flex-col justify-between"
-            >
-              {/* Thumbnail Container */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                <img 
-                  src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800" 
-                  alt="Solving Real Problems: The Mozilla Challenge"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-125"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
-                
-                {/* Bold Thumbnail Title overlay */}
-                <div className="absolute inset-x-4 bottom-4">
-                  <p className="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight leading-none drop-shadow-md">
-                    Solving Real Problems
-                  </p>
-                </div>
-
-                {/* Category Pill Tag */}
-                <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                  APPLIED AI
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="font-sans font-bold text-lg sm:text-xl text-[#00a8ff] group-hover:text-white transition-colors leading-snug mb-3">
-                    What Winning the Mozilla Challenge Taught Me About Building Tech for Farmers &amp; Real Humans
-                  </h3>
-                  <p className="text-xs font-bold text-[#00a8ff] uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    <span>READ MORE</span>
-                    <span>»</span>
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-[#1e293b] mt-4">
-                  <span className="text-[11px] font-mono text-slate-400">
-                    September 7, 2026
-                  </span>
-                </div>
-              </div>
-            </div>
-
+              <span>Explore All {data.blog.length} Essays &amp; Field Notes</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
 
         </div>
@@ -1025,7 +965,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 1: AMBITIOUS ENTREPRENEURS / DEVELOPERS */}
               {activeModal === 'ambitious-entrepreneurs' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Mentorship &amp; Roadmaps
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1068,7 +1008,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 2: BUSINESS BUILDERS */}
               {activeModal === 'ambitious-builders' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Waihenya Studios &amp; Ventures
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1103,7 +1043,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 3: YOUNG BUILDERS */}
               {activeModal === 'ambitious-youth' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Namunyiri to First Class
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1132,7 +1072,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 4: NEWSLETTER */}
               {activeModal === 'newsletter' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Weekly Builder Dispatch
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1171,7 +1111,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 5: BOOK PREVIEW */}
               {activeModal === 'book-preview' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Quick Syllabus Preview
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1222,7 +1162,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 6: APEX BUILDERS CLUB RSVP */}
               {activeModal === 'kings-club' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Youth Community
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1269,7 +1209,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 7: COMPANIES PORTFOLIO */}
               {activeModal === 'companies' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Waihenya Ventures Portfolio
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1283,7 +1223,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           href="https://ai-solution-studio.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-mono"
+                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1301,7 +1241,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           href="https://davamos.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-mono"
+                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1334,7 +1274,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 8: SPEAKER INQUIRY */}
               {activeModal === 'speaker' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Keynote Inquiry
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1407,7 +1347,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODALS 9-11: BLOG ESSAYS */}
               {activeModal === 'blog-1' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Career &amp; Wealth
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1439,7 +1379,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {activeModal === 'blog-2' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Reality &amp; Action
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1468,7 +1408,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {activeModal === 'blog-3' && (
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Applied AI
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">

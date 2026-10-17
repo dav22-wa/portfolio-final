@@ -119,9 +119,9 @@ export function Projects() {
                 className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
               >
                 <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#94a3b8] mb-4">
-                    <span>{project.category}</span>
-                    <span className="text-[#00a8ff] font-bold bg-[#00a8ff]/10 px-2.5 py-0.5 rounded-full">{project.status}</span>
+                  <div className="flex items-center justify-between text-xs font-sans text-[#94a3b8] mb-4">
+                    <span className="font-medium">{project.category}</span>
+                    <span className="text-[#00a8ff] font-semibold bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
                   </div>
 
                   <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#00a8ff] transition-colors mb-3">
@@ -129,7 +129,7 @@ export function Projects() {
                   </h3>
 
                   {/* Tech stack: clean unboxed text with subtle separators */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#00a8ff] font-mono mb-4">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#00a8ff] font-medium font-sans mb-4">
                     {project.stack.map((tech, idx) => (
                       <span key={idx}>
                         {tech}{idx < project.stack.length - 1 ? ' ·' : ''}

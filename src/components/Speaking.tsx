@@ -229,7 +229,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                     </span>
                   </div>
                   
-                  <p className="text-[10px] sm:text-[11px] font-mono tracking-widest text-sky-100 uppercase font-semibold">
+                  <p className="text-xs font-sans tracking-wider text-sky-100 uppercase font-semibold">
                     KENYA, EAST AFRICA
                   </p>
 
@@ -244,7 +244,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                   </p>
                 </div>
 
-                <p className="text-[10px] font-mono text-center text-[#94a3b8] mt-2 font-medium">
+                <p className="text-xs font-sans text-center text-[#94a3b8] mt-2 font-medium">
                   *All fees negotiable for universities, student summits &amp; non-profits
                 </p>
               </div>
@@ -307,7 +307,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                 </div>
               ) : (
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#00a8ff] mb-2">
+                  <div className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     <Mic className="w-4 h-4" />
                     <span>EVENT COORDINATION &amp; KEYNOTE BOOKING</span>
                   </div>

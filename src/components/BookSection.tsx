@@ -283,7 +283,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
 
             {/* COLOR THEME SELECTOR PILL BAR */}
             <div className="p-3 rounded-2xl bg-[#0c101d]/90 backdrop-blur-md border border-[#1e293b] inline-flex flex-wrap items-center gap-2 shadow-2xl">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#94a3b8] flex items-center gap-1.5 px-2">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#94a3b8] flex items-center gap-1.5 px-2">
                 <Palette className="w-3.5 h-3.5 text-[#00a8ff]" />
                 <span>Cover Color Palette:</span>
               </span>
@@ -398,7 +398,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                         transformOrigin: 'left center'
                       }}
                     >
-                      <span className="text-[8px] font-mono tracking-widest text-white/90 uppercase rotate-90 origin-center translate-y-6">
+                      <span className="text-[9px] font-sans font-bold tracking-wider text-white/90 uppercase rotate-90 origin-center translate-y-6">
                         WAIHENYA
                       </span>
                       <span className="text-[10px] font-display font-black tracking-widest text-white uppercase rotate-90 origin-center truncate w-[270px] translate-y-12">
@@ -418,11 +418,11 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                       {/* Header */}
                       <div className="relative z-10">
                         <div className="border-b border-white/30 pb-2 mb-4">
-                          <p className="text-[8.5px] font-mono tracking-[0.2em] text-white/90 font-bold uppercase text-center">
+                          <p className="text-[9px] font-sans tracking-wider text-white/90 font-bold uppercase text-center">
                             UNIVERSITY OF EMBU · FIRST CLASS HONOURS
                           </p>
                         </div>
-                        <p className="text-xs font-mono font-bold tracking-widest text-white text-center uppercase mb-2">
+                        <p className="text-xs font-sans font-bold tracking-wider text-white text-center uppercase mb-2">
                           DAVE WAIHENYA
                         </p>
                       </div>
@@ -490,7 +490,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
               </div>
 
               {downloadSuccess === booksData.book1.title && (
-                <p className="mt-4 text-xs font-mono text-[#10b981] flex items-center gap-2">
+                <p className="mt-4 text-xs font-sans text-[#10b981] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Blueprint downloaded successfully!</span>
                 </p>
@@ -550,7 +550,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
               </div>
 
               {downloadSuccess === booksData.book2.title && (
-                <p className="mt-4 text-xs font-mono text-[#00a8ff] flex items-center gap-2">
+                <p className="mt-4 text-xs font-sans text-[#00a8ff] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Architecture blueprint downloaded successfully!</span>
                 </p>
@@ -581,7 +581,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                         transformOrigin: 'left center'
                       }}
                     >
-                      <span className="text-[8px] font-mono tracking-widest text-[#38bdf8] uppercase rotate-90 origin-center translate-y-6">
+                      <span className="text-[9px] font-sans font-bold tracking-wider text-[#38bdf8] uppercase rotate-90 origin-center translate-y-6">
                         WAIHENYA
                       </span>
                       <span className="text-[10px] font-display font-black tracking-widest text-white uppercase rotate-90 origin-center truncate w-[270px] translate-y-12">
@@ -624,7 +624,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                         <p className="text-[10px] font-display font-black tracking-widest text-white uppercase">
                           DAVE WAIHENYA
                         </p>
-                        <p className="text-[8px] font-mono tracking-wider text-[#94a3b8] uppercase mt-0.5">
+                        <p className="text-[9px] font-sans font-medium tracking-wider text-[#94a3b8] uppercase mt-0.5">
                           WINNER MOZILLA CHALLENGE 2024 · AI STUDIO
                         </p>
                       </div>
@@ -703,7 +703,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                     <h3 className="font-display font-extrabold text-lg text-white uppercase tracking-tight">
                       {booksData[selectedBook].title}
                     </h3>
-                    <p className="text-xs text-[#94a3b8] font-mono">
+                    <p className="text-xs text-[#94a3b8] font-sans">
                       By {booksData[selectedBook].author} · {booksData[selectedBook].tag}
                     </p>
                   </div>
@@ -769,17 +769,17 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#1e293b]">
                       <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
-                        <p className="text-[10px] font-mono text-[#64748b] uppercase">FORMAT</p>
+                        <p className="text-xs font-sans font-semibold text-[#64748b] uppercase tracking-wider">FORMAT</p>
                         <p className="text-sm font-bold text-white mt-1">Hardcover & Digital</p>
                         <p className="text-xs text-[#94a3b8]">240 Pages · Tactical</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
-                        <p className="text-[10px] font-mono text-[#64748b] uppercase">AUDIENCE</p>
+                        <p className="text-xs font-sans font-semibold text-[#64748b] uppercase tracking-wider">AUDIENCE</p>
                         <p className="text-sm font-bold text-white mt-1">Developers & Students</p>
                         <p className="text-xs text-[#94a3b8]">Zero Fluff · Practical</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
-                        <p className="text-[10px] font-mono text-[#64748b] uppercase">PROVENANCE</p>
+                        <p className="text-xs font-sans font-semibold text-[#64748b] uppercase tracking-wider">PROVENANCE</p>
                         <p className="text-sm font-bold text-white mt-1">First Class Honours</p>
                         <p className="text-xs text-[#94a3b8]">University of Embu</p>
                       </div>
@@ -812,7 +812,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                       {booksData[selectedBook].chapters.map((ch) => (
                         <div key={ch.num} className="p-4 rounded-xl bg-[#060813] border border-[#1e293b] hover:border-[#00a8ff]/40 transition-colors">
                           <div className="flex items-start gap-4">
-                            <span className="font-mono text-sm font-black text-[#00a8ff] bg-[#00a8ff]/10 px-2.5 py-1 rounded">
+                            <span className="font-sans text-xs font-bold text-[#00a8ff] bg-[#00a8ff]/10 px-2.5 py-1 rounded">
                               {ch.num}
                             </span>
                             <div className="flex-1">
@@ -854,7 +854,7 @@ Portfolio: https://davidwaihenya.vercel.app | GitHub: https://github.com/dav22-w
                     </button>
 
                     {downloadSuccess && (
-                      <p className="text-xs font-mono text-[#00a8ff] flex items-center justify-center gap-2">
+                      <p className="text-xs font-sans text-[#00a8ff] flex items-center justify-center gap-2">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>File downloaded successfully! Check your downloads folder.</span>
                       </p>

@@ -343,7 +343,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
           
           <div className="max-w-4xl">
             {/* Sky Blue Eyebrow */}
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-5 bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-3.5 py-1.5 rounded-full">
+            <div className="inline-flex items-center gap-2 text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-5 bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-3.5 py-1.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00a8ff] animate-ping" />
               CAREERS AT WAIHENYA VENTURES & APEX LABS
             </div>
@@ -379,7 +379,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
 
               <button
                 onClick={handleOpenGeneralModal}
-                className="text-xs text-[#94a3b8] hover:text-white uppercase tracking-wider font-mono font-semibold underline underline-offset-4 ml-2 transition-colors cursor-pointer"
+                className="text-xs text-[#94a3b8] hover:text-white uppercase tracking-wider font-sans font-semibold underline underline-offset-4 ml-2 transition-colors cursor-pointer"
               >
                 Or pitch your superpower &rarr;
               </button>
@@ -390,22 +390,22 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t border-[#1e293b]/70">
             <div>
               <div className="text-3xl md:text-4xl font-black text-white font-sans">100%</div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Remote & Async First</div>
+              <div className="text-xs font-sans uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Remote & Async First</div>
               <p className="text-xs text-[#94a3b8] mt-1">Autonomous freedom with high accountability.</p>
             </div>
             <div>
               <div className="text-3xl md:text-4xl font-black text-white font-sans">Top 1%</div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Performance Packages</div>
+              <div className="text-xs font-sans uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Performance Packages</div>
               <p className="text-xs text-[#94a3b8] mt-1">Direct profit sharing & venture equity.</p>
             </div>
             <div>
               <div className="text-3xl md:text-4xl font-black text-white font-sans">1-on-1</div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Founder Apprenticeship</div>
+              <div className="text-xs font-sans uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Founder Apprenticeship</div>
               <p className="text-xs text-[#94a3b8] mt-1">Work directly alongside David Waihenya.</p>
             </div>
             <div>
               <div className="text-3xl md:text-4xl font-black text-white font-sans">Zero</div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Corporate Red Tape</div>
+              <div className="text-xs font-sans uppercase tracking-wider text-[#00a8ff] mt-1 font-semibold">Corporate Red Tape</div>
               <p className="text-xs text-[#94a3b8] mt-1">Build, ship, and get paid for output.</p>
             </div>
           </div>
@@ -418,7 +418,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#00a8ff] font-bold">
+              <span className="text-xs font-sans uppercase tracking-wider text-[#00a8ff] font-bold">
                 THE BUILDER'S MANIFESTO
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight mt-2 leading-tight">
@@ -427,8 +427,8 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
             </div>
             <div className="lg:col-span-4 lg:text-right">
               <div className="text-sm font-bold text-white uppercase">David Waihenya</div>
-              <div className="text-xs text-[#94a3b8] font-mono mt-0.5">First Class CS · Mozilla Challenge Winner · Founder</div>
-              <div className="mt-4 flex items-center justify-start lg:justify-end gap-2 text-xs font-mono text-[#00a8ff]">
+              <div className="text-xs text-[#94a3b8] font-sans mt-0.5">First Class CS · Mozilla Challenge Winner · Founder</div>
+              <div className="mt-4 flex items-center justify-start lg:justify-end gap-2 text-xs font-sans font-medium text-[#00a8ff]">
                 <span className="w-2 h-2 rounded-full bg-[#00a8ff]" />
                 Nairobi, Kenya & Global Remote
               </div>
@@ -442,7 +442,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-3">
+            <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
               THE PLAYBOOK
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight font-sans">
@@ -462,7 +462,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                   className="bg-[#0b0f19] border border-[#1e293b] rounded-2xl p-8 hover:border-[#00a8ff]/60 transition-all group relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-black text-[#1e293b] group-hover:text-[#00a8ff]/40 transition-colors font-mono">
+                    <span className="text-3xl font-black text-[#1e293b] group-hover:text-[#00a8ff]/40 transition-colors font-sans">
                       {val.number}
                     </span>
                     <div className="w-10 h-10 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] group-hover:bg-[#00a8ff] group-hover:text-black transition-all">
@@ -473,7 +473,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                   <h3 className="text-xl font-black text-white uppercase tracking-tight group-hover:text-[#00a8ff] transition-colors mb-1">
                     {val.title}
                   </h3>
-                  <div className="text-xs font-mono text-[#00a8ff] font-semibold mb-3">
+                  <div className="text-xs font-sans text-[#00a8ff] font-semibold mb-3">
                     {val.subtitle}
                   </div>
                   <p className="text-sm text-[#94a3b8] leading-relaxed">
@@ -493,7 +493,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-2">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-2">
                 JOIN THE SQUAD
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight font-sans">
@@ -531,11 +531,11 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
               >
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <span className="text-xs font-mono font-bold text-[#00a8ff] bg-[#00a8ff]/10 px-2.5 py-0.5 rounded-full border border-[#00a8ff]/20">
+                    <span className="text-xs font-sans font-bold text-[#00a8ff] bg-[#00a8ff]/10 px-2.5 py-0.5 rounded-full border border-[#00a8ff]/20">
                       {job.department}
                     </span>
                     {job.featured && (
-                      <span className="text-xs font-mono font-bold text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
+                      <span className="text-xs font-sans font-bold text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
                         <Sparkles className="w-3 h-3" /> Priority Role
                       </span>
                     )}
@@ -555,7 +555,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                     {job.tagline}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-[#cbd5e1]">
+                  <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-sans text-[#cbd5e1]">
                     <span className="bg-[#131b2e] px-3 py-1 rounded-md border border-[#1e293b]">
                       Compensation: <strong className="text-white">{job.compensation}</strong>
                     </span>
@@ -584,7 +584,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
             
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
               <div className="max-w-2xl">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase">
+                <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
                   OPEN TALENT NETWORK
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1">
@@ -613,7 +613,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-2">
+            <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-2">
               WHY BUILD WITH US
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight font-sans">
@@ -667,7 +667,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                 {/* Badge Overlay */}
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-[#060813]/90 backdrop-blur-md border border-[#1e293b]">
                   <div className="text-sm font-black text-white uppercase">David Waihenya</div>
-                  <div className="text-xs text-[#00a8ff] font-mono mt-0.5">Founder, Author & AI Software Engineer</div>
+                  <div className="text-xs text-[#00a8ff] font-semibold mt-0.5">Founder, Author & AI Software Engineer</div>
                   <div className="text-[11px] text-[#94a3b8] mt-1">BSc Computer Science, First Class Honours · University of Embu</div>
                 </div>
               </div>
@@ -675,7 +675,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
 
             {/* Note Content */}
             <div className="lg:col-span-7">
-              <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-3">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
                 A NOTE FROM THE FOUNDER
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight leading-tight mb-5">
@@ -709,7 +709,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                 {onNavigate && (
                   <button
                     onClick={() => onNavigate('story')}
-                    className="text-xs font-mono uppercase tracking-wider text-white hover:text-[#00a8ff] transition-colors cursor-pointer"
+                    className="text-xs font-sans font-medium uppercase tracking-wider text-white hover:text-[#00a8ff] transition-colors cursor-pointer"
                   >
                     Read My Full Story &rarr;
                   </button>
@@ -726,14 +726,14 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-1">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-1">
                 OUR ENVIRONMENT
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
                 INSIDE THE LAB & COMMUNITY
               </h2>
             </div>
-            <div className="text-xs text-[#94a3b8] font-mono">
+            <div className="text-xs text-[#94a3b8] font-sans font-medium">
               Obsessed with high-leverage software & relentless growth.
             </div>
           </div>
@@ -789,7 +789,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
       {/* 9. BOTTOM NEWSLETTER STRIP (Matching Site System) */}
       <section className="bg-[#0b0f19] border-t border-[#1e293b] py-16">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10 text-center">
-          <span className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase">
+          <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
             STAY ON THE RADAR
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight mt-2 font-sans">
@@ -870,13 +870,13 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                 /* Application Form */
                 <div>
                   <div className="mb-6">
-                    <span className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase">
+                    <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
                       {isGeneralApplicationOpen ? 'TALENT NETWORK' : activeJobForModal?.department}
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1">
                       {isGeneralApplicationOpen ? 'General Application / Pitch Your Superpower' : activeJobForModal?.title}
                     </h3>
-                    <p className="text-xs text-[#94a3b8] mt-1 font-mono">
+                    <p className="text-xs text-[#94a3b8] mt-1 font-sans">
                       {isGeneralApplicationOpen
                         ? 'Tell us how you can accelerate our ventures or engineering labs.'
                         : `${activeJobForModal?.location} · ${activeJobForModal?.type} · ${activeJobForModal?.compensation}`}
@@ -886,7 +886,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                   <form onSubmit={handleSubmitApplication} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           Full Name *
                         </label>
                         <input
@@ -900,7 +900,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           Email Address *
                         </label>
                         <input
@@ -916,7 +916,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           Phone / WhatsApp *
                         </label>
                         <input
@@ -930,7 +930,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           Experience Level
                         </label>
                         <select
@@ -948,7 +948,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           GitHub / Portfolio URL *
                         </label>
                         <input
@@ -962,7 +962,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                        <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                           LinkedIn or X (Twitter)
                         </label>
                         <input
@@ -976,7 +976,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                      <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                         What is the most impressive or difficult thing you've built? *
                       </label>
                       <textarea
@@ -990,7 +990,7 @@ export const Careers: React.FC<CareersProps> = ({ onNavigate }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold uppercase text-[#cbd5e1] mb-1">
+                      <label className="block text-xs font-sans font-semibold uppercase tracking-wider text-[#cbd5e1] mb-1.5">
                         Why Waihenya Ventures? What excites you about our mission?
                       </label>
                       <textarea

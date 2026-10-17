@@ -92,7 +92,7 @@ export function CVModal({ isOpen, onClose }: CVModalProps) {
                 >
                   <ChevronLeft className="w-5 h-5" /> Prev
                 </button>
-                <span className="text-white/50 text-sm font-mono tracking-widest">
+                <span className="text-white/70 text-sm font-sans font-medium tracking-wide">
                   {pageNumber} / {numPages}
                 </span>
                 <button 

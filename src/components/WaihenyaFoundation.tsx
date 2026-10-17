@@ -183,7 +183,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-xs sm:text-sm font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-4 flex items-center gap-2"
+              className="text-xs sm:text-sm font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-4 flex items-center gap-2"
             >
               <Heart className="w-4 h-4 text-[#00a8ff]" />
               <span>THE WAIHENYA FOUNDATION · PHILANTHROPY & SOCIAL IMPACT</span>
@@ -235,7 +235,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               {onSwitchToVentures && (
                 <button
                   onClick={onSwitchToVentures}
-                  className="w-full sm:w-auto px-4 py-3 sm:py-4 text-slate-400 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto px-4 py-3 sm:py-4 text-slate-400 hover:text-white font-sans font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>Commercial Ventures</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <Users className="w-6 h-6 text-[#00a8ff]" />
                 <span>1,200+</span>
               </div>
-              <p className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
+              <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
                 Youth Trained in Code
               </p>
             </div>
@@ -269,7 +269,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <Laptop className="w-6 h-6 text-[#00a8ff]" />
                 <span>150+</span>
               </div>
-              <p className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
+              <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
                 Laptops Distributed
               </p>
             </div>
@@ -280,7 +280,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <Wifi className="w-6 h-6 text-[#00a8ff]" />
                 <span>12 Hubs</span>
               </div>
-              <p className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
+              <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
                 Connected with Starlink
               </p>
             </div>
@@ -291,7 +291,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <Award className="w-6 h-6 text-[#00a8ff]" />
                 <span>100%</span>
               </div>
-              <p className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-1">
+              <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
                 Grassroots Transparent
               </p>
             </div>
@@ -307,7 +307,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
           {/* Header Row (Two columns exactly matching screenshot style) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 lg:mb-20">
             <div className="lg:col-span-7">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#0284c7] uppercase mb-2 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#0284c7] uppercase mb-2 block">
                 CORE INITIATIVES
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -337,7 +337,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       ZERO-TO-ONE CODING ACADEMY
                     </span>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold uppercase border border-emerald-200 flex items-center gap-1.5">
+                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-sans font-bold uppercase border border-emerald-200 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Tuition-Free · 16-Week Intensive</span>
                   </span>
@@ -351,7 +351,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       <button
                         key={tab}
                         onClick={() => setSelectedCurriculumTab(tab)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
                           selectedCurriculumTab === tab 
                             ? 'bg-[#00a8ff] text-black shadow-md' 
                             : 'text-slate-400 hover:text-white bg-slate-800/60'
@@ -368,7 +368,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   {/* Tab Content Display */}
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-6 text-left">
-                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#00a8ff] mb-1">
+                      <div className="flex items-center gap-2 text-xs font-sans font-medium text-[#00a8ff] mb-1">
                         <span>{curriculumDetails[selectedCurriculumTab].duration}</span>
                         <span>·</span>
                         <span>{curriculumDetails[selectedCurriculumTab].badge}</span>
@@ -381,7 +381,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       </p>
                       <div className="space-y-1">
                         {curriculumDetails[selectedCurriculumTab].skills.map((skill, i) => (
-                          <div key={i} className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
+                          <div key={i} className="flex items-center gap-2 text-xs text-slate-300 font-sans">
                             <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>{skill}</span>
                           </div>
@@ -391,7 +391,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                     {/* Live Student Code Editor Preview */}
                     <div className="md:col-span-6 bg-black/80 rounded-xl border border-slate-800 p-3 font-mono text-[11px] text-slate-300 overflow-x-auto shadow-inner">
-                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-[10px] text-slate-500">
+                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-[10px] text-slate-500 font-sans">
                         <span className="flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full bg-red-500/70" />
                           <span className="w-2 h-2 rounded-full bg-amber-500/70" />
@@ -408,7 +408,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-slate-500 mb-2">
                     EDUCATION &amp; WORKFORCE / TECH TALENT PIPELINE
                   </p>
                   <h3 className="font-sans font-black text-2xl sm:text-3xl text-slate-950 uppercase tracking-tight mb-3">
@@ -428,7 +428,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 >
                   Apply to Join Next Cohort
                 </button>
-                <span className="text-xs font-mono text-slate-400">100% Free · Merit Based</span>
+                <span className="text-xs font-sans text-slate-500 font-medium">100% Free · Merit Based</span>
               </div>
 
             </div>
@@ -442,19 +442,19 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   <span className="font-sans font-black text-xl text-white uppercase tracking-wider">
                     Hardware & Connectivity
                   </span>
-                  <span className="text-[10px] font-mono uppercase bg-[#00a8ff]/20 text-[#00a8ff] px-2 py-0.5 rounded border border-[#00a8ff]/30 font-bold">
+                  <span className="text-xs font-sans uppercase bg-[#00a8ff]/15 text-[#00a8ff] px-2.5 py-1 rounded-full border border-[#00a8ff]/30 font-bold tracking-wider">
                     Direct Tools
                   </span>
                 </div>
 
                 {/* Device & Bandwidth Interactive Visualizer */}
                 <div className="relative w-full aspect-[4/5] bg-[#060813] border border-[#1e293b] rounded-2xl overflow-hidden mb-6 shadow-inner p-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-[#1e293b] pb-2">
+                  <div className="flex items-center justify-between text-xs font-sans text-slate-300 border-b border-[#1e293b] pb-2 font-medium">
                     <span className="flex items-center gap-1.5 text-emerald-400">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                       Live Network Mesh
                     </span>
-                    <span>12 Rural Hubs Active</span>
+                    <span className="text-slate-400">12 Rural Hubs Active</span>
                   </div>
 
                   {/* Satellite & Hub Graphic */}
@@ -467,10 +467,10 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                           </div>
                           <div>
                             <p className="text-xs font-bold text-white">Refurbished ThinkPads</p>
-                            <p className="text-[10px] font-mono text-slate-400">Core i5 / 16GB RAM / Linux</p>
+                            <p className="text-xs font-sans text-slate-400">Core i5 / 16GB RAM / Linux</p>
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-emerald-400">150+ Deployed</span>
+                        <span className="text-xs font-sans font-bold text-emerald-400">150+ Deployed</span>
                       </div>
 
                       <div className="flex items-center justify-between pt-3 border-t border-slate-800">
@@ -480,10 +480,10 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                           </div>
                           <div>
                             <p className="text-xs font-bold text-white">Satellite High-Speed Net</p>
-                            <p className="text-[10px] font-mono text-slate-400">Unlimited 150Mbps Downlink</p>
+                            <p className="text-xs font-sans text-slate-400">Unlimited 150Mbps Downlink</p>
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-purple-300">12 Hubs</span>
+                        <span className="text-xs font-sans font-bold text-purple-300">12 Hubs</span>
                       </div>
 
                       <div className="flex items-center justify-between pt-3 border-t border-slate-800">
@@ -493,17 +493,17 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                           </div>
                           <div>
                             <p className="text-xs font-bold text-white">Solar Backup Storage</p>
-                            <p className="text-[10px] font-mono text-slate-400">Zero Grid Downtime</p>
+                            <p className="text-xs font-sans text-slate-400">Zero Grid Downtime</p>
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-amber-300">24/7 Power</span>
+                        <span className="text-xs font-sans font-bold text-amber-300">24/7 Power</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Impact Note Ribbon */}
                   <div className="bg-[#0e1424] border border-[#1e293b] rounded-lg p-2.5 text-left text-xs">
-                    <p className="text-slate-300 text-[11px] leading-tight">
+                    <p className="text-slate-300 text-xs leading-relaxed">
                       A brilliant young mind without a computer is locked out of the modern economy. We eliminate that barrier permanently.
                     </p>
                   </div>
@@ -511,7 +511,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     INFRASTRUCTURE &amp; ACCESS
                   </p>
                   <h3 className="font-sans font-black text-xl sm:text-2xl text-white uppercase tracking-tight mb-2">
@@ -550,14 +550,14 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <span className="font-sans font-black text-2xl text-white uppercase tracking-wider">
                   MOZILLA ETHICS LAB.
                 </span>
-                <span className="text-[10px] font-mono uppercase bg-white/10 text-white px-2 py-0.5 rounded border border-white/20">
+                <span className="text-xs font-sans uppercase bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/20 font-bold tracking-wider">
                   Global Winner Track
                 </span>
               </div>
 
               {/* Bottom Text Content & Button */}
               <div className="relative z-10 text-left">
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
+                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                   RESPONSIBLE AI / INDIGENOUS DATA SOVEREIGNTY
                 </p>
                 <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
@@ -588,14 +588,14 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       WAIHENYA BUILDER FELLOWSHIP
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase bg-[#00a8ff]/15 text-[#00a8ff] px-2.5 py-1 rounded-full border border-[#00a8ff]/30">
+                  <span className="text-xs font-sans uppercase bg-[#00a8ff]/15 text-[#00a8ff] px-2.5 py-1 rounded-full border border-[#00a8ff]/30 font-bold tracking-wider">
                     Seed Micro-Grants
                   </span>
                 </div>
 
                 {/* Micro-Grants & Mentorship Pipeline Display */}
-                <div className="relative w-full aspect-auto sm:aspect-[21/9] bg-[#04060d] border border-[#1e293b] rounded-2xl p-4 sm:p-5 mb-8 shadow-inner overflow-hidden">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1e293b] pb-3 mb-4 text-[11px] font-mono text-slate-400 gap-1.5">
+                <div className="relative w-full aspect-auto sm:aspect-[21/9] bg-[#04060d] border border-[#1e293b] rounded-2xl p-4 sm:p-5 mb-8 shadow-inner overflow-hidden font-sans">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1e293b] pb-3 mb-4 text-xs text-slate-300 gap-1.5 font-medium">
                     <span className="text-white font-bold flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       2025–2026 Micro-Grant Cohort
@@ -605,31 +605,31 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {/* Grant 1 */}
-                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3 flex flex-col justify-between text-left gap-1">
-                      <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">Agritech Track</span>
+                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3.5 flex flex-col justify-between text-left gap-1">
+                      <span className="text-xs text-emerald-400 uppercase font-bold">Agritech Track</span>
                       <p className="text-xs font-bold text-white">Soil Sensor &amp; Offline USSD Telemetry</p>
-                      <span className="text-[10px] font-mono text-slate-400 mt-1">Granted $1,500</span>
+                      <span className="text-xs text-slate-400 mt-1">Granted $1,500</span>
                     </div>
 
                     {/* Grant 2 */}
-                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3 flex flex-col justify-between text-left gap-1">
-                      <span className="text-[10px] font-mono text-blue-400 uppercase font-bold">Health Track</span>
+                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3.5 flex flex-col justify-between text-left gap-1">
+                      <span className="text-xs text-blue-400 uppercase font-bold">Health Track</span>
                       <p className="text-xs font-bold text-white">Cold-Chain Vaccine SMS Dispatch</p>
-                      <span className="text-[10px] font-mono text-slate-400 mt-1">Granted $2,000</span>
+                      <span className="text-xs text-slate-400 mt-1">Granted $2,000</span>
                     </div>
 
                     {/* Grant 3 */}
-                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3 flex flex-col justify-between text-left gap-1">
-                      <span className="text-[10px] font-mono text-purple-400 uppercase font-bold">Education</span>
+                    <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3.5 flex flex-col justify-between text-left gap-1">
+                      <span className="text-xs text-purple-400 uppercase font-bold">Education</span>
                       <p className="text-xs font-bold text-white">Solar Raspberry Pi School Library</p>
-                      <span className="text-[10px] font-mono text-slate-400 mt-1">Granted $1,200</span>
+                      <span className="text-xs text-slate-400 mt-1">Granted $1,200</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     VENTURE INCUBATION / APPLIED PROBLEM SOLVING
                   </p>
                   <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
@@ -649,7 +649,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 >
                   Apply for Seed Fellowship
                 </button>
-                <span className="text-xs font-mono text-slate-400">Rolling Applications</span>
+                <span className="text-xs font-sans text-slate-400 font-medium">Rolling Applications</span>
               </div>
 
             </div>
@@ -667,7 +667,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
             
             {/* Left Column: Portrait photo of David Waihenya */}
             <div className="lg:col-span-6 flex flex-col text-left">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#00a8ff] uppercase mb-3 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3 block">
                 WHY WE BUILD &amp; GIVE
               </span>
               <h2 className="font-sans font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[0.94] mb-8">
@@ -684,7 +684,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04060d] via-transparent to-transparent opacity-85" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-[11px] font-mono tracking-widest text-[#00a8ff] uppercase font-bold">
+                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">
                     FOUNDER &amp; PHILANTHROPIC TRUSTEE
                   </p>
                   <p className="text-xl font-sans font-black text-white uppercase">David Waihenya</p>
@@ -704,7 +704,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               {/* Principle 01 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-mono font-bold text-[#00a8ff]">01</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">01</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Born from profound gratitude.
                   </h3>
@@ -717,7 +717,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               {/* Principle 02 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-mono font-bold text-[#00a8ff]">02</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">02</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Direct leverage over bureaucracy.
                   </h3>
@@ -730,7 +730,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               {/* Principle 03 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-mono font-bold text-[#00a8ff]">03</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">03</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Competence is true dignity.
                   </h3>
@@ -773,7 +773,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
             
             {/* Left Headline */}
             <div className="lg:col-span-7 text-left">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#0284c7] uppercase mb-2 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#0284c7] uppercase mb-2 block">
                 GET INVOLVED TODAY
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -820,7 +820,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               <p className="font-sans font-bold text-white text-sm sm:text-base">
                 Waihenya Foundation Quarterly Transparency Dispatch
               </p>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-sans">
                 Financial statements, laptop distribution logs &amp; student graduation demos.
               </p>
             </div>
@@ -829,7 +829,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveModal('donate-modal')}
-              className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] text-white hover:text-[#00a8ff] font-mono text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] text-white hover:text-[#00a8ff] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
             >
               <Heart className="w-3.5 h-3.5 text-[#00a8ff]" />
               <span>Direct Student Sponsorship</span>
@@ -855,7 +855,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 2026 Cohort Application
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -876,7 +876,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               ) : (
                 <form onSubmit={handleAppSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Full Name</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Full Name</label>
                     <input
                       type="text"
                       required
@@ -889,7 +889,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Email</label>
+                      <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Email</label>
                       <input
                         type="email"
                         required
@@ -900,7 +900,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">County / City</label>
+                      <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">County / City</label>
                       <input
                         type="text"
                         required
@@ -913,7 +913,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Current Skill Level</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Current Skill Level</label>
                     <select
                       value={appForm.currentSkill}
                       onChange={(e) => setAppForm({ ...appForm, currentSkill: e.target.value })}
@@ -926,7 +926,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">What real problem do you want to solve with technology?</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">What real problem do you want to solve with technology?</label>
                     <textarea
                       rows={3}
                       required
@@ -978,7 +978,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Institutional &amp; Corporate Partnership
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -999,7 +999,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               ) : (
                 <form onSubmit={handlePartnerSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Company / Organization</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Company / Organization</label>
                     <input
                       type="text"
                       required
@@ -1012,7 +1012,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Contact Name</label>
+                      <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Contact Name</label>
                       <input
                         type="text"
                         required
@@ -1023,7 +1023,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Work Email</label>
+                      <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Work Email</label>
                       <input
                         type="email"
                         required
@@ -1036,7 +1036,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Partnership Interest</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Partnership Interest</label>
                     <select
                       value={partnerForm.partnershipType}
                       onChange={(e) => setPartnerForm({ ...partnerForm, partnershipType: e.target.value })}
@@ -1051,7 +1051,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Notes / Equipment Details</label>
+                    <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Notes / Equipment Details</label>
                     <textarea
                       rows={3}
                       value={partnerForm.notes}
@@ -1102,7 +1102,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Direct Impact Giving
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -1119,7 +1119,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                     key={amt}
                     type="button"
                     onClick={() => { setDonationAmount(amt); setCustomDonation(''); }}
-                    className={`py-3 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-3 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
                       donationAmount === amt && !customDonation
                         ? 'bg-[#00a8ff] text-black shadow-md'
                         : 'bg-[#060813] border border-[#1e293b] text-slate-300 hover:border-slate-500'
@@ -1131,7 +1131,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
               </div>
 
               <div className="mb-6">
-                <label className="block text-[11px] font-mono uppercase text-slate-400 mb-1">Custom Amount (USD)</label>
+                <label className="block text-xs font-sans font-semibold text-slate-300 mb-1.5">Custom Amount (USD)</label>
                 <input
                   type="number"
                   value={customDonation}
@@ -1141,12 +1141,12 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 />
               </div>
 
-              <div className="p-4 bg-[#060813] border border-[#1e293b] rounded-xl text-xs space-y-2 mb-6 font-mono text-slate-400">
+              <div className="p-4 bg-[#060813] border border-[#1e293b] rounded-xl text-xs space-y-2 mb-6 font-sans text-slate-300">
                 <div className="flex items-center justify-between text-white">
-                  <span>Sponsorship Impact</span>
+                  <span className="font-semibold">Sponsorship Impact</span>
                   <span className="text-emerald-400 font-bold">100% Pass-Through</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Every dollar goes directly into field hardware & internet. Zero administrative fees deducted.
                 </p>
               </div>
@@ -1161,7 +1161,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 </a>
                 <button
                   onClick={() => setActiveModal(null)}
-                  className="w-full py-2.5 text-slate-400 hover:text-white font-mono text-xs uppercase transition-colors"
+                  className="w-full py-2.5 text-slate-400 hover:text-white font-sans font-semibold text-xs uppercase transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1188,7 +1188,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-mono font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Responsible AI &amp; Mozilla Foundation
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -1198,25 +1198,25 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 Directly inspired by David Waihenya’s winning architecture in the global Mozilla Responsible Computing Challenge.
               </p>
 
-              <div className="space-y-4 text-xs font-mono">
+              <div className="space-y-4 text-xs font-sans">
                 <div className="p-3 bg-[#060813] border border-[#1e293b] rounded-xl">
                   <p className="text-[#00a8ff] font-bold text-xs uppercase mb-1">Module 1: Data Sovereignty &amp; Consent</p>
-                  <p className="text-slate-400 text-[11px]">How African agricultural and clinical data is collected, labeled, and protected under local data protection laws (ODPC Kenya).</p>
+                  <p className="text-slate-300 text-xs leading-relaxed">How African agricultural and clinical data is collected, labeled, and protected under local data protection laws (ODPC Kenya).</p>
                 </div>
 
                 <div className="p-3 bg-[#060813] border border-[#1e293b] rounded-xl">
                   <p className="text-emerald-400 font-bold text-xs uppercase mb-1">Module 2: Low-Resource Dialect Modeling</p>
-                  <p className="text-slate-400 text-[11px]">Training speech-to-text and NLP models on Swahili, Sheng, and regional agricultural vocabularies without foreign corporate bias.</p>
+                  <p className="text-slate-300 text-xs leading-relaxed">Training speech-to-text and NLP models on Swahili, Sheng, and regional agricultural vocabularies without foreign corporate bias.</p>
                 </div>
 
                 <div className="p-3 bg-[#060813] border border-[#1e293b] rounded-xl">
                   <p className="text-purple-400 font-bold text-xs uppercase mb-1">Module 3: Edge Inference &amp; Offline AI</p>
-                  <p className="text-slate-400 text-[11px]">Optimizing models to run locally on low-cost Android phones and Raspberry Pis without requiring expensive cloud subscriptions or active LTE.</p>
+                  <p className="text-slate-300 text-xs leading-relaxed">Optimizing models to run locally on low-cost Android phones and Raspberry Pis without requiring expensive cloud subscriptions or active LTE.</p>
                 </div>
 
                 <div className="p-3 bg-[#060813] border border-[#1e293b] rounded-xl">
                   <p className="text-amber-400 font-bold text-xs uppercase mb-1">Module 4: Algorithmic Transparency &amp; Explainability</p>
-                  <p className="text-slate-400 text-[11px]">Ensuring rural farmers receive human-comprehensible diagnostic reasoning rather than opaque black-box recommendations.</p>
+                  <p className="text-slate-300 text-xs leading-relaxed">Ensuring rural farmers receive human-comprehensible diagnostic reasoning rather than opaque black-box recommendations.</p>
                 </div>
               </div>
 
@@ -1229,7 +1229,7 @@ print("Edge model loaded: 9.8MB footprint. Ready for offline field deployment.")
                 </button>
                 <button
                   onClick={() => setActiveModal(null)}
-                  className="text-xs font-mono text-slate-400 hover:text-white"
+                  className="text-xs font-sans font-semibold text-slate-400 hover:text-white cursor-pointer"
                 >
                   Close
                 </button>

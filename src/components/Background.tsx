@@ -36,7 +36,7 @@ export function Background() {
               <h3 className="font-display font-extrabold text-2xl text-white uppercase tracking-tight mb-1">
                 ICT Attaché — University of Embu ICT Department
               </h3>
-              <p className="text-xs font-mono text-[#b3b3b3] uppercase tracking-wider mb-4">
+              <p className="text-xs font-sans text-[#b3b3b3] uppercase tracking-wider mb-4">
                 May 2025 – August 2025 · Embu, Kenya
               </p>
               <p className="font-sans text-sm text-[#d4d4d4] leading-relaxed mb-4">
@@ -98,7 +98,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       Power Learn Project (PLP Academy)
                     </h4>
-                    <span className="text-[10px] font-mono text-[#00f0ff]">Graduated</span>
+                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Graduated</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     AI for Software Engineering · Python · Web Technologies · Venture Building
@@ -110,7 +110,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       IBM Professional Certifications
                     </h4>
-                    <span className="text-[10px] font-mono text-[#00f0ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Artificial Intelligence · Cybersecurity Foundations · Cloud Computing
@@ -122,7 +122,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       HP LIFE Global Programs
                     </h4>
-                    <span className="text-[10px] font-mono text-[#00f0ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Cybersecurity Awareness · Data Science & Applied Analytics
@@ -134,7 +134,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       Cisco Networking Academy
                     </h4>
-                    <span className="text-[10px] font-mono text-[#00f0ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Introduction to Cybersecurity · Networking Infrastructure Basics
@@ -146,7 +146,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       Cisco — CCNA & Junior Cyber Analyst
                     </h4>
-                    <span className="text-[10px] font-mono text-[#e5b927]">In Progress</span>
+                    <span className="text-xs font-sans font-semibold text-[#e5b927]">In Progress</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Enterprise Routing, Switching, and Cyber Threat Hunting (Expected Dec 2026)

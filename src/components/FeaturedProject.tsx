@@ -119,7 +119,7 @@ Write code that creates leverage. Package your solutions into reusable platforms
                     <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                     <span className="text-[11px] font-mono text-slate-400 ml-2">synergy_core_engine.py</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#00a8ff] bg-[#00a8ff]/10 px-2 py-0.5 rounded font-bold uppercase">
+                  <span className="text-xs font-sans text-[#00a8ff] bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full font-semibold uppercase">
                     ACTIVE · v2.4
                   </span>
                 </div>
@@ -163,7 +163,7 @@ Write code that creates leverage. Package your solutions into reusable platforms
             {/* Right Column: Breakdown & Action Buttons */}
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div>
-                <span className="text-[11px] font-mono font-bold tracking-widest text-[#00a8ff] uppercase">
+                <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
                   AUTONOMOUS ARCHITECTURE
                 </span>
                 <h3 className="text-3xl sm:text-4xl font-display font-extrabold text-white uppercase mt-1">
@@ -217,7 +217,7 @@ Write code that creates leverage. Package your solutions into reusable platforms
           /* Builder's Blueprint Download Box */
           <div className="bg-[#0e1424] border border-[#1e293b] rounded-3xl p-8 sm:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <span className="text-[11px] font-mono font-bold tracking-widest text-[#00a8ff] uppercase">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
                 FREE FOUNDER RESOURCE
               </span>
               <h3 className="text-3xl sm:text-4xl font-display font-extrabold text-white uppercase mt-1">
