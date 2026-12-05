@@ -98,7 +98,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       Power Learn Project (PLP Academy)
                     </h4>
-                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Graduated</span>
+                    <span className="text-xs font-sans font-semibold text-[#e5b927]">Graduated</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     AI for Software Engineering · Python · Web Technologies · Venture Building
@@ -110,7 +110,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       IBM Professional Certifications
                     </h4>
-                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#e5b927]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Artificial Intelligence · Cybersecurity Foundations · Cloud Computing
@@ -122,7 +122,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       HP LIFE Global Programs
                     </h4>
-                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#e5b927]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Cybersecurity Awareness · Data Science & Applied Analytics
@@ -134,7 +134,7 @@ export function Background() {
                     <h4 className="font-display font-bold text-lg text-white uppercase tracking-tight">
                       Cisco Networking Academy
                     </h4>
-                    <span className="text-xs font-sans font-semibold text-[#00a8ff]">Certified</span>
+                    <span className="text-xs font-sans font-semibold text-[#e5b927]">Certified</span>
                   </div>
                   <p className="text-xs text-[#b3b3b3] mt-1">
                     Introduction to Cybersecurity · Networking Infrastructure Basics

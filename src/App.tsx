@@ -24,7 +24,6 @@ import { WhatIDo } from './components/WhatIDo';
 import { BookSection } from './components/BookSection';
 import { BlogPost } from './components/BlogPost';
 import { Careers } from './components/Careers';
-import { CustomCursor } from './components/CustomCursor';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -86,69 +85,68 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  if (postId) {
+    return (
+      <BlogPost 
+        postId={postId} 
+        onBack={handleBackFromPost}
+        onSelectPost={handleSelectPost}
+        onNavigate={handleNavigate}
+      />
+    );
+  }
+
   return (
-    <>
-      <CustomCursor />
-      {postId ? (
-        <BlogPost 
-          postId={postId} 
-          onBack={handleBackFromPost}
-          onSelectPost={handleSelectPost}
-          onNavigate={handleNavigate}
-        />
-      ) : (
-        <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#00a8ff] selection:text-black">
-          <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
-          
-          <main id="main" className="flex-1">
-            {currentPage === 'home' && (
-              <HomePage onNavigate={handleNavigate} onSelectPost={handleSelectPost} />
-            )}
+    <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#e5b927] selection:text-black">
+      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      
+      <main id="main" className="flex-1">
+        {currentPage === 'home' && (
+          <HomePage onNavigate={handleNavigate} onSelectPost={handleSelectPost} />
+        )}
 
-            {currentPage === 'story' && (
-              <MyStory onNavigate={handleNavigate} />
-            )}
+        {currentPage === 'story' && (
+          <MyStory onNavigate={handleNavigate} />
+        )}
 
-            {currentPage === 'speaking' && (
-              <Speaking onNavigate={handleNavigate} />
-            )}
+        {currentPage === 'speaking' && (
+          <Speaking onNavigate={handleNavigate} />
+        )}
 
-            {currentPage === 'book' && (
-              <BookSection isDedicatedPage={true} onNavigate={handleNavigate} />
-            )}
+        {currentPage === 'book' && (
+          <BookSection isDedicatedPage={true} onNavigate={handleNavigate} />
+        )}
 
-            {currentPage === 'testimonials' && (
-              <TestimonialsPage onNavigate={handleNavigate} />
-            )}
+        {currentPage === 'testimonials' && (
+          <TestimonialsPage onNavigate={handleNavigate} />
+        )}
 
-            {currentPage === 'what-i-do' && (
-              <WhatIDo onNavigate={handleNavigate} initialTab="ventures" />
-            )}
+        {currentPage === 'what-i-do' && (
+          <WhatIDo onNavigate={handleNavigate} initialTab="ventures" />
+        )}
 
-            {currentPage === 'foundation' && (
-              <WhatIDo onNavigate={handleNavigate} initialTab="foundation" />
-            )}
+        {currentPage === 'foundation' && (
+          <WhatIDo onNavigate={handleNavigate} initialTab="foundation" />
+        )}
 
-            {currentPage === 'careers' && (
-              <Careers onNavigate={handleNavigate} />
-            )}
+        {currentPage === 'careers' && (
+          <Careers onNavigate={handleNavigate} />
+        )}
 
-            {currentPage === 'blog' && (
-              <div className="pt-24 pb-12">
-                <BlogPreview onSelectPost={handleSelectPost} />
-              </div>
-            )}
+        {currentPage === 'blog' && (
+          <div className="pt-24 pb-12">
+            <BlogPreview onSelectPost={handleSelectPost} />
+          </div>
+        )}
 
-            {currentPage === 'contact' && (
-              <div className="pt-24 pb-12">
-                <Contact />
-              </div>
-            )}
-          </main>
+        {currentPage === 'contact' && (
+          <div className="pt-24 pb-12">
+            <Contact />
+          </div>
+        )}
+      </main>
 
-          <Footer onNavigate={handleNavigate} />
-        </div>
-      )}
-    </>
+      <Footer onNavigate={handleNavigate} />
+    </div>
   );
 }

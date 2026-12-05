@@ -7,9 +7,9 @@
   --color-brand-card: #0e1424;
   --color-brand-border: #1e293b;
   --color-brand-border-subtle: #2a374f;
-  --color-brand-sky: #00a8ff;
-  --color-brand-blue: #0284c7;
-  --color-brand-cyan: #38bdf8;
+  --color-brand-sky: #e5b927;
+  --color-brand-blue: #b4850a;
+  --color-brand-cyan: #f3d058;
   --color-brand-gold: #e5b927;
   --color-brand-text: #ffffff;
   --color-brand-body: #d4d4d4;
@@ -55,7 +55,7 @@
     letter-spacing: 0.12em;
     font-size: 0.8125rem;
     font-weight: 800;
-    color: #00a8ff;
+    color: #e5b927;
     margin-bottom: 0.75rem;
     display: block;
     font-family: var(--font-sans);
@@ -67,7 +67,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.75rem 2rem;
-    background-color: #00a8ff;
+    background-color: #e5b927;
     color: #000000;
     font-weight: 800;
     border-radius: 9999px;
@@ -75,7 +75,7 @@
     letter-spacing: 0.04em;
     font-size: 0.875rem;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 18px rgba(0, 168, 255, 0.35);
+    box-shadow: 0 4px 18px rgba(229, 185, 39, 0.35);
   }
   .btn-sky:hover {
     background-color: #ffffff;
@@ -101,9 +101,9 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   }
   .btn-white:hover {
-    background-color: #00a8ff;
+    background-color: #e5b927;
     color: #000000;
-    box-shadow: 0 6px 24px rgba(0, 168, 255, 0.4);
+    box-shadow: 0 6px 24px rgba(229, 185, 39, 0.4);
     transform: translateY(-2px);
   }
   
@@ -124,8 +124,8 @@
     transition: all 0.25s ease;
   }
   .btn-outline-pill:hover {
-    border-color: #00a8ff;
-    color: #00a8ff;
+    border-color: #e5b927;
+    color: #e5b927;
     background-color: #111726;
     transform: translateY(-2px);
   }
@@ -143,45 +143,5 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00a8ff;
-}
-
-/* Kenya Power-inspired Custom Cursor Animation & System Styles */
-@keyframes kplc-ripple {
-  0% {
-    width: 12px;
-    height: 12px;
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(1);
-    border-color: #00a8ff;
-    background-color: rgba(0, 168, 255, 0.35);
-  }
-  100% {
-    width: 12px;
-    height: 12px;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(5.5);
-    border-color: #38bdf8;
-    background-color: rgba(56, 189, 248, 0);
-  }
-}
-
-.animate-kplc-ripple {
-  animation: kplc-ripple 0.55s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
-}
-
-@media (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active * {
-    cursor: none !important;
-  }
-  
-  /* Preserve comfortable text carets on form fields */
-  body.custom-cursor-active input[type="text"],
-  body.custom-cursor-active input[type="email"],
-  body.custom-cursor-active input[type="search"],
-  body.custom-cursor-active textarea,
-  body.custom-cursor-active [contenteditable="true"] {
-    cursor: text !important;
-  }
+  background: #e5b927;
 }

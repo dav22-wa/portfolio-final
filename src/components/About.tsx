@@ -27,19 +27,19 @@ export function About({ onNavigate }: AboutProps) {
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.7 }}
           >
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-4 font-sans">
-              <Code2 className="w-4 h-4 text-[#00a8ff]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e5b927] mb-4 font-sans">
+              <Code2 className="w-4 h-4 text-[#e5b927]" />
               <span>MY STORY · THE BUILDER'S JOURNEY</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight mb-5 uppercase tracking-tight">
               FROM ZERO CODE IN 2022 TO <br />
-              <span className="text-[#00a8ff]">FIRST CLASS HONOURS</span> &amp; GLOBAL IMPACT.
+              <span className="text-[#e5b927]">FIRST CLASS HONOURS</span> &amp; GLOBAL IMPACT.
             </h2>
             
             <div className="space-y-4 text-base sm:text-lg text-[#d4d4d4] font-sans leading-relaxed mb-8 max-w-2xl">
               <p>
-                When I joined the <strong className="text-white">University of Embu in September 2022</strong>, I had absolutely zero background in computing. I didn't know what a variable was, let alone how a compiler worked. 
+                When I joined the <strong className="text-white">University of Embu in September 2022</strong>, I had absolutely zero background in computing. I didn't know what a variable was, let alone how software worked. 
               </p>
               <p>
                 While others arrived with prior advantages, I resolved to <strong className="text-white">outwork the confusion</strong>. Hundreds of hours in university labs, breaking code to understand how it worked, turned into real systems: a computer vision system detecting potato early blight for smallholder farmers, real-time voice harassment classification, and freelance web development for real businesses.
@@ -60,7 +60,7 @@ export function About({ onNavigate }: AboutProps) {
               </div>
 
               <div className="p-4 rounded-xl bg-[#0e1424] border border-[#1e293b] flex items-center gap-3">
-                <GraduationCap className="w-5 h-5 text-[#00a8ff] shrink-0" />
+                <GraduationCap className="w-5 h-5 text-[#e5b927] shrink-0" />
                 <div>
                   <p className="text-xs font-bold text-white uppercase">First Class Honours Graduate</p>
                   <p className="text-xs text-[#94a3b8]">University of Embu · BSc Computer Science (2026)</p>
@@ -71,7 +71,7 @@ export function About({ onNavigate }: AboutProps) {
             <div className="flex flex-wrap gap-4">
               <button 
                 onClick={handleNavigateStory}
-                className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-[#e5b927] text-black font-extrabold tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase inline-flex items-center gap-2"
               >
                 <span>READ MY FULL STORY</span>
                 <ArrowRight className="w-4 h-4" />
@@ -99,10 +99,10 @@ export function About({ onNavigate }: AboutProps) {
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/85 to-transparent p-6">
-                <p className="text-xs font-bold tracking-wider text-[#00a8ff] uppercase font-sans">EMBU, KENYA</p>
+                <p className="text-xs font-bold tracking-wider text-[#e5b927] uppercase font-sans">EMBU, KENYA</p>
                 <p className="text-lg font-display font-extrabold text-white uppercase mt-0.5">Dave Waihenya</p>
                 <p className="text-xs text-[#94a3b8]">BSc. Computer Science First Class Honours · Class of 2026</p>
-                <blockquote className="mt-3 text-xs italic text-slate-300 border-l-2 border-[#00a8ff] pl-3">
+                <blockquote className="mt-3 text-xs italic text-slate-300 border-l-2 border-[#e5b927] pl-3">
                   "The degree is the foundation. The real journey begins now."
                 </blockquote>
               </div>

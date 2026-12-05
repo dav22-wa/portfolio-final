@@ -8,9 +8,9 @@ const projects = [
   {
     category: "AI & ML · Web & Cloud",
     title: "AI Solution Studio",
-    stack: ["React", "FastAPI", "Agentic Systems", "RAG"],
+    stack: ["Smart Interfaces", "Workflow Automation", "Custom AI"],
     status: "Active Studio",
-    description: "State-of-the-art interactive platform deploying production-grade AI user interfaces, agentic systems, and localized machine learning models for enterprise automation.",
+    description: "An interactive platform delivering practical AI assistants, smart document tools, and workflow automation for growing businesses.",
     links: [
       { label: "Visit Studio ↗", url: "https://ai-solution-studio.vercel.app/" }
     ]
@@ -18,9 +18,9 @@ const projects = [
   {
     category: "Web & Cloud",
     title: "Davamos Tech",
-    stack: ["React", "Node.js", "PostgreSQL", "Cloud Infra"],
+    stack: ["Web Platforms", "Mobile Tools", "Business Systems"],
     status: "Active Agency",
-    description: "Premier bespoke software engineering firm crafting blazing-fast web platforms, custom mobile systems, and highly scalable server/database architectures for founders.",
+    description: "Custom digital studio crafting fast websites, mobile tools, and dependable business platforms for founders and organizations.",
     links: [
       { label: "Visit Davamos Tech ↗", url: "https://davamos.vercel.app/" }
     ]
@@ -28,41 +28,41 @@ const projects = [
   {
     category: "AI & ML",
     title: "Potato Early Blight Detection System",
-    stack: ["Python", "TensorFlow", "OpenCV", "Edge Quantization"],
+    stack: ["Offline Mobile", "Crop Scanning", "Farmer Guidance"],
     status: "Agricultural Vision",
-    description: "A convolutional neural network model detecting early blight from leaf imagery. Built to empower smallholder Kenyan farmers to catch fungal disease weeks before widespread harvest loss.",
+    description: "A mobile crop-scanning tool that spots early blight from leaf photos, helping smallholder Kenyan farmers catch disease weeks before harvest loss.",
     links: [
-      { label: "View Architecture →", url: "https://github.com/dav22-wa" }
+      { label: "View Story →", url: "https://github.com/dav22-wa" }
     ]
   },
   {
     category: "AI & ML · Cybersecurity",
     title: "AI Voice Guardian (Velox AI)",
-    stack: ["Python", "PyAudio", "Real-Time NLP", "Speech Analysis"],
+    stack: ["Live Audio", "Safety Screening", "Instant Alerts"],
     status: "Real-Time Security",
-    description: "Real-time speech processing system listening to live audio streams to detect hate speech, verbal harassment, and direct threats with multi-tier severity scoring and sub-120ms auto-mute triggers.",
+    description: "Real-time safety system that monitors live conversations, flags verbal harassment or threats, and triggers instant moderation protections.",
     links: [
-      { label: "View on GitHub →", url: "https://github.com/dav22-wa" }
+      { label: "Learn More →", url: "https://github.com/dav22-wa" }
     ]
   },
   {
     category: "AI & ML",
     title: "Short-Form Video Virality Predictor",
-    stack: ["Python", "Streamlit", "Scikit-Learn", "Analytics"],
+    stack: ["Content Insights", "Trend Scoring", "Creator Tools"],
     status: "Predictive Analytics",
-    description: "Machine learning application predicting whether short-form video content is Rising, Declining, Seasonal, or Stable using empirical multi-platform engagement velocity metrics.",
+    description: "An analytics tool that forecasts whether short-form video content is Rising, Declining, Seasonal, or Stable using real audience engagement signals.",
     links: [
-      { label: "View on GitHub →", url: "https://github.com/dav22-wa" }
+      { label: "Learn More →", url: "https://github.com/dav22-wa" }
     ]
   },
   {
     category: "Web & Cloud",
     title: "Digital Attendance Management System",
-    stack: ["Python", "Flask", "MySQL", "Authentication"],
+    stack: ["Campus Portal", "Instant Verification", "Automated Reports"],
     status: "Institutional Tool",
-    description: "Secure, authenticated web application designed for the University of Embu to eliminate paper-based tracking, streamline student verification, and generate automated attendance reports.",
+    description: "Secure web application built for the University of Embu to replace paper attendance sheets, speed up check-ins, and generate clear reports.",
     links: [
-      { label: "View on GitHub →", url: "https://github.com/dav22-wa" }
+      { label: "Learn More →", url: "https://github.com/dav22-wa" }
     ]
   }
 ];
@@ -81,7 +81,7 @@ export function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="section-kicker">PRODUCTION REPOSITORY</span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight mb-3 uppercase tracking-tight">
-            ENGINEERED <span className="text-[#00a8ff]">SYSTEMS</span>.
+            ENGINEERED <span className="text-[#e5b927]">SYSTEMS</span>.
           </h2>
           <p className="text-base sm:text-lg text-[#94a3b8] font-sans leading-relaxed">
             Software built with purpose. From localized computer vision for agricultural cooperatives to real-time cybersecurity audio guardians and commercial agencies.
@@ -95,8 +95,8 @@ export function Projects() {
                 onClick={() => setActiveFilter(filter)}
                 className={`px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
                   activeFilter === filter 
-                    ? 'bg-[#00a8ff] text-black shadow-md' 
-                    : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#00a8ff]'
+                    ? 'bg-[#e5b927] text-black shadow-md' 
+                    : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#e5b927]'
                 }`}
               >
                 {filter}
@@ -116,20 +116,20 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
+                className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-sans text-[#94a3b8] mb-4">
                     <span className="font-medium">{project.category}</span>
-                    <span className="text-[#00a8ff] font-semibold bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
+                    <span className="text-[#e5b927] font-semibold bg-[#e5b927]/10 border border-[#e5b927]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
                   </div>
 
-                  <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#00a8ff] transition-colors mb-3">
+                  <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#e5b927] transition-colors mb-3">
                     {project.title}
                   </h3>
 
                   {/* Tech stack: clean unboxed text with subtle separators */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#00a8ff] font-medium font-sans mb-4">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#e5b927] font-medium font-sans mb-4">
                     {project.stack.map((tech, idx) => (
                       <span key={idx}>
                         {tech}{idx < project.stack.length - 1 ? ' ·' : ''}
@@ -149,7 +149,7 @@ export function Projects() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#00a8ff] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#e5b927] transition-colors cursor-pointer"
                     >
                       <span>{link.label}</span>
                     </a>

@@ -52,7 +52,7 @@ export function Contact() {
         <div className="text-center mb-16 lg:mb-20 max-w-3xl mx-auto">
           <span className="section-kicker">WORK WITH DAVE WAIHENYA</span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight mb-3 uppercase tracking-tight">
-            LET'S BUILD SOMETHING <span className="text-[#00a8ff]">REAL</span>.
+            LET'S BUILD SOMETHING <span className="text-[#e5b927]">REAL</span>.
           </h2>
           <p className="font-sans text-[#94a3b8] text-base sm:text-lg">
             Available for custom AI architecture, web platforms with Davamos Tech, operational systems for Kenyan businesses, and technical keynotes.
@@ -82,7 +82,7 @@ export function Contact() {
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/85 to-transparent p-5">
-                <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">DIRECT INQUIRIES</p>
+                <p className="text-xs font-sans tracking-wider text-[#e5b927] uppercase font-bold">DIRECT INQUIRIES</p>
                 <p className="text-lg font-display font-extrabold text-white uppercase mt-0.5">Dave Waihenya</p>
                 <p className="text-xs text-[#94a3b8]">Embu &amp; Naivasha, Kenya · Available Globally</p>
               </div>
@@ -91,7 +91,7 @@ export function Contact() {
             {/* Direct Information Blocks */}
             <div className="space-y-3.5 mb-8">
               <div className="flex items-center gap-4 p-4 rounded-xl bg-[#0e1424] border border-[#1e293b]">
-                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -101,24 +101,24 @@ export function Contact() {
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-xl bg-[#0e1424] border border-[#1e293b]">
-                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-xs font-sans font-medium text-slate-400 uppercase tracking-wider">EMAIL</p>
-                  <a href="mailto:davidwaihenya254@gmail.com" className="text-sm font-bold text-white hover:text-[#00a8ff] transition-colors">
+                  <a href="mailto:davidwaihenya254@gmail.com" className="text-sm font-bold text-white hover:text-[#e5b927] transition-colors">
                     davidwaihenya254@gmail.com
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-xl bg-[#0e1424] border border-[#1e293b]">
-                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-xs font-sans font-medium text-slate-400 uppercase tracking-wider">PHONE / WHATSAPP</p>
-                  <a href="tel:+254792477722" className="text-sm font-bold text-white hover:text-[#00a8ff] transition-colors">
+                  <a href="tel:+254792477722" className="text-sm font-bold text-white hover:text-[#e5b927] transition-colors">
                     +254 792 477 722
                   </a>
                 </div>
@@ -127,13 +127,13 @@ export function Contact() {
 
             {/* Social Links */}
             <div className="flex flex-wrap gap-3 pt-4 border-t border-[#1e293b]">
-              <a href="https://github.com/dav22-wa" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#00a8ff] hover:border-[#00a8ff] transition-colors" aria-label="GitHub">
+              <a href="https://github.com/dav22-wa" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#e5b927] hover:border-[#e5b927] transition-colors" aria-label="GitHub">
                 <Github className="w-4 h-4" />
               </a>
-              <a href="https://www.linkedin.com/in/david-waihenya" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#00a8ff] hover:border-[#00a8ff] transition-colors" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/david-waihenya" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#e5b927] hover:border-[#e5b927] transition-colors" aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="https://x.com/waihenya_david" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#00a8ff] hover:border-[#00a8ff] transition-colors" aria-label="Twitter">
+              <a href="https://x.com/waihenya_david" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#e5b927] hover:border-[#e5b927] transition-colors" aria-label="Twitter">
                 <Twitter className="w-4 h-4" />
               </a>
             </div>
@@ -155,7 +155,7 @@ export function Contact() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="py-12 flex flex-col items-center justify-center text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#00a8ff]/10 border border-[#00a8ff] flex items-center justify-center text-[#00a8ff] mb-6">
+                  <div className="w-16 h-16 rounded-full bg-[#e5b927]/10 border border-[#e5b927] flex items-center justify-center text-[#e5b927] mb-6">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-white mb-2">
@@ -166,7 +166,7 @@ export function Contact() {
                   </p>
                   <button 
                     onClick={() => setStatus('idle')}
-                    className="mt-8 px-8 py-3 bg-[#00a8ff] text-black font-extrabold uppercase tracking-wider text-xs rounded-full hover:bg-white transition-colors"
+                    className="mt-8 px-8 py-3 bg-[#e5b927] text-black font-extrabold uppercase tracking-wider text-xs rounded-full hover:bg-white transition-colors"
                   >
                     Send Another Message
                   </button>
@@ -188,7 +188,7 @@ export function Contact() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
                         placeholder="e.g. Alex Mwangi"
                       />
                       {errors.name && <p className="text-red-400 text-xs font-bold mt-1.5">{errors.name}</p>}
@@ -202,7 +202,7 @@ export function Contact() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
                         placeholder="alex@company.com"
                       />
                       {errors.email && <p className="text-red-400 text-xs font-bold mt-1.5">{errors.email}</p>}
@@ -216,7 +216,7 @@ export function Contact() {
                         id="inquiryType"
                         value={formData.inquiryType}
                         onChange={(e) => setFormData({...formData, inquiryType: e.target.value})}
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors cursor-pointer"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors cursor-pointer"
                       >
                         <option value="Custom AI & Systems Architecture">Custom AI &amp; Systems Architecture</option>
                         <option value="Davamos Tech Web & Software Development">Davamos Tech Web / Software Development</option>
@@ -232,7 +232,7 @@ export function Contact() {
                         id="budgetKES"
                         value={formData.budgetKES}
                         onChange={(e) => setFormData({...formData, budgetKES: e.target.value})}
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors cursor-pointer"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors cursor-pointer"
                       >
                         <option value="KES 50,000 - 150,000">KES 50,000 - 150,000 (Small Project)</option>
                         <option value="KES 150,000 - 500,000">KES 150,000 - 500,000 (Standard MVP / Web)</option>
@@ -250,7 +250,7 @@ export function Contact() {
                       required
                       value={formData.subject}
                       onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                      className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
+                      className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors"
                       placeholder="e.g. Building a custom customer portal with M-Pesa"
                     />
                     {errors.subject && <p className="text-red-400 text-xs font-bold mt-1.5">{errors.subject}</p>}
@@ -264,7 +264,7 @@ export function Contact() {
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({...formData, message: e.target.value})}
-                      className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors resize-none"
+                      className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition-colors resize-none"
                       placeholder="Tell Dave about your goals, current roadblocks, timeline, and desired outcomes..."
                     />
                     {errors.message && <p className="text-red-400 text-xs font-bold mt-1.5">{errors.message}</p>}
@@ -272,7 +272,7 @@ export function Contact() {
 
                   <button 
                     type="submit" 
-                    className="w-full py-4 bg-[#00a8ff] text-black font-extrabold tracking-wider hover:bg-white transition-all text-xs uppercase rounded-full cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,168,255,0.35)]"
+                    className="w-full py-4 bg-[#e5b927] text-black font-extrabold tracking-wider hover:bg-white transition-all text-xs uppercase rounded-full cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(229, 185, 39,0.35)]"
                   >
                     <span>Transmit Project Inquiry</span>
                     <ArrowRight className="w-4 h-4" />

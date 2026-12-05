@@ -24,7 +24,7 @@ export function ApexLogoSvg({
   className?: string;
 }) {
   let leftFill = '#FFFFFF';
-  let rightFill = '#00A8FF';
+  let rightFill = '#E5B927';
 
   if (variant === 'monochrome-white') {
     leftFill = '#FFFFFF';
@@ -33,8 +33,8 @@ export function ApexLogoSvg({
     leftFill = '#000000';
     rightFill = '#000000';
   } else if (variant === 'cyan') {
-    leftFill = '#00A8FF';
-    rightFill = '#00A8FF';
+    leftFill = '#E5B927';
+    rightFill = '#E5B927';
   }
 
   return (
@@ -83,7 +83,7 @@ export function BrandLogo({
   const containerBg =
     variant === 'monochrome-black'
       ? 'bg-neutral-100 border border-neutral-300 shadow-sm'
-      : 'bg-[#0c101d] border border-[#1a2336] group-hover:border-[#00a8ff] group-hover:shadow-[0_0_20px_rgba(0,168,255,0.3)]';
+      : 'bg-[#0c101d] border border-[#1a2336] group-hover:border-[#e5b927] group-hover:shadow-[0_0_20px_rgba(229, 185, 39,0.3)]';
 
   return (
     <div className={`inline-flex items-center gap-3 group select-none ${className}`}>
@@ -104,7 +104,7 @@ export function BrandLogo({
             className={`font-sans font-black tracking-wider uppercase leading-none transition-colors ${
               variant === 'monochrome-black'
                 ? 'text-black'
-                : 'text-white group-hover:text-[#00a8ff]'
+                : 'text-white group-hover:text-[#e5b927]'
             } ${
               size === 'sm'
                 ? 'text-sm'
@@ -119,7 +119,7 @@ export function BrandLogo({
           </span>
           <span
             className={`text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase mt-1 ${
-              variant === 'monochrome-black' ? 'text-neutral-500' : 'text-[#00a8ff]'
+              variant === 'monochrome-black' ? 'text-neutral-500' : 'text-[#e5b927]'
             }`}
           >
             BUILD · SOLVE · GROW

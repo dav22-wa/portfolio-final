@@ -8,7 +8,6 @@ import {
   Sparkles, 
   CheckCircle2, 
   Star, 
-  Download, 
   Send, 
   Calendar, 
   MapPin, 
@@ -110,44 +109,8 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
     }
   };
 
-  const handleDownloadBlueprint = () => {
-    const content = `# FROM FIRST CLASS TO FIRST MILLION
-## A Kenyan Computer Science Graduate’s Roadmap from Skills to Income, Business and Wealth
-By Dave Waihenya (First Class Honors, University of Embu · Mozilla Challenge Winner)
-
----
-
-### PROLOGUE: I AM NOT FINISHED YET
-"There is a strange feeling that comes with achieving something you once prayed for.
-You celebrate. People congratulate you. Photographs are taken. Your name appears on a list.
-For a moment, everything feels complete.
-Then the noise fades. You wake up the next morning and realize something: You still have a life to build.
-That is where I am now.
-I am David Waihenya, a Computer Science graduate from the University of Embu, a First Class Honors graduate, a builder, a learner, and someone who still has more questions than answers."
-
-### THE REAL ROADMAP:
-1. THE BEGINNING: Growing up in Kenya, Namunyiri Primary School, St. Peter’s Moi’s Bridge Secondary School.
-2. UNIVERSITY OF EMBU (2022): Zero coding background to deliberate late-night lab mastery.
-3. THE MOZILLA CHALLENGE: Crop disease detection computer vision for smallholder farmers. Winning the challenge and realizing technology is a bridge to real human problems.
-4. WHEN REALITY HITS: Rent doesn't care that you graduated. Taking temporary work with no shame while asking: "What can I build myself?"
-5. BECOMING DANGEROUS THROUGH COMPETENCE: Applied AI, edge computing, Kenyan SMB automation, and creating ventures people pay for.
-6. THE ROAD AHEAD: "You do not need to see the entire staircase before taking the next step. Learn. Build. Fail. Adjust. Build again."
-
-© Dave Waihenya. All rights reserved.
-`;
-    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `From_First_Class_To_First_Million_Dave_Waihenya.md`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   return (
-    <div className="w-full bg-[#060813] text-[#d4d4d4] selection:bg-[#00a8ff] selection:text-black">
+    <div className="w-full bg-[#060813] text-[#d4d4d4] selection:bg-[#e5b927] selection:text-black">
 
       {/* 1. HERO SECTION */}
       <section className="relative w-full min-h-[92vh] lg:min-h-screen flex items-end overflow-hidden pb-16 lg:pb-24 pt-36 lg:pt-40">
@@ -171,7 +134,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-[#00a8ff] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 font-sans"
+              className="text-[#e5b927] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 font-sans"
             >
               Computer Science Graduate · First Class Honours · AI Builder
             </motion.p>
@@ -184,7 +147,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.04] mb-5 drop-shadow-2xl"
             >
               BECOMING DANGEROUS <br />
-              <span className="text-[#00a8ff]">THROUGH COMPETENCE.</span>
+              <span className="text-[#e5b927]">THROUGH COMPETENCE.</span>
             </motion.h1>
 
             {/* Subtitle line featuring Dave's actual words */}
@@ -204,7 +167,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300 font-sans"
             >
-              <span className="px-3.5 py-1.5 rounded-full bg-[#00a8ff]/15 text-[#00a8ff] border border-[#00a8ff]/30 font-sans font-bold text-xs uppercase tracking-wider">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#e5b927]/15 text-[#e5b927] border border-[#e5b927]/30 font-sans font-bold text-xs uppercase tracking-wider">
                 The Story I Am Still Building
               </span>
               <span className="text-slate-400">
@@ -224,7 +187,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-2">
               FOR THOSE READY TO BUILD...
             </h2>
-            <p className="text-[#00a8ff] font-sans font-medium text-sm sm:text-base tracking-normal">
+            <p className="text-[#e5b927] font-sans font-medium text-sm sm:text-base tracking-normal">
               ...turning raw knowledge into real software, businesses &amp; income.
             </p>
           </div>
@@ -233,7 +196,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             
             {/* Card 1: Developers Ready to Build */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: Modern developer team in collaborative engineering session */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -246,7 +209,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {/* Card Top: Arrow icon top-left & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Developers <br />Ready to Build
                 </h3>
@@ -259,7 +222,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-entrepreneurs')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -267,7 +230,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             </div>
 
             {/* Card 2: African Business Builders */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: African enterprise tech stage */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -280,7 +243,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {/* Card Top: Arrow icon & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Business Builders
                 </h3>
@@ -293,7 +256,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-builders')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -301,7 +264,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             </div>
 
             {/* Card 3: Young Builders */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: Young students in coding workshop */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -314,7 +277,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {/* Card Top: Arrow icon & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Young Builders
                 </h3>
@@ -327,7 +290,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-youth')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -357,12 +320,12 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             
             {/* Left Column: Authentic Autobiographical Story */}
             <div className="lg:col-span-6 xl:col-span-7 max-w-xl text-left">
-              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#e5b927] uppercase mb-3">
                 THE STORY I AM STILL BUILDING
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-6">
                 THE JOURNEY BEHIND <br />
-                <span className="text-[#00a8ff]">THE FIRST CLASS</span>
+                <span className="text-[#e5b927]">THE FIRST CLASS</span>
               </h2>
 
               <div className="space-y-4 text-base sm:text-lg text-slate-200 font-sans leading-relaxed">
@@ -391,7 +354,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                   But here's what I learned... <strong className="text-white">it was all preparation.</strong>
                 </p>
                 <p>
-                  Preparation to stop waiting for someone to come save my career, and ask the only question that matters: <em className="text-[#00a8ff]">"How can I create something valuable enough that people want to pay for it?"</em>
+                  Preparation to stop waiting for someone to come save my career, and ask the only question that matters: <em className="text-[#e5b927]">"How can I create something valuable enough that people want to pay for it?"</em>
                 </p>
                 <p>
                   Because I am not interested in becoming successful overnight. <strong className="text-white">I am interested in becoming dangerous through competence.</strong>
@@ -404,7 +367,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               <div className="mt-8">
                 <button
                   onClick={() => onNavigate('story')}
-                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
                 >
                   <span>Read My Story</span>
                   <ArrowRight className="w-4 h-4" />
@@ -436,7 +399,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="max-w-2xl text-left">
             
             {/* Sky-blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
               THE WAIHENYA DISPATCH · WEEKLY BUILDER BLUEPRINT
             </p>
 
@@ -448,13 +411,13 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
             {/* Subtitle paragraph */}
             <p className="text-base sm:text-lg text-slate-300 font-sans leading-relaxed mb-8">
-              Tactics on deliberate practice, applied AI architectures, and building software solutions people actually pay for. Zero fluff, written weekly by David Waihenya.
+              Practical tactics on deliberate practice, applied AI, and building digital products people gladly pay for. Zero fluff, written weekly by David Waihenya.
             </p>
 
             {/* White pill button: Join The Private List */}
             <button
               onClick={() => setActiveModal('newsletter')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Join The Private List</span>
               <ArrowRight className="w-4 h-4" />
@@ -464,33 +427,33 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
         </div>
       </section>
 
-      {/* 5. GET THE BESTSELLING ROADMAP: FROM FIRST CLASS TO FIRST MILLION (With 3D Hardcover & Gold Badge) */}
+      {/* 5. FEATURED BOOK SPOTLIGHT: WHY ARE WE SELLING OUR TIME? */}
       <section className="relative w-full py-20 lg:py-32 bg-[#060813] border-b border-[#1e293b] overflow-hidden">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            {/* Left Column: Book Copy & Buy Button */}
+            {/* Left Column: Book Copy & CTA Buttons */}
             <div className="lg:col-span-6 text-left">
-              {/* Sky Blue Eyebrow */}
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
-                GET THE BESTSELLING ROADMAP
+              {/* Eyebrow */}
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+                FEATURED BOOK · NEW RELEASE
               </p>
 
               {/* Headline */}
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-4">
-                FROM FIRST CLASS TO FIRST MILLION
+                WHY ARE WE SELLING OUR TIME?
               </h2>
 
               {/* Subtitle description */}
               <p className="text-base sm:text-lg text-slate-300 font-sans leading-relaxed mb-8">
-                <strong className="text-white">A Kenyan Computer Science Graduate’s Roadmap from Skills to Income, Business and Wealth.</strong> Born out of the real journey from Namunyiri Primary to First Class Honors at the University of Embu to building real-world software companies.
+                <strong className="text-white">Rethinking Work, Money, Freedom and the Life We Are Trading Away.</strong> Your time is your life—spend it accordingly. A manifesto for reclaiming ownership through leverage, systems, and intentional living.
               </p>
 
               {/* White pill button: Get The Book Now */}
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => onNavigate('book')}
-                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
                 >
                   <span>Get The Book Now</span>
                   <ArrowRight className="w-4 h-4" />
@@ -498,68 +461,27 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
                 <button
                   onClick={() => setActiveModal('book-preview')}
-                  className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
+                  className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
                 >
                   Quick Preview
                 </button>
               </div>
             </div>
 
-            {/* Right Column: 3D Hardcover Book Mockup with Gold Seal Bestseller Badge */}
+            {/* Right Column: Book Cover */}
             <div className="lg:col-span-6 flex justify-center relative">
               <div 
                 className="relative cursor-pointer group"
                 onClick={() => onNavigate('book')}
               >
-                {/* Circular Gold Seal Badge */}
-                <div className="absolute -top-6 -right-6 sm:-right-8 z-30 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#ffd700] via-[#e6b800] to-[#b8860b] text-[#1a1200] p-1.5 shadow-[0_10px_25px_rgba(230,184,0,0.4)] flex items-center justify-center text-center transform rotate-12 group-hover:rotate-0 transition-transform duration-300">
-                  <div className="w-full h-full border border-dashed border-[#1a1200]/60 rounded-full flex flex-col items-center justify-center p-1">
-                    <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-wider leading-none">FIRST CLASS</span>
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-tight leading-tight">HONOURS</span>
-                    <span className="text-[7px] sm:text-[8px] font-extrabold uppercase tracking-widest text-emerald-950 mt-0.5">KENYA ROADMAP</span>
-                  </div>
+                <div className="relative w-[280px] sm:w-[320px] aspect-[1/1.45] rounded-r-xl rounded-l-sm bg-[#0b1324] shadow-[20px_25px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(229,185,39,0.2)] border border-[#e5b927]/40 transform lg:-rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden select-none">
+                  <img
+                    src="/assets/aistudio/h_7f6d673a.jpg"
+                    alt="Why Are We Selling Our Time? by David Waihenya"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none" />
                 </div>
-
-                {/* 3D Realistic Book Rendering: Emerald & Gold Palette */}
-                <div className="relative w-[280px] sm:w-[320px] aspect-[1/1.45] rounded-r-xl rounded-l-sm bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#022c22] p-6 sm:p-7 shadow-[20px_25px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(16,185,129,0.3)] border-r-2 border-t border-b border-[#fbbf24]/40 transform lg:-rotate-3 group-hover:rotate-0 transition-transform duration-500 flex flex-col justify-between select-none">
-                  
-                  {/* Left Spine Shadow indentation */}
-                  <div className="absolute left-0 top-0 bottom-0 w-5 bg-gradient-to-r from-black/60 via-black/25 to-transparent pointer-events-none rounded-l-sm border-r border-[#fbbf24]/30" />
-                  <div className="absolute left-4 top-0 bottom-0 w-1 bg-[#fbbf24]/20 pointer-events-none" />
-
-                  {/* Top Author Tag */}
-                  <div className="relative z-10 text-center border-b border-[#fbbf24]/40 pb-3">
-                    <p className="text-xs font-sans tracking-wider text-[#fef08a] uppercase font-bold">
-                      THE KENYAN ROADMAP PLAYBOOK
-                    </p>
-                    <p className="font-display font-extrabold text-sm sm:text-base tracking-widest text-white uppercase mt-0.5">
-                      DAVE WAIHENYA
-                    </p>
-                  </div>
-
-                  {/* Main Title: FROM FIRST CLASS TO FIRST MILLION */}
-                  <div className="relative z-10 text-center my-auto py-3">
-                    <h3 className="font-display font-black text-3xl sm:text-4xl text-white uppercase tracking-tight leading-[0.92]">
-                      FROM <br />
-                      <span className="text-[#fef08a]">FIRST CLASS</span> <br />
-                      TO FIRST <br />
-                      <span className="text-[#34d399]">MILLION</span>
-                    </h3>
-                  </div>
-
-                  {/* Subtitle & Bottom Bar */}
-                  <div className="relative z-10 text-center border-t border-[#fbbf24]/40 pt-3">
-                    <p className="text-[8px] sm:text-[9px] font-sans font-bold text-[#fef08a] uppercase tracking-wide leading-tight">
-                      A GRADUATE’S ROADMAP FROM SKILLS <br />TO INCOME, BUSINESS AND WEALTH.
-                    </p>
-                  </div>
-
-                  {/* Bottom realistic paper pages shadow */}
-                  <div className="absolute -bottom-3 right-1 left-4 h-3 bg-[#fef9c3] rounded-b border border-amber-300 shadow-md flex items-center justify-center overflow-hidden">
-                    <div className="w-full h-full opacity-40 bg-[repeating-linear-gradient(90deg,#b45309,#b45309_1px,transparent_1px,transparent_3px)]" />
-                  </div>
-                </div>
-
               </div>
             </div>
 
@@ -584,7 +506,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
               FREE KENYAN YOUTH &amp; BUILDER INITIATIVE
             </p>
 
@@ -601,7 +523,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             {/* White pill button */}
             <button
               onClick={() => setActiveModal('kings-club')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Join The Builders Club</span>
               <ArrowRight className="w-4 h-4" />
@@ -628,7 +550,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
               OUR COMPANIES &amp; STUDIOS
             </p>
 
@@ -645,7 +567,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             {/* White pill button */}
             <button
               onClick={() => setActiveModal('companies')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Explore Our Companies</span>
               <ArrowRight className="w-4 h-4" />
@@ -672,7 +594,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
               SPEAKING &amp; KEYNOTES
             </p>
 
@@ -690,7 +612,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={() => onNavigate('speaking')}
-                className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
               >
                 <span>Book Dave</span>
                 <ArrowRight className="w-4 h-4" />
@@ -698,7 +620,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               <button
                 onClick={() => setActiveModal('speaker')}
-                className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
+                className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
               >
                 Request Speaker Kit
               </button>
@@ -715,7 +637,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
             <div className="text-left max-w-2xl">
-              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                 ESSAYS &amp; FIELD NOTES
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-3">
@@ -728,7 +650,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
             <button
               onClick={() => onNavigate('blog')}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] hover:text-white transition-colors cursor-pointer self-start md:self-end"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e5b927] hover:text-white transition-colors cursor-pointer self-start md:self-end"
             >
               <span>View All Essays</span>
               <ArrowRight className="w-4 h-4" />
@@ -747,7 +669,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                     onNavigate('blog');
                   }
                 }}
-                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between text-left"
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between text-left"
               >
                 <div>
                   {/* Thumbnail Container */}
@@ -777,7 +699,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-[#00a8ff] transition-colors leading-snug mb-3 uppercase">
+                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-[#e5b927] transition-colors leading-snug mb-3 uppercase">
                       {post.title}
                     </h3>
 
@@ -790,9 +712,9 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
                 {/* Bottom Card Action */}
                 <div className="px-6 sm:px-7 pb-6 pt-2">
-                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#00a8ff] transition-colors uppercase tracking-wider">
+                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#e5b927] transition-colors uppercase tracking-wider">
                     <span>Read Article</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#00a8ff]" />
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#e5b927]" />
                   </div>
                 </div>
               </article>
@@ -803,7 +725,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
           <div className="mt-12 text-center">
             <button
               onClick={() => onNavigate('blog')}
-              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#00a8ff] hover:text-[#00a8ff] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#e5b927] hover:text-[#e5b927] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
             >
               <span>Explore All {data.blog.length} Essays &amp; Field Notes</span>
               <ArrowRight className="w-4 h-4" />
@@ -902,7 +824,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                 THE WAIHENYA DISPATCH
               </p>
               <p className="text-xs text-[#94a3b8]">
-                Weekly blueprints for African builders turning code into income.
+                Weekly playbooks for African builders turning ideas and technology into income.
               </p>
             </div>
           </div>
@@ -921,11 +843,11 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                   value={stripEmail}
                   onChange={(e) => setStripEmail(e.target.value)}
                   required
-                  className="flex-1 bg-[#090d16] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-4 py-3 rounded-full outline-none transition-colors"
+                  className="flex-1 bg-[#090d16] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-4 py-3 rounded-full outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer shadow-lg shrink-0"
+                  className="px-6 py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer shadow-lg shrink-0"
                 >
                   Subscribe for Free
                 </button>
@@ -965,7 +887,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 1: AMBITIOUS ENTREPRENEURS / DEVELOPERS */}
               {activeModal === 'ambitious-entrepreneurs' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Mentorship &amp; Roadmaps
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -976,11 +898,11 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       In 2022, I arrived at university without knowing how to write code. Through deliberate practice and building real systems, I graduated with First Class Honors and won global awards.
                     </p>
                     <p>
-                      This framework teaches you how to transition from academic tutorials to building production software that solves high-margin business problems.
+                      This framework teaches you how to move from classroom theory to building useful products that solve real business problems.
                     </p>
-                    <ul className="space-y-2 border-l-2 border-[#00a8ff] pl-3 text-white text-xs">
+                    <ul className="space-y-2 border-l-2 border-[#e5b927] pl-3 text-white text-xs">
                       <li>• Stop following tutorials: build software that solves a specific local friction</li>
-                      <li>• Master Applied AI, edge computing, and backend API reliability</li>
+                      <li>• Build practical AI tools and digital systems that businesses gladly pay for</li>
                       <li>• Package software solutions for businesses and earn your first million</li>
                     </ul>
                   </div>
@@ -990,16 +912,9 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                         setActiveModal(null);
                         onNavigate('book');
                       }}
-                      className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                      className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                     >
                       Get The Book Roadmap
-                    </button>
-                    <button
-                      onClick={handleDownloadBlueprint}
-                      className="px-6 py-2.5 bg-[#0e1424] text-white border border-[#1e293b] hover:border-[#00a8ff] font-bold text-xs uppercase tracking-wider rounded-full transition-all cursor-pointer flex items-center gap-2"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Download Blueprint</span>
                     </button>
                   </div>
                 </div>
@@ -1008,7 +923,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 2: BUSINESS BUILDERS */}
               {activeModal === 'ambitious-builders' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Waihenya Studios &amp; Ventures
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1019,13 +934,13 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       Most African businesses waste hundreds of hours every month answering repetitive WhatsApp inquiries, managing manual inventories, and reconciling paper documents.
                     </p>
                     <p>
-                      Through AI Solution Studio and Davamos Tech, we build edge-inference models and automated multi-agent systems that eliminate operational bottlenecks and protect margins.
+                      Through AI Solution Studio and Davamos Tech, we build practical AI tools and automated workflows that eliminate operational bottlenecks and protect margins.
                     </p>
                     <div className="p-4 rounded-xl bg-[#0e1424] border border-[#1e293b] space-y-2">
-                      <p className="text-white font-bold text-xs">Our Flagship Systems:</p>
-                      <p className="text-xs text-slate-400">1. Automated WhatsApp &amp; SMS Multi-Agent Support for SMBs</p>
-                      <p className="text-xs text-slate-400">2. Real-Time Computer Vision for Agricultural Crop Blight Detection (Mozilla Challenge)</p>
-                      <p className="text-xs text-slate-400">3. High-throughput custom web and cloud platforms</p>
+                      <p className="text-white font-bold text-xs">Our Flagship Solutions:</p>
+                      <p className="text-xs text-slate-400">1. Automated WhatsApp &amp; SMS Customer Support for SMBs</p>
+                      <p className="text-xs text-slate-400">2. Smart Crop Disease Detection for Farmers (Mozilla Challenge)</p>
+                      <p className="text-xs text-slate-400">3. Fast, dependable custom websites and business platforms</p>
                     </div>
                   </div>
                   <button
@@ -1033,7 +948,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       setActiveModal(null);
                       onNavigate('what-i-do');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Explore What I Do
                   </button>
@@ -1043,7 +958,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 3: YOUNG BUILDERS */}
               {activeModal === 'ambitious-youth' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Namunyiri to First Class
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1054,7 +969,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       I attended Namunyiri Primary School and St. Peter’s Moi’s Bridge Secondary School. I know what it feels like to dream without knowing how you will ever afford to start.
                     </p>
                     <p>
-                      The Young Builders Initiative provides free code audits, deliberate study roadmaps, and portfolio advice to 16-25 year olds who are serious about mastering technology.
+                      The Young Builders Initiative provides free project feedback, clear study roadmaps, and career advice to 16-25 year olds who are serious about mastering technology.
                     </p>
                   </div>
                   <button
@@ -1062,7 +977,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       setActiveModal(null);
                       onNavigate('story');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read The Full Journey
                   </button>
@@ -1072,7 +987,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 4: NEWSLETTER */}
               {activeModal === 'newsletter' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Weekly Builder Dispatch
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1095,11 +1010,11 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                         value={privateListEmail}
                         onChange={(e) => setPrivateListEmail(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
+                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
                       >
                         Subscribe to The Private List
                       </button>
@@ -1111,47 +1026,40 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 5: BOOK PREVIEW */}
               {activeModal === 'book-preview' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
-                    Quick Syllabus Preview
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                    Quick Book Preview
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
-                    From First Class to First Million
+                    Why Are We Selling Our Time?
                   </h3>
-                  <p className="text-xs text-[#00a8ff] font-semibold mb-4">
-                    A Kenyan Computer Science Graduate’s Roadmap from Skills to Income, Business and Wealth
+                  <p className="text-xs text-[#e5b927] font-semibold mb-4">
+                    Rethinking Work, Money, Freedom and the Life We Are Trading Away
                   </p>
                   <div className="space-y-3 text-xs text-slate-300 font-sans max-h-60 overflow-y-auto pr-2 mb-6">
                     <p className="border-b border-[#1e293b] pb-2">
-                      <strong className="text-white">Part I: The Ground Zero Reality</strong><br />
-                      Namunyiri to Embu: Why tutorials keep developers poor and how deliberate practice builds mastery in 36 months.
+                      <strong className="text-white">Part I: The Silent Transaction</strong><br />
+                      Examining why trading hours linearly caps both income and personal sovereignty.
                     </p>
                     <p className="border-b border-[#1e293b] pb-2">
-                      <strong className="text-white">Part II: The High-Leverage Craft</strong><br />
-                      Applied AI, edge computer vision, and building resilient software that solves high-margin business problems.
+                      <strong className="text-white">Part II: The Leverage Shift</strong><br />
+                      Moving from manual effort to repeatable assets—products, systems, and ownership.
                     </p>
                     <p className="border-b border-[#1e293b] pb-2">
-                      <strong className="text-white">Part III: The African Business Blueprint</strong><br />
-                      Packaging software solutions for local SMBs, closing corporate retainers, and solving revenue leakage.
+                      <strong className="text-white">Part III: Escaping Busyness</strong><br />
+                      Practical strategies for transitioning safely from fixed paychecks to autonomy.
                     </p>
                     <p>
-                      <strong className="text-white">Part IV: Perpetual Scale &amp; Sovereignty</strong><br />
-                      From hourly contractor to software equity, research, teaching, and holding tech companies across Africa.
+                      <strong className="text-white">Part IV: Spend Your Life Accordingly</strong><br />
+                      Structuring work around deep craft, meaningful impact, and true freedom.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <button
-                      onClick={handleDownloadBlueprint}
-                      className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer flex items-center gap-2"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download .MD Blueprint</span>
-                    </button>
                     <button
                       onClick={() => {
                         setActiveModal(null);
                         onNavigate('book');
                       }}
-                      className="px-6 py-2.5 bg-white text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-slate-200 transition-all cursor-pointer"
+                      className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                     >
                       View Books Page
                     </button>
@@ -1162,14 +1070,14 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 6: APEX BUILDERS CLUB RSVP */}
               {activeModal === 'kings-club' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Youth Community
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
                     Join The Apex Builders Club
                   </h3>
                   <p className="text-sm text-slate-300 font-sans mb-6">
-                    Connect with ambitious Kenyan builders, participate in live software architecture breakdowns, and receive direct code critiques from David Waihenya.
+                    Connect with ambitious Kenyan builders, participate in live product breakdowns, and receive direct feedback from David Waihenya.
                   </p>
 
                   {rsvpStatus === 'success' ? (
@@ -1185,7 +1093,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                         value={rsvpName}
                         onChange={(e) => setRsvpName(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <input
                         type="email"
@@ -1193,11 +1101,11 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                         value={rsvpEmail}
                         onChange={(e) => setRsvpEmail(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
+                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
                       >
                         Claim Free Invitation
                       </button>
@@ -1209,7 +1117,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 7: COMPANIES PORTFOLIO */}
               {activeModal === 'companies' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Waihenya Ventures Portfolio
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1223,14 +1131,14 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           href="https://ai-solution-studio.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
+                          className="text-[#e5b927] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
                       <p className="text-xs text-slate-300">
-                        Production multi-agent AI workflows, intelligent document comprehension, and low-latency API automations for African commercial enterprises.
+                        Smart AI workflows, automated customer support, and intelligent document tools built for growing African businesses.
                       </p>
                     </div>
 
@@ -1241,14 +1149,14 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           href="https://davamos.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
+                          className="text-[#e5b927] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
                       <p className="text-xs text-slate-300">
-                        High-velocity bespoke software engineering, scalable cloud backends, and responsive digital platforms for scaling startups and institutions.
+                        Custom websites, mobile tools, and dependable digital platforms built for ambitious startups and organizations.
                       </p>
                     </div>
 
@@ -1264,7 +1172,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       setActiveModal(null);
                       onNavigate('what-i-do');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     View All Services &amp; Capabilities
                   </button>
@@ -1274,7 +1182,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODAL 8: SPEAKER INQUIRY */}
               {activeModal === 'speaker' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Keynote Inquiry
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1298,7 +1206,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           value={speakerForm.name}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, name: e.target.value })}
                           required
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                         <input
                           type="email"
@@ -1306,7 +1214,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           value={speakerForm.email}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, email: e.target.value })}
                           required
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                       <input
@@ -1315,7 +1223,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                         value={speakerForm.event}
                         onChange={(e) => setSpeakerForm({ ...speakerForm, event: e.target.value })}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                       />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <input
@@ -1323,19 +1231,19 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                           placeholder="Proposed Date"
                           value={speakerForm.date}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, date: e.target.value })}
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                         <input
                           type="text"
                           placeholder="Location / Virtual"
                           value={speakerForm.location}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, location: e.target.value })}
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer mt-2"
+                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer mt-2"
                       >
                         Submit Speaker Inquiry
                       </button>
@@ -1347,7 +1255,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
               {/* MODALS 9-11: BLOG ESSAYS */}
               {activeModal === 'blog-1' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Career &amp; Wealth
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1358,7 +1266,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       In September 2022, I arrived at the University of Embu having never written a single line of code. No prior computer studies, no developer family background.
                     </p>
                     <p>
-                      The turning point was embracing deliberate practice: reading documentation directly, breaking down algorithms by hand, staying in the lab past 9:00 PM, and testing code on real-world problems.
+                      The turning point was embracing deliberate practice: studying deeply, breaking down hard problems step by step, staying in the lab past 9:00 PM, and applying what I learned to real-world needs.
                     </p>
                     <p>
                       Graduating with First Class Honors proved that talent is merely the starting line; relentless, structured execution is what separates wishful thinking from mastery.
@@ -1370,7 +1278,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       if (onSelectPost) onSelectPost('1');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>
@@ -1379,7 +1287,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {activeModal === 'blog-2' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Reality &amp; Action
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1399,7 +1307,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       if (onSelectPost) onSelectPost('2');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>
@@ -1408,7 +1316,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
 
               {activeModal === 'blog-3' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
                     Applied AI
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1428,7 +1336,7 @@ I am David Waihenya, a Computer Science graduate from the University of Embu, a 
                       if (onSelectPost) onSelectPost('3');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>

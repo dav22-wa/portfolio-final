@@ -56,7 +56,7 @@ export function Footer({ onNavigate }: FooterProps) {
             
             {/* Column 1: Explore (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
                 Explore
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -80,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             {/* Column 2: Ventures & Labs (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
                 Ventures &amp; Labs
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -100,7 +100,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => handleLinkClick('foundation')} className="hover:text-white transition-colors cursor-pointer text-[#00a8ff]">
+                  <button onClick={() => handleLinkClick('foundation')} className="hover:text-white transition-colors cursor-pointer text-[#e5b927]">
                     Waihenya Foundation
                   </button>
                 </li>
@@ -109,7 +109,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             {/* Column 3: Company (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
                 Company
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -143,7 +143,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://x.com/waihenya_david" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="X (Twitter)"
                 >
                   <Twitter className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://github.com/dav22-wa" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="GitHub"
                 >
                   <Github className="w-3.5 h-3.5" />
@@ -161,14 +161,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://www.linkedin.com/in/david-waihenya" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                 </a>
                 <a 
                   href="mailto:davidwaihenya254@gmail.com" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="Email"
                 >
                   <Mail className="w-3.5 h-3.5" />
@@ -204,7 +204,7 @@ export function Footer({ onNavigate }: FooterProps) {
       {/* Floating Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-6 right-6 z-50 w-11 h-11 bg-[#0e1424] text-white border border-[#1e293b] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:border-[#00a8ff] hover:text-[#00a8ff] hover:-translate-y-1 ${
+        className={`fixed bottom-6 right-6 z-50 w-11 h-11 bg-[#0e1424] text-white border border-[#1e293b] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:border-[#e5b927] hover:text-[#e5b927] hover:-translate-y-1 ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
         }`}
         aria-label="Scroll to top"

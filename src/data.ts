@@ -40,8 +40,8 @@ I spent countless nights in the labs, taking apart code simply to understand how
 ### The Breakthrough: Finding My Niche in AI
 About a year in, I discovered my passion: Artificial Intelligence. I didn't want to just build static pages; I wanted to build systems that could 'think' or, at least, make intelligent inferences based on data.
 
-I started small with basic regression models in Python using \`scikit-learn\`. Then, I moved onto neural networks with \`TensorFlow\` and \`OpenCV\`. 
-One of my definitive projects was my **Potato Early Blight Detection System**. I wanted to build something that could genuinely help smallholder farmers in Kenya catch crop disease early. The moment my model successfully identified its first diseased leaf, I knew I was meant to do this.
+I started small with simple prediction experiments, and soon moved on to building intelligent image-recognition tools. 
+One of my definitive projects was my **Potato Early Blight Detection System**. I wanted to build something that could genuinely help smallholder farmers in Kenya catch crop disease early. The moment my tool successfully identified its first diseased leaf, I knew I was meant to do this.
 
 ### What I Would Tell My Day-One Self
 1. **Embrace the Error Messages**: An error message isn't a sign of failure; it's the computer trying to guide you. Read them carefully.
@@ -59,22 +59,22 @@ It has been an incredible 3 years, and I am more excited than ever for the next 
       featured: false,
       author: "David Waihenya",
       authorRole: "First Class CS · Mozilla Challenge Winner · AI Systems Builder",
-      title: "Building Computer Vision for Smallholder Farmers: Inside Our Mozilla Award Architecture",
-      excerpt: "How we trained and deployed a lightweight CNN to detect potato early blight on offline edge devices, winning the global Mozilla Responsible Computing Challenge.",
+      title: "Building Computer Vision for Smallholder Farmers: Inside Our Mozilla Award Story",
+      excerpt: "How we created an offline mobile crop-scanning tool for smallholder farmers, winning the global Mozilla Responsible Computing Challenge.",
       image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1200",
       content: `
-In 2024, our team won the worldwide **Mozilla Responsible Computing Challenge**. The objective wasn't to build a flashy tech demo for investors in San Francisco; it was to build a system that works in rural Kenya where 4G signals disappear and electricity is intermittent.
+In 2024, our team won the worldwide **Mozilla Responsible Computing Challenge**. The objective wasn't to build a flashy tech demo for investors in San Francisco; it was to build a tool that works in rural Kenya where 4G signals disappear and electricity is intermittent.
 
 Smallholder potato farmers were losing up to 40% of their harvest to early and late blight simply because by the time human eyes spot the damage, the fungus has already spread through the field.
 
-### The Technical Constraints
-When designing for agricultural cooperatives in Embu and Nyandarua, you cannot rely on high-bandwidth cloud APIs. Every assumption Silicon Valley makes about cloud compute breaks down:
-1. **Zero Guaranteed Connectivity**: The inference model must execute entirely on-device, whether that is a low-end Android phone or a solar-powered Raspberry Pi edge unit.
-2. **Quantized Footprint**: We quantized our convolutional neural network down to an INT8 TensorFlow Lite model weighing under 12MB with negligible accuracy degradation (98.4% validation precision).
-3. **Actionable Remediation**: An alert that says "Alternaria solani detected (0.94)" is useless to an elderly farmer. The interface must provide localized, organic spray remedies and quarantine steps in Swahili and English.
+### Designed for Real Farm Conditions
+When designing for agricultural cooperatives in Embu and Nyandarua, you cannot rely on constant fast internet. Every assumption made for big-city office users breaks down:
+1. **Works Without Internet**: The scanning tool runs directly on everyday Android phones in the field—no mobile data required.
+2. **Fast & Lightweight**: We optimized the tool to fit comfortably on modest smartphones while keeping 98.4% detection accuracy.
+3. **Clear, Practical Guidance**: A technical warning label is useless to a busy farmer. The app delivers straightforward, step-by-step organic treatment and quarantine guidance in Swahili and English.
 
-### Ethical Machine Learning in Action
-Winning the Mozilla Challenge affirmed a deep belief: responsible computing is not about writing philosophy papers—it is about designing software that respects the real constraints, privacy, and sovereignty of the people using it.
+### Ethical AI in Action
+Winning the Mozilla Challenge affirmed a deep belief: responsible technology is not about writing philosophy papers—it is about designing tools that respect the real constraints, privacy, and dignity of the people using them.
       `
     },
     {
@@ -89,7 +89,7 @@ Winning the Mozilla Challenge affirmed a deep belief: responsible computing is n
       excerpt: "Everyone is chasing a job at a big company. I think the real opportunity is building the companies everyone else wants to work at.",
       image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200",
       content: `
-In Kenya's rapidly growing tech ecosystem, there is a prominent default path for computer science students: graduate, polish your leetcode skills, and try to land a job at one of the "Big Tech" branches in Nairobi. 
+In Kenya's rapidly growing tech ecosystem, there is a prominent default path for computer science students: graduate, polish your interview prep, and try to land a job at one of the "Big Tech" branches in Nairobi. 
 
 While there is nothing wrong with employment, I believe we are missing a massive opportunity if we only prepare ourselves to be employees. Kenya needs **builders**.
 
@@ -123,16 +123,16 @@ We have the talent. We have the drive. We just need to aim our keyboards at the 
       content: `
 Access to justice is a luxury in many parts of the world. In Kenya, understanding the complexities of the law, navigating the bureaucracy, and knowing your basic constitutional rights can feel like an impossible task for the ordinary citizen. 
 
-This realization hit me hard when I started exploring Natural Language Processing (NLP) and Large Language Models (LLMs). The question became: *Can AI bridge the knowledge gap between the law and the citizen?*
+This realization hit me hard when I started exploring conversational AI. The question became: *Can AI bridge the knowledge gap between the law and the citizen?*
 
 ### The Birth of a Concept
-I started working on a concept called **Sheria Assist**. The idea was to create a chatbot that could take plain English (and potentially Swahili) queries about basic legal rights, tenancy agreements, or employment law, and provide accurate, understandable answers based on the Kenyan Constitution and penal code.
+I started working on a concept called **Sheria Assist**. The idea was to create an assistant that could take plain English (and potentially Swahili) questions about basic legal rights, tenancy agreements, or employment law, and provide accurate, understandable answers based on the Kenyan Constitution and penal code.
 
-### The Challenges of AI in Law
-Building this taught me several crucial lessons about AI safety and reliability:
-1. **Hallucination is Dangerous**: A chatbot giving a slightly wrong recipe is funny. A chatbot giving wrong legal advice can land someone in jail. I had to learn about Retrieval-Augmented Generation (RAG) to ensure the model grounded its answers strictly in legal documents.
-2. **Context is Everything**: Legal questions are rarely straightforward. "Can my landlord evict me?" depends entirely on the context of the lease, the notice given, and rent payment history. The AI needed to learn to ask clarifying questions rather than just spitting out a "Yes" or "No".
-3. **Accessibility**: A legal chatbot is useless if people can't access it. It couldn't just live on a heavy web application; it needed to be lightweight, easy to use on mobile, and ideally accessible via simple messaging platforms.
+### Making AI Safe & Useful
+Building this taught me several crucial lessons about reliability and trust:
+1. **Accuracy Matters**: An assistant giving a slightly wrong recipe is funny. Giving wrong legal information can hurt someone's life. Every answer had to be grounded strictly in verified legal documents rather than guesswork.
+2. **Context is Everything**: Legal questions are rarely straightforward. "Can my landlord evict me?" depends entirely on the lease, the notice given, and rent history. The assistant needed to ask clarifying questions rather than giving a blind "Yes" or "No".
+3. **Accessibility**: A legal assistant is useless if people can't reach it. It had to be simple, fast on any phone, and accessible through everyday messaging platforms.
 
 ### The Road Ahead
 While building safe, production-ready AI for the legal sector takes time and rigorous testing, the experiment proved something to me. AI's real power isn't in replacing lawyers; it's in democratizing access to basic legal knowledge so that the ordinary person isn't operating in the dark.
@@ -155,16 +155,16 @@ When you start freelancing as a computer science student in Kenya, the temptatio
 Over the past three years, navigating student life, First Class academic goals, and client work, I transitioned from an ad-hoc freelancer into running Davamos Tech. Here are the 5 lessons that made all the difference:
 
 ### 1. Stop Selling Hours; Sell Solved Inefficiencies
-Clients don't care how many lines of CSS you wrote or how pretty your flexbox grid is. They care about: *Does this system make my staff faster? Does it save me KES 50,000 a month in manual bookkeeping? Does it look professional enough to close deals?* Price the outcome, not the hour.
+Clients don't care how long something took behind the scenes. They care about: *Does this tool make my staff faster? Does it save me KES 50,000 a month in manual bookkeeping? Does it look professional enough to win bigger clients?* Price the outcome, not the hour.
 
 ### 2. Contracts and Scopes Are Non-Negotiable
-In early freelancing, scope creep will devour your study hours. A client asks for "one small extra button" that actually requires building an entire backend authentication and payment web hook. Write explicit deliverables, milestones, and payment schedules upfront.
+In early freelancing, scope creep will devour your time. A client asks for "one small extra button" that actually requires rebuilding account sign-ins and payment tracking. Write explicit deliverables, milestones, and payment schedules upfront.
 
-### 3. Build Reusable Internal Libraries
-Every time you build an authentication flow, a database connection pool, or an M-Pesa integration, package it. Don't write boilerplate from scratch on client time. This is how Davamos Tech delivers custom systems in 2 weeks while others take 2 months.
+### 3. Build Proven, Repeatable Building Blocks
+Every time you solve a common business need—like customer sign-in or M-Pesa payments—turn it into a proven template. Don't reinvent the wheel on client time. This is how Davamos Tech delivers custom platforms in 2 weeks while others take 2 months.
 
 ### 4. Communication Beats Perfection
-Technical developers often disappear into their IDEs for three weeks and emerge with something completely different from what the client envisioned. Send short Loom recordings, progress URLs, and weekly updates. Transparency builds repeat business.
+Builders often disappear behind closed doors for three weeks and emerge with something completely different from what the client envisioned. Send short video walkthroughs, live preview links, and weekly updates. Transparency builds repeat business.
 
 ### 5. Transition from Solo Freelancer to Venture Builder
 Freelancing is active income—if you stop coding, the revenue stops. The long game is taking the cash flow from client delivery and reinvesting it into proprietary platforms, SaaS tools like SYNERGY, and equity ventures.
@@ -187,10 +187,10 @@ When I received my First Class Honours degree in BSc. Computer Science from the 
 Achieving academic distinction while concurrently building real products and competing globally wasn't achieved by pulling frantic all-nighters before exams. It came down to three specific operating habits:
 
 ### 1. The 2-Hour Lab Immersion Rule
-Lecture slides give you vocabulary; the compiler gives you truth. Every afternoon after lectures, I spent a non-negotiable two hours in the computer lab writing code that directly implemented that morning's lecture—whether it was Dijkstra's shortest path, relational schema normal forms, or multi-threaded CPU schedulers. By exam week, the concepts were muscle memory.
+Lecture slides give you vocabulary; hands-on practice gives you truth. Every afternoon after lectures, I spent a non-negotiable two hours in the computer lab building small projects that put that morning's lesson into action. By exam week, the concepts were second nature.
 
 ### 2. Learn by Building, Not Memorizing
-When we studied databases, I didn't just write SQL queries on paper. I built a working campus event attendance system connected to PostgreSQL. When we covered computer vision, I collected leaf samples and trained a blight detection CNN. Real projects give abstract theory concrete anchors in your brain.
+When we studied records and data systems, I didn't just write answers on paper—I built a working campus event attendance tool. When we covered visual intelligence, I collected real leaf samples and built a crop disease detector. Real projects give abstract theory concrete anchors in your brain.
 
 ### 3. Ruthless Time Architecture
 You cannot freelance, build AI models, and earn top academic standing if your time leaks into unproductive distraction. I blocked mornings for deep academic focus, afternoons for laboratory programming, and evenings for venture development. Boundaries protect your energy and prevent burnout.
@@ -237,7 +237,7 @@ The degree is the foundation. The real education is the discipline you develop e
       tags: ["Web"],
       stack: ["React", "Custom Cloud", "Node.js", "Bespoke Agency"],
       date: "Active Venture",
-      description: "A premier custom software engineering and tech agency crafting blazing-fast web platforms, bespoke mobile systems, and scalable enterprise server/database architectures.",
+      description: "A premier digital studio crafting fast websites, mobile tools, and custom business platforms for founders and growing companies.",
       links: [{ label: "Visit Davamos Tech ↗", url: "https://davamos.vercel.app/" }]
     },
     {

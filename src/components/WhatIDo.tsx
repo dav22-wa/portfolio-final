@@ -70,7 +70,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
 
   if (activeTab === 'foundation') {
     return (
-      <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#00a8ff] selection:text-black">
+      <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#e5b927] selection:text-black">
         <WaihenyaFoundation 
           onNavigate={onNavigate} 
           onSwitchToVentures={() => {
@@ -84,7 +84,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
   }
 
   return (
-    <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#00a8ff] selection:text-black overflow-x-hidden">
+    <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#e5b927] selection:text-black overflow-x-hidden">
       
       {/* 1. HERO SECTION (Matching Dan Martell Ventures Hero Style) */}
       <section className="relative w-full min-h-[80vh] sm:min-h-[85vh] lg:min-h-[92vh] flex items-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-36 lg:pt-40 overflow-hidden border-b border-[#1e293b]">
@@ -108,7 +108,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-xs sm:text-sm font-bold tracking-wider text-[#00a8ff] uppercase mb-4"
+              className="text-xs sm:text-sm font-bold tracking-wider text-[#e5b927] uppercase mb-4"
             >
               WAIHENYA VENTURES · AI SOLUTION STUDIO
             </motion.p>
@@ -121,7 +121,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               className="font-sans font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white uppercase tracking-tight leading-[0.98] sm:leading-[0.95] mb-5 sm:mb-6 drop-shadow-2xl"
             >
               BUILDING <br />
-              <span className="text-[#00a8ff]">WHAT’S NEXT.</span>
+              <span className="text-[#e5b927]">WHAT’S NEXT.</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -143,17 +143,17 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             >
               <button
                 onClick={scrollToPortfolio}
-                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-[#00a8ff] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(0,168,255,0.4)] cursor-pointer text-center"
+                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-[#e5b927] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(229, 185, 39,0.4)] cursor-pointer text-center"
               >
                 Explore Our Companies
               </button>
 
               <button
                 onClick={() => onNavigate ? onNavigate('careers') : window.location.assign('/#careers')}
-                className="w-full sm:w-auto px-6 py-3.5 sm:py-4 text-white hover:text-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3.5 sm:py-4 text-white hover:text-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Careers</span>
-                <ArrowRight className="w-4 h-4 text-[#00a8ff]" />
+                <ArrowRight className="w-4 h-4 text-[#e5b927]" />
               </button>
             </motion.div>
 
@@ -168,7 +168,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             
             {/* Logo 1: AI Solution Studio */}
             <div className="flex items-center gap-2.5 font-sans font-black text-lg sm:text-xl text-white uppercase tracking-wider group cursor-pointer" onClick={scrollToPortfolio}>
-              <div className="w-7 h-7 rounded-lg bg-[#0c101d] border border-[#1e293b] flex items-center justify-center p-1.5 group-hover:border-[#00a8ff] transition-colors">
+              <div className="w-7 h-7 rounded-lg bg-[#0c101d] border border-[#1e293b] flex items-center justify-center p-1.5 group-hover:border-[#e5b927] transition-colors">
                 <ApexLogoSvg size="100%" variant="default" />
               </div>
               <span>AI SOLUTION STUDIO</span>
@@ -176,20 +176,20 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
 
             {/* Logo 2: Davamos Tech */}
             <div className="flex items-center gap-2 font-sans font-bold text-base sm:text-lg text-slate-300 hover:text-white transition-colors cursor-pointer" onClick={scrollToPortfolio}>
-              <Globe className="w-5 h-5 text-[#00a8ff]" />
+              <Globe className="w-5 h-5 text-[#e5b927]" />
               <span>DAVAMOS TECH</span>
             </div>
 
             {/* Logo 3: AgriScan AI */}
             <div className="flex items-center gap-2 font-sans font-bold text-base sm:text-lg text-slate-300 hover:text-white transition-colors cursor-pointer" onClick={scrollToPortfolio}>
-              <ShieldCheck className="w-5 h-5 text-[#00a8ff]" />
+              <ShieldCheck className="w-5 h-5 text-[#e5b927]" />
               <span>AGRISCAN AI</span>
-              <span className="text-[10px] font-semibold text-[#00a8ff] ml-0.5">· MOZILLA</span>
+              <span className="text-[10px] font-semibold text-[#e5b927] ml-0.5">· MOZILLA</span>
             </div>
 
             {/* Logo 4: SYNERGY Platform */}
             <div className="flex items-center gap-2 font-sans font-bold text-base sm:text-lg text-slate-300 hover:text-white transition-colors cursor-pointer" onClick={scrollToPortfolio}>
-              <Cpu className="w-5 h-5 text-[#00a8ff]" />
+              <Cpu className="w-5 h-5 text-[#e5b927]" />
               <span>SYNERGY LABS</span>
             </div>
 
@@ -218,7 +218,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
           {/* Header Row (Two columns exactly as in screenshot) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 lg:mb-20">
             <div className="lg:col-span-7">
-              <span className="text-xs font-bold tracking-wider text-[#0284c7] uppercase mb-2 block">
+              <span className="text-xs font-bold tracking-wider text-[#b4850a] uppercase mb-2 block">
                 THE COMPANIES
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -235,7 +235,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             
             {/* CARD 1 (Top Left / Wide Card): AI Solution Studio (Light Off-White Card matching "hello, Frank." style) */}
-            <div className="md:col-span-12 lg:col-span-8 bg-[#f8fafc] border border-slate-200 rounded-3xl p-8 sm:p-12 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:border-[#0284c7]/50 transition-all">
+            <div className="md:col-span-12 lg:col-span-8 bg-[#f8fafc] border border-slate-200 rounded-3xl p-8 sm:p-12 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:border-[#b4850a]/50 transition-all">
               
               <div>
                 {/* Header */}
@@ -262,11 +262,11 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                   <div className="relative z-10 flex items-center justify-center h-full min-h-[200px] py-4">
                     {/* Center Core Node */}
                     <div className="relative z-20 flex flex-col items-center">
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-950 text-white flex items-center justify-center p-2.5 sm:p-3 shadow-2xl border-2 border-[#0284c7]">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-950 text-white flex items-center justify-center p-2.5 sm:p-3 shadow-2xl border-2 border-[#b4850a]">
                         <ApexLogoSvg size="100%" variant="default" />
                       </div>
                       <span className="text-xs font-semibold text-slate-900 mt-2 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-sm whitespace-nowrap">
-                        Studio Agent Core
+                        AI Solution Studio
                       </span>
                     </div>
 
@@ -281,35 +281,35 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                     {/* Node 1: WhatsApp / CRM */}
                     <div className="absolute top-[12%] sm:top-[18%] left-[6%] sm:left-[14%] bg-white border border-slate-300 rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-md">
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 shrink-0" />
-                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">WhatsApp CRM</span>
+                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">WhatsApp Support</span>
                     </div>
 
-                    {/* Node 2: PostgreSQL / Databases */}
+                    {/* Node 2: Business Records */}
                     <div className="absolute bottom-[12%] sm:bottom-[18%] left-[8%] sm:left-[18%] bg-white border border-slate-300 rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-md">
-                      <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-blue-500 shrink-0" />
-                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">PostgreSQL</span>
+                      <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#e5b927] shrink-0" />
+                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">Business Records</span>
                     </div>
 
                     {/* Node 3: Stripe / M-Pesa */}
                     <div className="absolute top-[12%] sm:top-[18%] right-[6%] sm:right-[14%] bg-white border border-slate-300 rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-md">
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-indigo-500 shrink-0" />
-                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">M-Pesa / Stripe</span>
+                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">M-Pesa / Payments</span>
                     </div>
 
-                    {/* Node 4: Documents & RAG */}
+                    {/* Node 4: Knowledge Base */}
                     <div className="absolute bottom-[12%] sm:bottom-[18%] right-[8%] sm:right-[16%] bg-white border border-slate-300 rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-md">
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-500 shrink-0" />
-                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">Vector RAG</span>
+                      <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">Smart Documents</span>
                     </div>
                   </div>
 
-                  {/* Architecture footer badge */}
+                  {/* Footer badge */}
                   <div className="relative z-10 flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500 font-sans">
                     <span className="flex items-center gap-1.5 font-medium text-slate-700">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      Continuous System Synchronization
+                      Always-On Business Operations
                     </span>
-                    <span className="text-slate-400">Zero Data Loss SLA</span>
+                    <span className="text-slate-400">Built for Reliability</span>
                   </div>
                 </div>
 
@@ -341,7 +341,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             </div>
 
             {/* CARD 2 (Top Right / Dark Tall Card): AgriScan AI */}
-            <div className="md:col-span-12 lg:col-span-4 bg-[#0a0e18] border border-[#1e293b] rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#00a8ff]/60 transition-all text-white">
+            <div className="md:col-span-12 lg:col-span-4 bg-[#0a0e18] border border-[#1e293b] rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#e5b927]/60 transition-all text-white">
               
               <div>
                 {/* Header */}
@@ -349,7 +349,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                   <span className="font-sans font-black text-xl text-white uppercase tracking-wider">
                     AgriScan AI
                   </span>
-                  <span className="text-xs font-medium text-[#00a8ff]">
+                  <span className="text-xs font-medium text-[#e5b927]">
                     Mozilla Winner
                   </span>
                 </div>
@@ -357,8 +357,8 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                 {/* Smartphone Diagnostic Scan Screen Mockup */}
                 <div className="relative w-full aspect-[4/5] bg-[#060813] border border-[#1e293b] rounded-2xl overflow-hidden mb-6 shadow-inner p-4 flex flex-col justify-between font-sans">
                   <div className="flex items-center justify-between text-xs text-slate-300 border-b border-[#1e293b] pb-2">
-                    <span className="flex items-center gap-1.5 text-[#00a8ff] font-medium">
-                      <span className="w-2 h-2 rounded-full bg-[#00a8ff]" />
+                    <span className="flex items-center gap-1.5 text-[#e5b927] font-medium">
+                      <span className="w-2 h-2 rounded-full bg-[#e5b927]" />
                       Edge Vision v2.4
                     </span>
                     <span className="text-slate-400">Offline Ready</span>
@@ -373,7 +373,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                         className="w-full h-full object-cover filter brightness-75"
                       />
                       {/* Scanning Reticle & Bounding Box */}
-                      <div className="absolute inset-4 border border-dashed border-[#00a8ff]/70 rounded-lg pointer-events-none flex items-end p-2.5">
+                      <div className="absolute inset-4 border border-dashed border-[#e5b927]/70 rounded-lg pointer-events-none flex items-end p-2.5">
                         <span className="bg-black/80 text-white font-medium text-xs px-2.5 py-1 rounded backdrop-blur-sm border border-white/10">
                           Potato Early Blight · 98.7%
                         </span>
@@ -394,7 +394,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-2 font-sans">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#e5b927] mb-2 font-sans">
                     COMPUTER VISION / AGTECH
                   </p>
                   <h3 className="font-sans font-black text-xl sm:text-2xl text-white uppercase tracking-tight mb-2">
@@ -410,7 +410,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               <div className="pt-4 border-t border-[#1e293b]">
                 <button
                   onClick={() => setActiveModal('agriscan-modal')}
-                  className="w-full py-3 rounded-full bg-[#131a2c] border border-[#1e293b] hover:border-[#00a8ff] hover:text-[#00a8ff] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                  className="w-full py-3 rounded-full bg-[#131a2c] border border-[#1e293b] hover:border-[#e5b927] hover:text-[#e5b927] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   Explore AgriScan AI
                 </button>
@@ -440,20 +440,20 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
 
               {/* Bottom Text Content & Button */}
               <div className="relative z-10 text-left">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-2 font-sans">
-                  BESPOKE SOFTWARE / CLOUD ENGINEERING
+                <p className="text-xs font-bold uppercase tracking-wider text-[#e5b927] mb-2 font-sans">
+                  CUSTOM SOFTWARE / DIGITAL PLATFORMS
                 </p>
                 <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
                   Great companies need rock-solid software.
                 </h3>
                 <p className="text-sm text-slate-200 leading-relaxed mb-6">
-                  David Waihenya and the Davamos team engineer high-concurrency web platforms, mobile backends, and scalable cloud architectures with zero bloat and sub-100ms latency.
+                  David Waihenya and the Davamos team build fast, reliable websites, mobile tools, and custom business platforms designed to help your company grow without technical headaches.
                 </p>
                 <a
                   href="https://davamos.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-[#00a8ff] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xl"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-[#e5b927] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xl"
                 >
                   <span>Visit Davamos Tech</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -462,51 +462,51 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             </div>
 
             {/* CARD 4 (Bottom Right / AI Engine Dashboard Card): SYNERGY Platform */}
-            <div className="md:col-span-12 lg:col-span-7 bg-[#080d1a] border border-[#1e293b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#00a8ff]/60 transition-all text-white">
+            <div className="md:col-span-12 lg:col-span-7 bg-[#080d1a] border border-[#1e293b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#e5b927]/60 transition-all text-white">
               
               <div>
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-2.5">
-                    <Cpu className="w-6 h-6 text-[#00a8ff]" />
+                    <Cpu className="w-6 h-6 text-[#e5b927]" />
                     <span className="font-sans font-black text-xl text-white uppercase tracking-wider">
                       SYNERGY &amp; VELOX AI
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-[#00a8ff]">
-                    Multi-Agent AI
+                  <span className="text-xs font-medium text-[#e5b927]">
+                    Intelligent Tools
                   </span>
                 </div>
 
-                {/* Dashboard Engine Mockup */}
+                {/* Product Preview Card */}
                 <div className="relative w-full aspect-auto sm:aspect-[21/9] bg-[#04060d] border border-[#1e293b] rounded-2xl p-4 sm:p-5 mb-8 shadow-inner overflow-hidden font-sans">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1e293b] pb-3 mb-4 text-xs text-slate-300 gap-1.5">
                     <span className="text-white font-medium flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                      The AI Conversation &amp; Safety Engine
+                      Conversation &amp; Safety Assistant
                     </span>
-                    <span className="text-slate-400">Latency: 142ms</span>
+                    <span className="text-slate-400">Real-Time Protection</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                    {/* Left Pane: Multi-Agent Dispatch */}
+                    {/* Left Pane */}
                     <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3.5 flex flex-col justify-between text-left">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-semibold text-white">Agent Pipeline</span>
-                        <span className="text-xs text-[#00a8ff] font-medium">Active</span>
+                        <span className="text-xs font-semibold text-white">Safety Overview</span>
+                        <span className="text-xs text-[#e5b927] font-medium">Active</span>
                       </div>
                       <div className="space-y-2 text-xs text-slate-300">
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-300">Audio Stream Sync</span>
+                          <span className="text-slate-300">Live Audio Screening</span>
                           <span className="font-medium text-emerald-400">100%</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-300">Sentiment Score</span>
-                          <span className="font-medium text-emerald-400">0.98</span>
+                          <span className="text-slate-300">Detection Accuracy</span>
+                          <span className="font-medium text-emerald-400">98%</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-300">Vector Context</span>
-                          <span className="font-medium text-slate-400">Indexed</span>
+                          <span className="text-slate-300">Instant Safeguards</span>
+                          <span className="font-medium text-slate-400">Enabled</span>
                         </div>
                       </div>
                     </div>
@@ -522,7 +522,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                         {[40, 75, 95, 30, 85, 60, 100, 45, 90, 35, 70, 50].map((h, i) => (
                           <div
                             key={i}
-                            className="w-1 bg-[#00a8ff] rounded-full transition-all duration-300 opacity-90"
+                            className="w-1 bg-[#e5b927] rounded-full transition-all duration-300 opacity-90"
                             style={{ height: `${h}%` }}
                           />
                         ))}
@@ -536,7 +536,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-2 font-sans">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#e5b927] mb-2 font-sans">
                     AI / CUSTOM SYSTEM DEVELOPMENT
                   </p>
                   <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
@@ -552,7 +552,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               <div className="pt-4 border-t border-[#1e293b] flex items-center justify-between">
                 <button
                   onClick={() => setActiveModal('synergy-modal')}
-                  className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] hover:text-[#00a8ff] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                  className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#e5b927] hover:text-[#e5b927] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   Build with AI Solution Studio
                 </button>
@@ -562,19 +562,19 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             </div>
 
             {/* CARD 5: THE PHILANTHROPIC INITIATIVE: WAIHENYA FOUNDATION */}
-            <div className="md:col-span-12 bg-gradient-to-r from-[#070b16] via-[#091226] to-[#070b16] border border-[#1e293b] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden group hover:border-[#00a8ff]/60 transition-all text-white">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-[#00a8ff]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="md:col-span-12 bg-gradient-to-r from-[#070b16] via-[#091226] to-[#070b16] border border-[#1e293b] rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden group hover:border-[#e5b927]/60 transition-all text-white">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-[#e5b927]/10 rounded-full blur-3xl pointer-events-none" />
               
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 text-left space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#0c101d] border border-[#00a8ff]/40 flex items-center justify-center text-[#00a8ff]">
-                      <Heart className="w-5 h-5 text-[#00a8ff]" />
+                    <div className="w-9 h-9 rounded-xl bg-[#0c101d] border border-[#e5b927]/40 flex items-center justify-center text-[#e5b927]">
+                      <Heart className="w-5 h-5 text-[#e5b927]" />
                     </div>
                     <span className="font-sans font-black text-xl sm:text-2xl text-white uppercase tracking-wider">
                       THE WAIHENYA FOUNDATION
                     </span>
-                    <span className="text-xs font-medium text-[#00a8ff]">
+                    <span className="text-xs font-medium text-[#e5b927]">
                       Social Impact
                     </span>
                   </div>
@@ -610,7 +610,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                       window.location.hash = 'foundation';
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="w-full sm:w-auto px-8 py-4 bg-[#00a8ff] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(0,168,255,0.4)] cursor-pointer text-center"
+                    className="w-full sm:w-auto px-8 py-4 bg-[#e5b927] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(229, 185, 39,0.4)] cursor-pointer text-center"
                   >
                     Enter Foundation Page →
                   </button>
@@ -635,12 +635,12 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             
             {/* Left Column: Dramatic editorial photo of David Waihenya speaking */}
             <div className="lg:col-span-6 flex flex-col text-left">
-              <span className="text-xs font-bold tracking-wider text-[#00a8ff] uppercase mb-3 block font-sans">
+              <span className="text-xs font-bold tracking-wider text-[#e5b927] uppercase mb-3 block font-sans">
                 BEHIND THE COMPANIES
               </span>
               <h2 className="font-sans font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[0.94] mb-8">
                 PEOPLE WHO BUILD. <br />
-                <span className="text-[#00a8ff]">IDEAS THAT MOVE.</span>
+                <span className="text-[#e5b927]">IDEAS THAT MOVE.</span>
               </h2>
 
               {/* Subject Portrait Photo */}
@@ -652,7 +652,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04060d] via-transparent to-transparent opacity-85" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-xs font-bold tracking-wider text-[#00a8ff] uppercase font-sans">
+                  <p className="text-xs font-bold tracking-wider text-[#e5b927] uppercase font-sans">
                     FOUNDER &amp; SYSTEMS ARCHITECT
                   </p>
                   <p className="text-xl font-sans font-black text-white uppercase">David Waihenya</p>
@@ -672,7 +672,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               {/* Principle 01 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-base font-bold text-[#00a8ff] font-sans">01</span>
+                  <span className="text-base font-bold text-[#e5b927] font-sans">01</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Built from experience.
                   </h3>
@@ -685,7 +685,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               {/* Principle 02 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-base font-bold text-[#00a8ff] font-sans">02</span>
+                  <span className="text-base font-bold text-[#e5b927] font-sans">02</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Better, together.
                   </h3>
@@ -698,7 +698,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               {/* Principle 03 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-base font-bold text-[#00a8ff] font-sans">03</span>
+                  <span className="text-base font-bold text-[#e5b927] font-sans">03</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Useful beats complicated.
                   </h3>
@@ -712,7 +712,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               <div className="pt-4">
                 <button
                   onClick={() => setActiveModal('consultation-modal')}
-                  className="px-8 py-3.5 bg-white text-black hover:bg-[#00a8ff] hover:text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-xl cursor-pointer inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black hover:bg-[#e5b927] hover:text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-xl cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>Book Studio Consultation</span>
                   <ArrowRight className="w-4 h-4" />
@@ -733,7 +733,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
             
             {/* Left Headline */}
             <div className="lg:col-span-7 text-left">
-              <span className="text-xs font-bold tracking-wider text-[#0284c7] uppercase mb-2 block font-sans">
+              <span className="text-xs font-bold tracking-wider text-[#b4850a] uppercase mb-2 block font-sans">
                 YOUR NEXT CHAPTER
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -749,7 +749,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               </p>
               <button
                 onClick={() => onNavigate ? onNavigate('careers') : window.location.assign('/#careers')}
-                className="px-8 py-4 bg-[#00a8ff] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-slate-950 hover:text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
+                className="px-8 py-4 bg-[#e5b927] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-slate-950 hover:text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
               >
                 <span>Explore Open Roles</span>
                 <ArrowRight className="w-4 h-4" />
@@ -772,7 +772,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               <div className="font-sans font-black text-sm uppercase tracking-wider text-white">
                 THE WAIHENYA DISPATCH
               </div>
-              <div className="text-xs text-[#00a8ff] font-medium">
+              <div className="text-xs text-[#e5b927] font-medium">
                 The weekly email that builds real software systems.
               </div>
             </div>
@@ -789,11 +789,11 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               type="email"
               required
               placeholder="Enter your email"
-              className="px-4 py-2.5 rounded-full bg-[#0c101d] border border-[#1e293b] text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#00a8ff] w-full md:w-72"
+              className="px-4 py-2.5 rounded-full bg-[#0c101d] border border-[#1e293b] text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#e5b927] w-full md:w-72"
             />
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-colors cursor-pointer shrink-0"
+              className="px-6 py-2.5 rounded-full bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-colors cursor-pointer shrink-0"
             >
               Subscribe
             </button>
@@ -819,15 +819,15 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
               </button>
 
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#04060d] border border-[#1e293b] flex items-center justify-center p-2 text-[#00a8ff]">
+                <div className="w-10 h-10 rounded-xl bg-[#04060d] border border-[#1e293b] flex items-center justify-center p-2 text-[#e5b927]">
                   <ApexLogoSvg size="100%" variant="default" />
                 </div>
                 <div>
                   <h3 className="font-sans font-black text-lg text-white uppercase">
                     AI SOLUTION STUDIO
                   </h3>
-                  <p className="text-xs font-semibold text-[#00a8ff]">
-                    Direct Architecture &amp; System Consultation
+                  <p className="text-xs font-semibold text-[#e5b927]">
+                    Direct AI &amp; Software Consultation
                   </p>
                 </div>
               </div>
@@ -839,7 +839,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                   </div>
                   <h4 className="text-lg font-bold text-white uppercase">Consultation Inquiry Received</h4>
                   <p className="text-xs text-slate-300 max-w-sm mx-auto">
-                    Thank you. David Waihenya and the studio engineering squad will review your system requirements and follow up within 24 hours.
+                    Thank you. David Waihenya and the studio team will review your goals and follow up within 24 hours.
                   </p>
                 </div>
               ) : (
@@ -852,7 +852,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                       value={consultationForm.name}
                       onChange={(e) => setConsultationForm({ ...consultationForm, name: e.target.value })}
                       placeholder="e.g. Alex Kamau"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#00a8ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#e5b927]"
                     />
                   </div>
 
@@ -864,7 +864,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                       value={consultationForm.email}
                       onChange={(e) => setConsultationForm({ ...consultationForm, email: e.target.value })}
                       placeholder="name@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#00a8ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#e5b927]"
                     />
                   </div>
 
@@ -875,7 +875,7 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                       value={consultationForm.company}
                       onChange={(e) => setConsultationForm({ ...consultationForm, company: e.target.value })}
                       placeholder="e.g. Apex Agri Logistics"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#00a8ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#e5b927]"
                     />
                   </div>
 
@@ -884,13 +884,13 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                     <select
                       value={consultationForm.serviceInterest}
                       onChange={(e) => setConsultationForm({ ...consultationForm, serviceInterest: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#00a8ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#e5b927]"
                     >
-                      <option value="AI Solution Studio (Enterprise Automation)">AI Solution Studio (Enterprise Automation)</option>
-                      <option value="AgriScan AI (Computer Vision Solutions)">AgriScan AI (Computer Vision Solutions)</option>
-                      <option value="Davamos Tech (Full-Stack Software Engineering)">Davamos Tech (Full-Stack Software Engineering)</option>
-                      <option value="SYNERGY Labs (Multi-Agent RAG & Speech AI)">SYNERGY Labs (Multi-Agent RAG &amp; Speech AI)</option>
-                      <option value="Executive Advisory & Systems Scoping">Executive Advisory &amp; Systems Scoping</option>
+                      <option value="AI Solution Studio (Enterprise Automation)">AI Solution Studio (Business Automation)</option>
+                      <option value="AgriScan AI (Crop Disease Solutions)">AgriScan AI (Crop Health Solutions)</option>
+                      <option value="Davamos Tech (Custom Web & Business Software)">Davamos Tech (Custom Web &amp; Business Software)</option>
+                      <option value="SYNERGY Labs (Voice Safety & Smart AI Tools)">SYNERGY Labs (Voice Safety &amp; Smart AI Tools)</option>
+                      <option value="Executive Advisory & Strategy">Executive Advisory &amp; Strategy</option>
                     </select>
                   </div>
 
@@ -901,13 +901,13 @@ export function WhatIDo({ onNavigate, initialTab = 'ventures' }: WhatIDoProps) {
                       value={consultationForm.message}
                       onChange={(e) => setConsultationForm({ ...consultationForm, message: e.target.value })}
                       placeholder="Describe what you want to automate, build, or deploy..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#00a8ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#04060d] border border-[#1e293b] text-xs text-white focus:outline-none focus:border-[#e5b927]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all shadow-lg cursor-pointer font-sans"
+                    className="w-full py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all shadow-lg cursor-pointer font-sans"
                   >
                     Request Studio Consultation
                   </button>

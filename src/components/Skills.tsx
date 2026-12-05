@@ -39,7 +39,7 @@ export function Skills() {
             <span className="text-brand-gold uppercase tracking-widest text-xs font-bold mb-4 block">AI & Machine Learning</span>
             <h3 className="font-display font-bold text-3xl text-white mb-4 uppercase leading-[1.1] tracking-tight">Systems that learn and predict.</h3>
             <p className="font-sans text-[#aaaaaa] text-[15px] mb-8 leading-relaxed flex-grow">
-              I build ML models using Python, TensorFlow, and OpenCV — from disease detection to content virality prediction to real-time audio analysis.
+              I build smart AI tools tailored to real needs — from crop disease detection to content insights to real-time audio safety.
             </p>
             <a href="#projects" className="text-brand-gold font-bold tracking-widest flex items-center hover:text-yellow-400 transition-colors uppercase text-sm mt-auto">
               See Projects <span className="ml-2 font-normal text-lg leading-none">→</span>
@@ -51,7 +51,7 @@ export function Skills() {
             <span className="text-brand-gold uppercase tracking-widest text-xs font-bold mb-4 block">Web Development</span>
             <h3 className="font-display font-bold text-3xl text-white mb-4 uppercase leading-[1.1] tracking-tight">Apps that work for real people.</h3>
             <p className="font-sans text-[#aaaaaa] text-[15px] mb-8 leading-relaxed flex-grow">
-              Flask, MySQL, HTML, CSS, JavaScript — I build functional web systems with user authentication, data management, and clean interfaces.
+              I build reliable, easy-to-use websites and business platforms with secure sign-in, organized records, and clean interfaces.
             </p>
             <a href="#projects" className="text-brand-gold font-bold tracking-widest flex items-center hover:text-yellow-400 transition-colors uppercase text-sm mt-auto">
               See Projects <span className="ml-2 font-normal text-lg leading-none">→</span>

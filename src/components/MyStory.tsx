@@ -9,7 +9,6 @@ import {
   GraduationCap, 
   CheckCircle2, 
   BookOpen, 
-  Download,
   Calendar,
   Sparkles,
   MapPin,
@@ -25,372 +24,8 @@ export function MyStory({ onNavigate }: MyStoryProps) {
   const [heroPhotoError, setHeroPhotoError] = useState(false);
   const [gradPhotoError, setGradPhotoError] = useState(false);
 
-  const handleDownloadStory = () => {
-    const content = `# THE STORY I AM STILL BUILDING
-By David Waihenya
-BSc. Computer Science (First Class Honors) · University of Embu
-Winner, Mozilla Responsible Computing Challenge
-
----
-
-## Prologue: I Am Not Finished Yet
-
-There is a strange feeling that comes with achieving something you once prayed for.
-You celebrate.
-People congratulate you.
-Photographs are taken.
-Your name appears on a list.
-For a moment, everything feels complete.
-Then the noise fades.
-You wake up the next morning and realize something:
-You still have a life to build.
-
-That is where I am now.
-I am David Waihenya, a Computer Science graduate from the University of Embu, a First Class Honors graduate, a builder, a learner, and someone who still has more questions than answers.
-
-People may look at the graduation certificate and see the result.
-I look at it and see the journey.
-I see the boy who started with no idea how far technology could take him.
-I see the years of studying.
-The projects that refused to work.
-The applications that went unanswered.
-The financial pressure.
-The temporary jobs.
-The uncertainty.
-The moments when I wondered whether I was moving forward at all.
-And I see one thing that never disappeared:
-The desire to build a better life.
-
-This is not a story about someone who had everything figured out.
-It is a story about someone who kept moving while figuring it out.
-
----
-
-## Chapter One: The Beginning
-
-I was born and raised in Kenya.
-Like many young people growing up here, I learned early that life does not always give you everything you want.
-Sometimes you have to make something out of what you have.
-
-My early education was simple.
-I went to Namunyiri Primary School, where I completed my primary education and sat for my KCPE.
-Later, I joined St. Peter’s Moi’s Bridge Secondary School.
-Those years were not just about classrooms and examinations.
-They were the foundation of the person I would eventually become.
-
-At the time, I did not know that I would one day spend hours writing Python code, building machine-learning models, thinking about artificial intelligence, or dreaming about creating companies.
-I was simply growing up.
-Learning.
-Making mistakes.
-Trying again.
-Dreaming without fully understanding what those dreams would require.
-
-Then came university.
-
----
-
-## Chapter Two: Choosing Computer Science
-
-In September 2022, I joined the University of Embu to study Bachelor of Science in Computer Science.
-I knew I liked technology.
-But liking technology and understanding technology are two very different things.
-
-University opened a completely different world.
-I learned about programming.
-Algorithms.
-Databases.
-Computer networks.
-Operating systems.
-Software engineering.
-Artificial intelligence.
-Cybersecurity.
-Data.
-
-The more I learned, the more interesting technology became.
-But something else happened.
-I started asking a bigger question:
-What can I actually build with all this knowledge?
-
-I did not want my degree to become a piece of paper hanging on a wall.
-I wanted to use it.
-That question would shape the rest of my journey.
-
----
-
-## Chapter Three: The Moment Technology Became Real
-
-One of the biggest turning points came when I participated in the Mozilla Responsible Computing Challenge.
-I worked on a technology project aimed at helping farmers deal with crop disease.
-The idea was simple:
-A farmer should not have to wait until an entire crop is damaged before discovering that something is wrong.
-Technology could help detect a problem earlier and provide useful guidance.
-
-I worked on the project, learned from the process, made mistakes, fixed things, and kept going.
-Then something happened that I will never forget.
-We won.
-
-Winning the challenge was exciting.
-But the bigger victory happened inside me.
-I realized that technology could be much more than assignments.
-It could be a bridge between knowledge and real life.
-A farmer could benefit from something I built.
-A student could benefit.
-A business could benefit.
-A hospital could benefit.
-A community could benefit.
-
-That changed the way I saw Computer Science.
-I was no longer learning technology simply because it was my degree.
-I was learning it because I could use it to solve problems.
-
----
-
-## Chapter Four: Learning Outside the Classroom
-
-University taught me theory.
-Real-world experience taught me responsibility.
-
-During my ICT attachment at the University of Embu, I worked with computers, networks, software, and users.
-I helped solve technical problems.
-I supported staff and students.
-I worked with computers that needed operating-system installations and updates.
-I dealt with support requests.
-
-Sometimes the problem was complicated.
-Sometimes it was something surprisingly simple.
-But every problem had one thing in common:
-Someone needed it solved.
-
-That experience taught me an important lesson:
-You can know everything about technology and still fail to help someone.
-The real skill is understanding the problem first.
-Then building the solution.
-
----
-
-## Chapter Five: When Reality Hits
-
-Graduating from university sounds like the beginning of freedom.
-Sometimes it feels like the opposite.
-The degree is finished.
-But the bills continue.
-Rent does not care that you graduated.
-Food does not care that you have a First Class.
-Applications do not automatically turn into job offers.
-
-There were moments when I had no stable job and had to think carefully about money.
-I took temporary work.
-I worked where opportunities were available.
-I applied for jobs.
-I waited.
-I tried again.
-
-There were moments when I questioned whether I was moving fast enough.
-But I learned something during that period:
-There is no shame in honest work while you build your future.
-A temporary job does not define your destination.
-It is simply part of the road.
-
-That period also changed my relationship with ambition.
-I stopped waiting for someone to come and save my career.
-I started thinking:
-What can I build myself?
-
----
-
-## Chapter Six: From Developer to Builder
-
-That question pulled me deeper into artificial intelligence.
-I started exploring machine learning, AI APIs, automation, chatbots, document processing, and software systems.
-I became fascinated by what happens when software can do more than follow a fixed set of instructions.
-AI could read.
-Analyze.
-Respond.
-Automate.
-Assist.
-
-And when combined with good software engineering, it could solve real business problems.
-I started thinking about small businesses in Kenya.
-Many businesses spend hours answering the same questions.
-Following up with customers.
-Managing documents.
-Handling repetitive tasks.
-Collecting information.
-
-What if software could take some of that work away?
-That became more than an academic question.
-It became a business opportunity.
-
-I started building demos.
-Testing ideas.
-Creating websites.
-Exploring AI automation.
-Thinking about products.
-Thinking about companies.
-
-The question changed again.
-It was no longer:
-“How do I get a job?”
-It became:
-“How can I create something valuable enough that people want to pay for it?”
-
-That is a much harder question.
-But it is the question I want to spend my life answering.
-
----
-
-## Chapter Seven: The Bigger Vision
-
-I have never wanted to learn technology just for the sake of knowing technology.
-I want to build things that matter.
-AI. Software. Cybersecurity. Agriculture. Education. Business automation.
-These are not separate interests in my mind.
-They are different ways technology can solve human problems.
-
-I have also developed an interest in teaching.
-There is something powerful about explaining a difficult concept and watching another person finally understand it.
-That is one reason I see a future where I can combine research, technology, entrepreneurship, and education.
-
-I want to continue learning.
-I want to pursue a master's degree, ideally through a fully funded opportunity.
-I want to contribute to research.
-I want to teach.
-And at the same time, I want to keep building.
-Because I do not want to choose between being an academic and being a builder.
-I believe I can become both.
-
----
-
-## Chapter Eight: First Class
-
-Then came graduation.
-First Class Honors.
-Three words.
-A lifetime of work behind them.
-
-When I received that result, I thought about how easy it is to celebrate the final outcome and forget everything that came before it.
-The certificate does not show the difficult days.
-It does not show the uncertainty.
-It does not show the times I had to learn something three or four times before it made sense.
-It does not show the projects that broke.
-It does not show the nights spent trying to understand code.
-It does not show the pressure.
-
-It simply says:
-First Class Honors.
-
-But I know what those words cost.
-And I am proud of them.
-Not because they make me better than anyone else.
-But because they remind me that I was capable of doing something I once only hoped I could do.
-
----
-
-## Chapter Nine: The Dangerous Part of Success
-
-The hardest part may actually come after the achievement.
-Because now I have proof that I can achieve something difficult.
-And that creates a new responsibility.
-What next?
-
-I do not want graduation to become the greatest thing I ever did.
-I do not want my best story to be:
-“I graduated with First Class Honors.”
-That should be the beginning of the story, not the ending.
-
-I want to build products.
-I want to build companies.
-I want to create jobs.
-I want to solve problems.
-I want to become exceptional at artificial intelligence and software engineering.
-I want to help young people discover that technology is not just something they consume.
-It is something they can build.
-
-And yes, I have big financial ambitions.
-I want wealth.
-But not simply for the number in a bank account.
-I want the freedom that comes from creating valuable things.
-The freedom to choose what I work on.
-The freedom to support the people I care about.
-The freedom to fund ideas.
-The freedom to create opportunities.
-The freedom to build without constantly asking whether I can afford to start.
-
----
-
-## Chapter Ten: The Road Ahead
-
-I am still young.
-I am still learning.
-I still make mistakes.
-I still have days when I do not know exactly what the next step should be.
-But I have learned that you do not need to see the entire staircase before taking the next step.
-You need a direction.
-Then you move.
-Learn.
-Build.
-Fail.
-Adjust.
-Build again.
-
-That is the philosophy I want to carry into the next chapter.
-I am not interested in becoming successful overnight.
-I am interested in becoming dangerous through competence.
-I want to become the kind of person who can walk into a difficult problem and figure out how to solve it.
-The kind of person who can take an idea and turn it into a product.
-The kind of person who can teach what he knows.
-The kind of person who creates more value than he consumes.
-That is the person I am trying to become.
-
----
-
-## Epilogue: The Story Is Still Being Written
-
-If you met me today, you might see a Computer Science graduate.
-You might see the First Class Honors.
-You might see the projects.
-You might see the ambitions.
-But there is much more behind all of that.
-
-There is a journey.
-A journey from classrooms to code.
-From assignments to real problems.
-From student to builder.
-From looking for opportunities to thinking about creating them.
-And from simply wanting a better life to wanting to build something that can improve the lives of others.
-
-I have not made it yet.
-I do not have all the answers.
-I am not a millionaire.
-I have not built 100 companies.
-I have not changed the world.
-Not yet.
-
-But I have started.
-And sometimes starting is the most important part.
-
-The degree is complete.
-The chapter is closed.
-The next one is waiting.
-And this time, I am not just looking for a place in someone else's story.
-I am building my own.
-
----
-© David Waihenya. All rights reserved.
-`;
-    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `The_Story_I_Am_Still_Building_David_Waihenya.md`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   return (
-    <div className="w-full bg-[#060813] text-[#d4d4d4] pt-24 selection:bg-[#00a8ff] selection:text-black">
+    <div className="w-full bg-[#060813] text-[#d4d4d4] pt-24 selection:bg-[#e5b927] selection:text-black">
       
       {/* 1. TOP CINEMATIC FULL-WIDTH BANNER IMAGE */}
       <section className="w-full relative overflow-hidden">
@@ -425,12 +60,12 @@ I am building my own.
             
             {/* Left Column: Big punchy headline + Author Portrait */}
             <div className="lg:col-span-6 flex flex-col">
-              <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#e5b927] uppercase mb-3">
                 AUTOBIOGRAPHY &amp; MANIFESTO
               </span>
               <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight leading-tight mb-6">
                 THE STORY I AM <br />
-                <span className="text-[#00a8ff]">STILL BUILDING.</span>
+                <span className="text-[#e5b927]">STILL BUILDING.</span>
               </h1>
 
               {/* Subject Portrait with natural contrast */}
@@ -443,27 +78,18 @@ I am building my own.
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060813] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">FOUNDER &amp; BUILDER</p>
+                  <p className="text-xs font-sans tracking-wider text-[#e5b927] uppercase font-bold">FOUNDER &amp; BUILDER</p>
                   <p className="text-xl font-display font-bold text-white uppercase">David Waihenya</p>
                   <p className="text-xs text-[#94a3b8]">BSc. Computer Science (First Class Honors) · University of Embu</p>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-3">
-                <button
-                  onClick={handleDownloadStory}
-                  className="px-6 py-3 bg-[#0e1424] text-white border border-[#1e293b] hover:border-[#00a8ff] font-bold text-xs uppercase tracking-wider rounded-full transition-all cursor-pointer inline-flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4 text-[#00a8ff]" />
-                  <span>Download Complete Memoir (.MD)</span>
-                </button>
-              </div>
             </div>
 
             {/* Right Column: Prologue verbatim */}
             <div className="lg:col-span-6 space-y-6 font-sans text-base sm:text-lg text-[#d4d4d4] leading-relaxed pt-2">
               <div className="p-4 rounded-xl bg-[#090e1a] border border-[#1e293b] mb-4">
-                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff]">
+                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927]">
                   PROLOGUE
                 </p>
                 <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white uppercase mt-1">
@@ -501,7 +127,7 @@ I am building my own.
               <p>
                 And I see one thing that never disappeared: <strong className="text-white">The desire to build a better life.</strong>
               </p>
-              <p className="text-slate-300 italic border-l-2 border-[#00a8ff] pl-4">
+              <p className="text-slate-300 italic border-l-2 border-[#e5b927] pl-4">
                 "This is not a story about someone who had everything figured out. It is a story about someone who kept moving while figuring it out."
               </p>
             </div>
@@ -519,7 +145,7 @@ I am building my own.
             {/* Chapter 1 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 01
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -545,7 +171,7 @@ I am building my own.
             {/* Chapter 2 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 02
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -571,7 +197,7 @@ I am building my own.
             {/* Chapter 3 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 03
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -584,7 +210,7 @@ I am building my own.
                   <p>
                     I worked on a technology project aimed at helping farmers deal with crop disease: a farmer should not have to wait until an entire crop is damaged before discovering something is wrong.
                   </p>
-                  <p className="text-[#00a8ff] font-bold">
+                  <p className="text-[#e5b927] font-bold">
                     Then something happened that I will never forget: We won.
                   </p>
                   <p>
@@ -607,7 +233,7 @@ I am building my own.
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+            <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
               THE HARD ROAD
             </span>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight">
@@ -622,7 +248,7 @@ I am building my own.
               
               {/* Chapter 4 Card */}
               <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b]">
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 04
                 </span>
                 <h3 className="font-display font-bold text-2xl text-white uppercase mb-3">
@@ -631,14 +257,14 @@ I am building my own.
                 <p className="text-sm text-slate-300 leading-relaxed mb-3">
                   During my ICT attachment at the University of Embu, I worked with computers, networks, software, and users. Solving support requests, installing operating systems, fixing complex errors.
                 </p>
-                <p className="text-sm text-white font-bold border-l-2 border-[#00a8ff] pl-3">
+                <p className="text-sm text-white font-bold border-l-2 border-[#e5b927] pl-3">
                   "You can know everything about technology and still fail to help someone. The real skill is understanding the problem first. Then building the solution."
                 </p>
               </div>
 
               {/* Chapter 5 Card */}
               <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b]">
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 05
                 </span>
                 <h3 className="font-display font-bold text-2xl text-white uppercase mb-3">
@@ -660,9 +286,9 @@ I am building my own.
             </div>
 
             {/* Chapter 6 Featured Box */}
-            <div className="lg:col-span-6 p-8 lg:p-10 rounded-2xl bg-gradient-to-br from-[#0c1424] via-[#090e1a] to-[#04060d] border border-[#00a8ff]/40 flex flex-col justify-between shadow-2xl">
+            <div className="lg:col-span-6 p-8 lg:p-10 rounded-2xl bg-gradient-to-br from-[#0c1424] via-[#090e1a] to-[#04060d] border border-[#e5b927]/40 flex flex-col justify-between shadow-2xl">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 06
                 </span>
                 <h3 className="font-display font-extrabold text-3xl text-white uppercase mb-6 leading-tight">
@@ -680,10 +306,10 @@ I am building my own.
                     Many small businesses in Kenya spend hours answering the same questions, managing documents, following up with customers. What if software could take that work away?
                   </p>
                   <div className="p-4 rounded-xl bg-black/40 border border-white/10 my-4">
-                    <p className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-1">THE TURNING POINT QUESTION</p>
+                    <p className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider mb-1">THE TURNING POINT QUESTION</p>
                     <p className="font-display font-bold text-white text-base sm:text-lg">
                       It was no longer: "How do I get a job?" <br />
-                      It became: <span className="text-[#00a8ff]">"How can I create something valuable enough that people want to pay for it?"</span>
+                      It became: <span className="text-[#e5b927]">"How can I create something valuable enough that people want to pay for it?"</span>
                     </p>
                   </div>
                   <p className="text-sm text-slate-300">
@@ -694,7 +320,7 @@ I am building my own.
 
               <div className="pt-6 border-t border-[#1e293b] mt-6 flex items-center justify-between">
                 <span className="text-xs font-sans text-slate-400 font-medium">Ventures Born: AI Solution Studio &amp; Davamos</span>
-                <span className="text-xs font-bold text-[#00a8ff] uppercase">Applied AI</span>
+                <span className="text-xs font-bold text-[#e5b927] uppercase">Applied AI</span>
               </div>
             </div>
 
@@ -712,7 +338,7 @@ I am building my own.
             {/* Chapter 7 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 07
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -738,7 +364,7 @@ I am building my own.
             {/* Chapter 8 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 08
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -764,7 +390,7 @@ I am building my own.
             {/* Chapter 9 */}
             <div className="p-8 rounded-2xl bg-[#090d18] border border-[#1e293b] flex flex-col justify-between">
               <div>
-                <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-2">
                   CHAPTER 09
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-white uppercase mb-4">
@@ -797,7 +423,7 @@ I am building my own.
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="p-8 lg:p-12 rounded-3xl bg-[#0a0f1d] border border-[#1e293b] max-w-4xl mx-auto shadow-2xl">
-            <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider block mb-3">
+            <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider block mb-3">
               CHAPTER 10 &amp; EPILOGUE
             </span>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight mb-6">
@@ -808,7 +434,7 @@ I am building my own.
               <p>
                 I am still young. I am still learning. I still make mistakes. I still have days when I do not know exactly what the next step should be.
               </p>
-              <p className="text-white font-bold text-xl sm:text-2xl border-l-4 border-[#00a8ff] pl-4">
+              <p className="text-white font-bold text-xl sm:text-2xl border-l-4 border-[#e5b927] pl-4">
                 "You do not need to see the entire staircase before taking the next step. You need a direction. Then you move: Learn. Build. Fail. Adjust. Build again."
               </p>
               <p>
@@ -824,7 +450,7 @@ I am building my own.
                 <p className="text-white font-bold text-lg">
                   But I have started. And sometimes starting is the most important part.
                 </p>
-                <p className="text-[#00a8ff] font-display font-extrabold text-xl sm:text-2xl uppercase pt-2">
+                <p className="text-[#e5b927] font-display font-extrabold text-xl sm:text-2xl uppercase pt-2">
                   The degree is complete. The chapter is closed. The next one is waiting. And this time, I am not just looking for a place in someone else's story. I am building my own.
                 </p>
               </div>
@@ -833,16 +459,9 @@ I am building my own.
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <button
                 onClick={() => onNavigate ? onNavigate('contact') : window.location.assign('/#contact')}
-                className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold rounded-full text-xs uppercase tracking-wider hover:bg-white transition-all shadow-xl cursor-pointer"
+                className="px-8 py-3.5 bg-[#e5b927] text-black font-extrabold rounded-full text-xs uppercase tracking-wider hover:bg-white transition-all shadow-xl cursor-pointer"
               >
                 Work With Dave
-              </button>
-              <button
-                onClick={handleDownloadStory}
-                className="px-8 py-3.5 bg-[#0e1424] text-white border border-[#1e293b] hover:border-[#00a8ff] font-bold rounded-full text-xs uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-2"
-              >
-                <Download className="w-4 h-4 text-[#00a8ff]" />
-                <span>Save Full Memoir</span>
               </button>
             </div>
           </div>
@@ -851,16 +470,16 @@ I am building my own.
       </section>
 
       {/* 7. BLUE CTA CALLOUT BANNER */}
-      <section className="w-full bg-[#0284c7] text-white py-20 lg:py-24 relative overflow-hidden">
+      <section className="w-full bg-[#b4850a] text-white py-20 lg:py-24 relative overflow-hidden">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10 text-center relative z-10">
-          <span className="text-xs font-sans font-bold uppercase tracking-wider text-sky-200 block mb-3">
-            THE OFFICIAL ROADMAP BOOK
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-amber-100 block mb-3">
+            FEATURED PUBLICATION
           </span>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight mb-4">
-            FROM FIRST CLASS TO FIRST MILLION
+            WHY ARE WE SELLING OUR TIME?
           </h2>
-          <p className="text-base sm:text-lg text-sky-100 max-w-2xl mx-auto font-sans leading-relaxed mb-8">
-            A Kenyan Computer Science Graduate’s Roadmap from Skills to Income, Business and Wealth. The exact playbook for turning raw technical knowledge into software products people pay for.
+          <p className="text-base sm:text-lg text-amber-50 max-w-2xl mx-auto font-sans leading-relaxed mb-8">
+            Rethinking Work, Money, Freedom and the Life We Are Trading Away. Your time is your life—spend it accordingly.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -872,7 +491,7 @@ I am building my own.
             </button>
             <button
               onClick={() => onNavigate ? onNavigate('speaking') : window.location.assign('/#speaking')}
-              className="px-8 py-4 bg-[#0369a1] text-white font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-white hover:text-black border border-sky-300/40 transition-all cursor-pointer"
+              className="px-8 py-4 bg-[#8c6606] text-white font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-white hover:text-black border border-amber-200/40 transition-all cursor-pointer"
             >
               Book For Keynotes
             </button>
@@ -885,12 +504,12 @@ I am building my own.
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
           
           <div className="max-w-3xl mb-12">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
-              <GraduationCap className="w-5 h-5 text-[#00a8ff]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+              <GraduationCap className="w-5 h-5 text-[#e5b927]" />
               <span>PERMANENT ACADEMIC &amp; LIFE RECORD</span>
             </div>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-2">
-              FIRST CLASS HONORS · <span className="text-[#00a8ff]">CLASS OF 2026</span>
+              FIRST CLASS HONORS · <span className="text-[#e5b927]">CLASS OF 2026</span>
             </h2>
             <p className="text-sm text-[#94a3b8]">
               University of Embu · Bachelor of Science in Computer Science
@@ -912,24 +531,24 @@ I am building my own.
                   />
                 ) : (
                   <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center text-[#d4d4d4] bg-[#0e1424]">
-                    <div className="w-16 h-16 rounded-full bg-[#131b2e] border border-[#00a8ff]/40 flex items-center justify-center text-[#00a8ff] mb-4">
+                    <div className="w-16 h-16 rounded-full bg-[#131b2e] border border-[#e5b927]/40 flex items-center justify-center text-[#e5b927] mb-4">
                       <GraduationCap className="w-8 h-8" />
                     </div>
-                    <p className="font-display font-bold text-lg text-white uppercase">Graduation Portrait Slot</p>
-                    <p className="text-xs text-[#94a3b8] mt-2 max-w-sm">Bound to permanent path: <code className="text-[#00a8ff] bg-black/40 px-2 py-0.5 rounded">public/assets/graduation.jpeg</code></p>
+                    <p className="font-display font-bold text-lg text-white uppercase">Graduation Portrait</p>
+                    <p className="text-xs text-[#94a3b8] mt-2 max-w-sm">University of Embu · Class of 2026</p>
                   </div>
                 )}
 
                 <button
                   onClick={() => setIsPhotoLightboxOpen(true)}
-                  className="absolute top-4 right-4 p-2.5 bg-black/80 hover:bg-[#00a8ff] hover:text-black text-white rounded-xl border border-[#1e293b] transition-all cursor-pointer shadow-lg"
+                  className="absolute top-4 right-4 p-2.5 bg-black/80 hover:bg-[#e5b927] hover:text-black text-white rounded-xl border border-[#1e293b] transition-all cursor-pointer shadow-lg"
                   aria-label="Expand Graduation Photo Fullscreen"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </button>
 
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060813] via-[#060813]/90 to-transparent p-5 pt-8 pointer-events-none">
-                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">PERMANENT RECORD</p>
+                  <p className="text-xs font-sans tracking-wider text-[#e5b927] uppercase font-bold">PERMANENT RECORD</p>
                   <p className="text-sm font-display font-bold text-white uppercase mt-0.5">BSc Computer Science · First Class Honors</p>
                   <p className="text-xs text-[#94a3b8]">University of Embu · Class of 2026</p>
                 </div>
@@ -955,7 +574,7 @@ I am building my own.
                     <Play className="w-3.5 h-3.5 text-[#e5b927]" />
                     <span className="text-[11px] font-bold text-white uppercase">Graduation Commencement Reel</span>
                   </div>
-                  <p className="text-[10px] text-[#94a3b8] mt-0.5">Bound permanently to <code className="text-[#00a8ff]">public/assets/graduation.mp4</code></p>
+                  <p className="text-[10px] text-[#94a3b8] mt-0.5">University of Embu · First Class Honours</p>
                 </div>
               </div>
             </div>
@@ -997,7 +616,7 @@ I am building my own.
                 <p className="font-display font-bold text-xl text-white uppercase tracking-tight">
                   Dave Waihenya · BSc Computer Science (First Class Honors)
                 </p>
-                <p className="text-xs text-[#00a8ff] uppercase tracking-widest mt-1">
+                <p className="text-xs text-[#e5b927] uppercase tracking-widest mt-1">
                   University of Embu · Class of 2026
                 </p>
               </div>
