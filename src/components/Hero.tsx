@@ -33,8 +33,8 @@ export function Hero({ onNavigate }: HeroProps) {
       {/* Background Atmosphere */}
       <div className="absolute inset-0 bg-[#060813] pointer-events-none">
         {/* Soft sky blue & gold ambient lights */}
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#e5b927]/8 rounded-full blur-[160px]" />
-        <div className="absolute bottom-1/4 left-1/12 w-[400px] h-[400px] bg-[#e5b927]/5 rounded-full blur-[140px]" />
+        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#00a8ff]/8 rounded-full blur-[160px]" />
+        <div className="absolute bottom-1/4 left-1/12 w-[400px] h-[400px] bg-[#00a8ff]/5 rounded-full blur-[140px]" />
         <div 
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -56,15 +56,15 @@ export function Hero({ onNavigate }: HeroProps) {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             {/* 1. Identity Statement */}
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#e5b927] mb-3">
-              <Sparkles className="w-4 h-4 text-[#e5b927]" />
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00a8ff] mb-3">
+              <Sparkles className="w-4 h-4 text-[#00a8ff]" />
               <span>COMPUTER SCIENCE GRADUATE · FIRST CLASS HONOURS · AI BUILDER</span>
             </div>
 
             {/* 2. Bold headline capturing mission */}
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white leading-[1.08] uppercase tracking-tight mb-5">
               BUILDING REAL SYSTEMS, <br />
-              <span className="text-[#e5b927]">SCALING VENTURES</span>, <br />
+              <span className="text-[#00a8ff]">SCALING VENTURES</span>, <br />
               AND ENGINEERING AFRICA'S FUTURE.
             </h1>
 
@@ -77,7 +77,7 @@ export function Hero({ onNavigate }: HeroProps) {
             <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-10">
               <button 
                 onClick={() => handleNav('contact')}
-                className="px-8 py-3.5 bg-[#e5b927] text-black font-extrabold tracking-wider hover:bg-white hover:text-black hover:shadow-[0_0_25px_rgba(229, 185, 39,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase flex items-center justify-center gap-2 shadow-lg"
+                className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold tracking-wider hover:bg-white hover:text-black hover:shadow-[0_0_25px_rgba(0, 168, 255,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase flex items-center justify-center gap-2 shadow-lg"
               >
                 <span>WORK WITH ME</span>
                 <ArrowRight className="w-4 h-4" />
@@ -85,9 +85,9 @@ export function Hero({ onNavigate }: HeroProps) {
 
               <button 
                 onClick={() => scrollTo('projects')}
-                className="px-6 py-3.5 bg-[#0e1424] text-white font-extrabold border border-[#1e293b] tracking-wider hover:border-[#e5b927] hover:text-[#e5b927] hover:-translate-y-0.5 transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase flex items-center justify-center gap-2"
+                className="px-6 py-3.5 bg-[#0e1424] text-white font-extrabold border border-[#1e293b] tracking-wider hover:border-[#00a8ff] hover:text-[#00a8ff] hover:-translate-y-0.5 transition-all cursor-pointer rounded-full text-xs sm:text-sm uppercase flex items-center justify-center gap-2"
               >
-                <Layers className="w-4 h-4 text-[#e5b927]" />
+                <Layers className="w-4 h-4 text-[#00a8ff]" />
                 <span>EXPLORE PROJECTS</span>
               </button>
 
@@ -109,12 +109,12 @@ export function Hero({ onNavigate }: HeroProps) {
             {/* Trust Metrics Bar */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-[#1e293b] text-xs font-medium text-[#94a3b8]">
               <span className="flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-[#e5b927]" />
+                <Trophy className="w-4 h-4 text-[#00a8ff]" />
                 <span className="text-white font-bold">Mozilla Challenge Winner 2024</span>
               </span>
               <span className="hidden sm:inline text-slate-700">·</span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#e5b927]" />
+                <CheckCircle2 className="w-4 h-4 text-[#00a8ff]" />
                 <span>BSc Computer Science · First Class Honours</span>
               </span>
               <span className="hidden sm:inline text-slate-700">·</span>
@@ -146,7 +146,7 @@ export function Hero({ onNavigate }: HeroProps) {
                   />
                 ) : (
                   <div className="p-8 text-center text-[#d4d4d4] flex flex-col items-center justify-center h-full">
-                    <div className="w-16 h-16 rounded-full bg-[#111726] border border-[#e5b927]/40 flex items-center justify-center text-[#e5b927] mb-4">
+                    <div className="w-16 h-16 rounded-full bg-[#111726] border border-[#00a8ff]/40 flex items-center justify-center text-[#00a8ff] mb-4">
                       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                     </div>
                     <p className="font-display font-bold text-lg text-white uppercase">Dave Waihenya</p>
@@ -160,10 +160,10 @@ export function Hero({ onNavigate }: HeroProps) {
                 {/* Bottom glass metadata badge */}
                 <div className="absolute inset-x-4 bottom-4 bg-[#0e1424]/90 backdrop-blur-md border border-[#1e293b] p-3.5 rounded-xl shadow-xl flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-sans font-bold tracking-widest text-[#e5b927] uppercase">UNIVERSITY OF EMBU</p>
+                    <p className="text-[10px] font-sans font-bold tracking-widest text-[#00a8ff] uppercase">UNIVERSITY OF EMBU</p>
                     <p className="text-sm font-display font-extrabold text-white uppercase">First Class Honours · Class of 2026</p>
                   </div>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#e5b927] animate-ping" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#00a8ff] animate-ping" />
                 </div>
               </div>
 

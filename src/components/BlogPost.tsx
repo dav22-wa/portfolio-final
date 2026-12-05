@@ -63,11 +63,11 @@ function MarkdownText({ content }: { content: string }) {
                 const cleanItem = item.replace(/^\d+\.\s/, '');
                 const formatted = cleanItem
                   .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                  .replace(/`(.*?)`/g, '<strong class="text-[#e5b927] font-semibold">$1</strong>');
+                  .replace(/`(.*?)`/g, '<strong class="text-[#00a8ff] font-semibold">$1</strong>');
                 
                 return (
                   <li key={j} className="flex items-start gap-3.5 bg-[#0e1424] border border-[#1e293b] rounded-xl p-4 sm:p-5">
-                    <span className="w-6 h-6 rounded-full bg-[#e5b927]/10 border border-[#e5b927]/30 text-[#e5b927] font-sans font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-[#00a8ff]/10 border border-[#00a8ff]/30 text-[#00a8ff] font-sans font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {j + 1}
                     </span>
                     <div 
@@ -89,11 +89,11 @@ function MarkdownText({ content }: { content: string }) {
                 const cleanItem = item.replace(/^[-*]\s/, '');
                 const formatted = cleanItem
                   .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                  .replace(/`(.*?)`/g, '<strong class="text-[#e5b927] font-semibold">$1</strong>');
+                  .replace(/`(.*?)`/g, '<strong class="text-[#00a8ff] font-semibold">$1</strong>');
                 
                 return (
                   <li key={j} className="flex items-start gap-3 text-sm sm:text-base text-[#cbd5e1]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5b927] shrink-0 mt-2.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00a8ff] shrink-0 mt-2.5" />
                     <span dangerouslySetInnerHTML={{ __html: formatted }} />
                   </li>
                 );
@@ -106,7 +106,7 @@ function MarkdownText({ content }: { content: string }) {
           return (
             <blockquote 
               key={i} 
-              className="my-8 p-6 rounded-2xl bg-[#0b1020] border-l-4 border-[#e5b927] text-white font-medium italic text-base sm:text-lg"
+              className="my-8 p-6 rounded-2xl bg-[#0b1020] border-l-4 border-[#00a8ff] text-white font-medium italic text-base sm:text-lg"
             >
               {para.replace('> ', '')}
             </blockquote>
@@ -116,8 +116,8 @@ function MarkdownText({ content }: { content: string }) {
         else {
           const formattedText = para
             .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-            .replace(/\*(.*?)\*/g, '<em class="text-[#e5b927] font-medium">$1</em>')
-            .replace(/`(.*?)`/g, '<strong class="text-[#e5b927] font-semibold">$1</strong>');
+            .replace(/\*(.*?)\*/g, '<em class="text-[#00a8ff] font-medium">$1</em>')
+            .replace(/`(.*?)`/g, '<strong class="text-[#00a8ff] font-semibold">$1</strong>');
           
           return <p key={i} dangerouslySetInnerHTML={{ __html: formattedText }} className="text-slate-300 leading-[1.85]" />;
         }
@@ -247,12 +247,12 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
       <div className="min-h-screen flex flex-col justify-center items-center bg-[#060813] text-[#d4d4d4]">
         <Navbar currentPage="blog" onNavigate={handleNav} />
         <div className="flex-1 flex flex-col justify-center items-center mt-28 px-4 text-center">
-          <BookOpen className="w-12 h-12 text-[#e5b927] mb-4" />
+          <BookOpen className="w-12 h-12 text-[#00a8ff] mb-4" />
           <h1 className="text-3xl font-display font-bold text-white uppercase mb-4">Essay Not Found</h1>
           <p className="text-sm text-slate-400 mb-6">The article you were looking for could not be located.</p>
           <button 
             onClick={handleBackToBlog} 
-            className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
+            className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
           >
             ← Return to All Essays
           </button>
@@ -263,10 +263,10 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
   }
 
   return (
-    <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#e5b927] selection:text-black">
+    <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#00a8ff] selection:text-black">
       {/* Editorial Reading Progress Bar */}
       <div 
-        className="fixed top-0 left-0 h-1 bg-[#e5b927] z-50 transition-all duration-100 ease-out shadow-[0_0_8px_rgba(229, 185, 39,0.8)]"
+        className="fixed top-0 left-0 h-1 bg-[#00a8ff] z-50 transition-all duration-100 ease-out shadow-[0_0_8px_rgba(0, 168, 255,0.8)]"
         style={{ width: `${readingProgress}%` }}
         role="progressbar"
         aria-valuenow={Math.round(readingProgress)}
@@ -291,7 +291,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
               <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
               <button 
                 onClick={handleBackToBlog} 
-                className="hover:text-[#e5b927] transition-colors cursor-pointer"
+                className="hover:text-[#00a8ff] transition-colors cursor-pointer"
               >
                 Essays
               </button>
@@ -301,7 +301,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
 
             <button
               onClick={handleBackToBlog}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#94a3b8] hover:text-[#e5b927] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#94a3b8] hover:text-[#00a8ff] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all essays</span>
@@ -317,7 +317,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
           >
             {/* Unboxed Metadata (Zero-pill discipline) */}
             <div className="flex flex-wrap items-center gap-3 text-xs font-sans text-slate-400 mb-4">
-              <span className="text-[#e5b927] font-bold uppercase tracking-wider">{post.category}</span>
+              <span className="text-[#00a8ff] font-bold uppercase tracking-wider">{post.category}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-slate-500" />
@@ -365,7 +365,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                 <button
                   onClick={handleCopyLink}
                   title="Copy Link"
-                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-white hover:border-[#e5b927] transition-all cursor-pointer relative"
+                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-white hover:border-[#00a8ff] transition-all cursor-pointer relative"
                   aria-label="Copy link"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -379,7 +379,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                 <button
                   onClick={handleShareTwitter}
                   title="Share on X"
-                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#e5b927] hover:border-[#e5b927] transition-all cursor-pointer"
+                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#00a8ff] hover:border-[#00a8ff] transition-all cursor-pointer"
                   aria-label="Share on X"
                 >
                   <span className="text-xs font-bold leading-none">𝕏</span>
@@ -388,7 +388,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                 <button
                   onClick={handleShareLinkedIn}
                   title="Share on LinkedIn"
-                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#e5b927] hover:border-[#e5b927] transition-all cursor-pointer"
+                  className="p-2 rounded-lg bg-[#0e1424] border border-[#1e293b] text-slate-400 hover:text-[#00a8ff] hover:border-[#00a8ff] transition-all cursor-pointer"
                   aria-label="Share on LinkedIn"
                 >
                   <span className="text-xs font-bold leading-none">in</span>
@@ -433,7 +433,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
             className="bg-[#0e1424] p-8 sm:p-12 lg:p-16 border border-[#1e293b] rounded-3xl shadow-2xl"
           >
             {/* Executive Summary / Lead Quote */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#080c18] border-l-4 border-[#e5b927] mb-10 text-base sm:text-lg font-sans text-white font-medium leading-relaxed italic shadow-inner">
+            <div className="p-6 sm:p-8 rounded-2xl bg-[#080c18] border-l-4 border-[#00a8ff] mb-10 text-base sm:text-lg font-sans text-white font-medium leading-relaxed italic shadow-inner">
               "{post.excerpt}"
             </div>
             
@@ -460,7 +460,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
               </div>
               <button
                 onClick={() => handleNav('story')}
-                className="px-5 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer shrink-0"
+                className="px-5 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer shrink-0"
               >
                 My Full Story
               </button>
@@ -470,7 +470,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
             <div className="mt-8 pt-6 border-t border-[#1e293b] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-wider">
               <button 
                 onClick={handleBackToBlog} 
-                className="text-[#94a3b8] hover:text-[#e5b927] transition-colors cursor-pointer flex items-center gap-1.5"
+                className="text-[#94a3b8] hover:text-[#00a8ff] transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to All Essays</span>
@@ -480,7 +480,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                 <span className="text-slate-400 font-normal">Found this valuable?</span>
                 <button
                   onClick={handleCopyLink}
-                  className="text-[#e5b927] hover:text-white transition-colors cursor-pointer flex items-center gap-1"
+                  className="text-[#00a8ff] hover:text-white transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Share Essay</span>
@@ -495,12 +495,12 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
               {prevPost ? (
                 <div 
                   onClick={() => handleSelectRelated(prevPost.id)}
-                  className="p-5 rounded-2xl bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all cursor-pointer group text-left"
+                  className="p-5 rounded-2xl bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all cursor-pointer group text-left"
                 >
-                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-1 group-hover:text-[#e5b927]">
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-1 group-hover:text-[#00a8ff]">
                     <ArrowLeft className="w-3 h-3" /> Previous Essay
                   </span>
-                  <h5 className="font-display font-bold text-base text-white uppercase line-clamp-2 group-hover:text-[#e5b927] transition-colors">
+                  <h5 className="font-display font-bold text-base text-white uppercase line-clamp-2 group-hover:text-[#00a8ff] transition-colors">
                     {prevPost.title}
                   </h5>
                 </div>
@@ -509,12 +509,12 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
               {nextPost ? (
                 <div 
                   onClick={() => handleSelectRelated(nextPost.id)}
-                  className="p-5 rounded-2xl bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all cursor-pointer group text-right sm:text-right"
+                  className="p-5 rounded-2xl bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all cursor-pointer group text-right sm:text-right"
                 >
-                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 flex items-center justify-end gap-1 mb-1 group-hover:text-[#e5b927]">
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 flex items-center justify-end gap-1 mb-1 group-hover:text-[#00a8ff]">
                     Next Essay <ArrowRight className="w-3 h-3" />
                   </span>
-                  <h5 className="font-display font-bold text-base text-white uppercase line-clamp-2 group-hover:text-[#e5b927] transition-colors">
+                  <h5 className="font-display font-bold text-base text-white uppercase line-clamp-2 group-hover:text-[#00a8ff] transition-colors">
                     {nextPost.title}
                   </h5>
                 </div>
@@ -526,7 +526,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
           {relatedPosts.length > 0 && (
             <section className="mt-20 pt-16 border-t border-[#1e293b] text-left">
               <div className="mb-8">
-                <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-1 block">
+                <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-1 block">
                   CONTINUE READING
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white uppercase tracking-tight">
@@ -539,7 +539,7 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                   <div
                     key={rel.id}
                     onClick={() => handleSelectRelated(rel.id)}
-                    className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                    className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                   >
                     <div>
                       <div className="aspect-[16/10] w-full overflow-hidden bg-black relative">
@@ -554,17 +554,17 @@ export function BlogPost({ postId, onBack, onSelectPost, onNavigate }: BlogPostP
                       </div>
                       <div className="p-5">
                         <div className="flex items-center gap-2 text-xs font-sans text-slate-400 mb-2">
-                          <span className="text-[#e5b927] font-bold uppercase tracking-wider">{rel.category}</span>
+                          <span className="text-[#00a8ff] font-bold uppercase tracking-wider">{rel.category}</span>
                           <span>·</span>
                           <span>{rel.readTime || '5 min read'}</span>
                         </div>
-                        <h4 className="font-display font-bold text-base text-white uppercase leading-snug group-hover:text-[#e5b927] transition-colors line-clamp-2">
+                        <h4 className="font-display font-bold text-base text-white uppercase leading-snug group-hover:text-[#00a8ff] transition-colors line-clamp-2">
                           {rel.title}
                         </h4>
                       </div>
                     </div>
                     <div className="px-5 pb-5 pt-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#e5b927] group-hover:text-white transition-colors flex items-center gap-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] group-hover:text-white transition-colors flex items-center gap-1">
                         <span>Read</span>
                         <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                       </span>

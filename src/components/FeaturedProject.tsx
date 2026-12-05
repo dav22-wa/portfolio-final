@@ -18,7 +18,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
     <section id="featured-project" className="py-24 lg:py-32 w-full bg-[#060813] text-[#d4d4d4] border-t border-[#1e293b] relative overflow-hidden">
       
       {/* Glow highlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#e5b927]/5 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00a8ff]/5 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10 relative z-10">
         
@@ -27,7 +27,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
           <div className="max-w-2xl text-left">
             <span className="section-kicker">FLAGSHIP SYSTEM SPOTLIGHT</span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white uppercase tracking-tight leading-tight">
-              SYNERGY: <span className="text-[#e5b927]">MULTI-AGENT INTELLIGENCE</span> &amp; VISION.
+              SYNERGY: <span className="text-[#00a8ff]">MULTI-AGENT INTELLIGENCE</span> &amp; VISION.
             </h2>
             <p className="text-[#94a3b8] font-sans text-base sm:text-lg leading-relaxed mt-4">
               Instead of static web apps, I architect autonomous systems. SYNERGY is my flagship intelligence platform uniting multi-agent research, edge computer vision for agriculture, and low-latency speech moderation.
@@ -45,7 +45,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
                 {/* Card Header */}
                 <div className="px-5 py-3.5 bg-[#0a0e1a] border-b border-[#1e293b] flex items-center justify-between">
                   <span className="text-xs font-sans font-semibold text-white">SYNERGY Impact Overview</span>
-                  <span className="text-xs font-sans text-[#e5b927] bg-[#e5b927]/10 border border-[#e5b927]/20 px-2.5 py-0.5 rounded-full font-semibold uppercase">
+                  <span className="text-xs font-sans text-[#00a8ff] bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full font-semibold uppercase">
                     Active Platform
                   </span>
                 </div>
@@ -61,13 +61,13 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="text-[#e5b927]">• Early crop disease screening protecting smallholder harvests</p>
+                    <p className="text-[#00a8ff]">• Early crop disease screening protecting smallholder harvests</p>
                     <p className="text-emerald-400">• Real-time voice safety screening for healthier online spaces</p>
-                    <p className="text-amber-200">• Fast business knowledge lookup from existing company documents</p>
+                    <p className="text-sky-200">• Fast business knowledge lookup from existing company documents</p>
                   </div>
 
                   <div className="flex items-center gap-2 text-slate-400 text-xs pt-2 border-t border-slate-800">
-                    <Terminal className="w-3.5 h-3.5 text-[#e5b927]" />
+                    <Terminal className="w-3.5 h-3.5 text-[#00a8ff]" />
                     <span>Designed for Kenyan agricultural cooperatives and growing teams</span>
                   </div>
                 </div>
@@ -78,7 +78,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
             {/* Right Column: Breakdown & Action Buttons */}
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div>
-                <span className="text-xs font-sans font-bold tracking-wider text-[#e5b927] uppercase">
+                <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase">
                   REAL-WORLD IMPACT
                 </span>
                 <h3 className="text-3xl sm:text-4xl font-display font-extrabold text-white uppercase mt-1">
@@ -92,7 +92,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
               {/* Stat Counters */}
               <div className="grid grid-cols-3 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
-                  <p className="text-2xl sm:text-3xl font-display font-extrabold text-[#e5b927]">98.4%</p>
+                  <p className="text-2xl sm:text-3xl font-display font-extrabold text-[#00a8ff]">98.4%</p>
                   <p className="text-[11px] text-slate-400 uppercase font-bold mt-1">Blight Detection</p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
@@ -100,7 +100,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
                   <p className="text-[11px] text-slate-400 uppercase font-bold mt-1">Audio Screening</p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#060813] border border-[#1e293b]">
-                  <p className="text-2xl sm:text-3xl font-display font-extrabold text-[#e5b927]">3</p>
+                  <p className="text-2xl sm:text-3xl font-display font-extrabold text-[#00a8ff]">3</p>
                   <p className="text-[11px] text-slate-400 uppercase font-bold mt-1">Active Solutions</p>
                 </div>
               </div>
@@ -111,7 +111,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
                   href="https://ai-solution-studio.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_20px_rgba(229, 185, 39,0.4)] flex items-center gap-2"
+                  className="px-8 py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_20px_rgba(0, 168, 255,0.4)] flex items-center gap-2"
                 >
                   <span>Launch Live Studio Demo</span>
                   <ExternalLink className="w-4 h-4" />
@@ -119,7 +119,7 @@ export function FeaturedProject({ onNavigate }: FeaturedProjectProps) {
 
                 <button
                   onClick={handleContact}
-                  className="px-6 py-3.5 bg-[#131b2e] border border-[#1e293b] text-white font-extrabold text-xs uppercase tracking-wider rounded-full hover:border-[#e5b927] hover:text-[#e5b927] transition-all"
+                  className="px-6 py-3.5 bg-[#131b2e] border border-[#1e293b] text-white font-extrabold text-xs uppercase tracking-wider rounded-full hover:border-[#00a8ff] hover:text-[#00a8ff] transition-all"
                 >
                   Inquire About Custom AI
                 </button>

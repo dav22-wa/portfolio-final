@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, Github, Linkedin, Twitter, Mail, Phone, MapPin, ArrowUpRight, Send, CheckCircle2 } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+import { ArrowUp, Github, Linkedin, Twitter, Mail, MessageCircle, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { buildWhatsAppUrl } from '../utils/inquiry';
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
@@ -8,8 +9,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [footerEmail, setFooterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,19 +32,6 @@ export function Footer({ onNavigate }: FooterProps) {
     }
   };
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleFooterSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (footerEmail.trim()) {
-      setSubscribed(true);
-      setFooterEmail('');
-    }
-  };
-
   return (
     <>
       <footer className="bg-[#04060d] border-t border-[#1e293b] relative pt-20 pb-12 overflow-hidden text-[#d4d4d4]">
@@ -56,7 +43,7 @@ export function Footer({ onNavigate }: FooterProps) {
             
             {/* Column 1: Explore (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
                 Explore
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -80,7 +67,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             {/* Column 2: Ventures & Labs (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
                 Ventures &amp; Labs
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -100,7 +87,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => handleLinkClick('foundation')} className="hover:text-white transition-colors cursor-pointer text-[#e5b927]">
+                  <button onClick={() => handleLinkClick('foundation')} className="hover:text-white transition-colors cursor-pointer text-[#00a8ff]">
                     Waihenya Foundation
                   </button>
                 </li>
@@ -109,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             {/* Column 3: Company (3 cols) */}
             <div className="col-span-1 lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#e5b927] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#00a8ff] mb-4">
                 Company
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
@@ -143,7 +130,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://x.com/waihenya_david" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="X (Twitter)"
                 >
                   <Twitter className="w-3.5 h-3.5" />
@@ -152,7 +139,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://github.com/dav22-wa" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="GitHub"
                 >
                   <Github className="w-3.5 h-3.5" />
@@ -161,14 +148,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://www.linkedin.com/in/david-waihenya" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                 </a>
                 <a 
                   href="mailto:davidwaihenya254@gmail.com" 
-                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#e5b927] hover:border-[#e5b927] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-8 h-8 rounded-full bg-[#0e1424] border border-[#1e293b] text-slate-300 hover:text-[#00a8ff] hover:border-[#00a8ff] flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label="Email"
                 >
                   <Mail className="w-3.5 h-3.5" />
@@ -188,11 +175,11 @@ export function Footer({ onNavigate }: FooterProps) {
               © {new Date().getFullYear()} David Waihenya · AI Developer &amp; Systems Builder. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
-              <button onClick={() => handleLinkClick('contact')} className="hover:text-white transition-colors cursor-pointer">
+              <button onClick={() => setLegalModal('privacy')} className="hover:text-white transition-colors cursor-pointer">
                 Privacy Policy
               </button>
               <span>·</span>
-              <button onClick={() => handleLinkClick('contact')} className="hover:text-white transition-colors cursor-pointer">
+              <button onClick={() => setLegalModal('terms')} className="hover:text-white transition-colors cursor-pointer">
                 Terms &amp; Conditions
               </button>
             </div>
@@ -201,16 +188,103 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
       </footer>
 
-      {/* Floating Scroll to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className={`fixed bottom-6 right-6 z-50 w-11 h-11 bg-[#0e1424] text-white border border-[#1e293b] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:border-[#e5b927] hover:text-[#e5b927] hover:-translate-y-1 ${
-          showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
-        }`}
-        aria-label="Scroll to top"
-      >
-        <ArrowUp className="w-4 h-4" />
-      </button>
+      {/* Legal Policy Modal */}
+      <AnimatePresence>
+        {legalModal && (
+          <div
+            className="fixed inset-0 z-[220] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => setLegalModal(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg bg-[#0c101d] border border-[#1e293b] rounded-2xl p-6 sm:p-8 shadow-2xl text-left"
+            >
+              <button
+                onClick={() => setLegalModal(null)}
+                aria-label="Close legal notice"
+                className="absolute top-5 right-5 text-slate-400 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <p className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
+                {legalModal === 'privacy' ? 'Privacy Notice' : 'Terms of Use'}
+              </p>
+              <h3 className="font-display font-extrabold text-2xl text-white uppercase tracking-tight mb-4">
+                {legalModal === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
+              </h3>
+
+              {legalModal === 'privacy' ? (
+                <div className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p>
+                    Details submitted through contact, speaking, foundation, or newsletter forms on this site (such as your name, email address, and project notes) are used solely to respond to your inquiry or share updates you requested.
+                  </p>
+                  <p>
+                    We do not sell, rent, or trade your information to third parties or advertisers.
+                  </p>
+                  <p>
+                    To update or remove your details at any time, write to{' '}
+                    <a href="mailto:davidwaihenya254@gmail.com" className="text-[#00a8ff] hover:underline">
+                      davidwaihenya254@gmail.com
+                    </a>.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p>
+                    All articles, playbooks, case descriptions, and brand materials published on this website belong to David Waihenya and respective ventures unless otherwise stated.
+                  </p>
+                  <p>
+                    Project estimates, speaking availability, and book orders arranged through the site are confirmed directly in writing prior to any commitment.
+                  </p>
+                  <p>
+                    Questions about partnerships, licensing, or permissions can be sent to{' '}
+                    <a href="mailto:davidwaihenya254@gmail.com" className="text-[#00a8ff] hover:underline">
+                      davidwaihenya254@gmail.com
+                    </a>.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6 pt-4 border-t border-[#1e293b] flex justify-end">
+                <button
+                  onClick={() => setLegalModal(null)}
+                  className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Quick WhatsApp & Scroll-to-Top Controls */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <a
+          href={buildWhatsAppUrl("Hi David, I visited your website and would like to connect.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0e1424] border border-[#00a8ff]/50 text-white hover:bg-[#00a8ff] hover:text-black shadow-2xl transition-all hover:-translate-y-0.5 text-xs font-bold uppercase tracking-wider"
+          aria-label="Chat with David on WhatsApp"
+        >
+          <MessageCircle className="w-4 h-4 text-[#00a8ff] group-hover:text-black transition-colors" />
+          <span className="hidden sm:inline">WhatsApp</span>
+        </a>
+
+        <button
+          onClick={scrollToTop}
+          className={`w-11 h-11 bg-[#0e1424] text-white border border-[#1e293b] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:border-[#00a8ff] hover:text-[#00a8ff] hover:-translate-y-1 cursor-pointer ${
+            showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+          }`}
+          aria-label="Scroll to top"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      </div>
     </>
   );
 }

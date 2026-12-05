@@ -78,7 +78,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
           <span className="section-kicker">WHO I HELP</span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white uppercase tracking-tight leading-tight mb-4">
-            SOLVING REAL PROBLEMS FOR <span className="text-[#e5b927]">THREE CORE AUDIENCES</span>.
+            SOLVING REAL PROBLEMS FOR <span className="text-[#00a8ff]">THREE CORE AUDIENCES</span>.
           </h2>
           <p className="text-[#94a3b8] font-sans text-base sm:text-lg leading-relaxed">
             I don't believe in generic software. I tailor real-world engineering solutions to founders shipping products, businesses modernizing operations, and ambitious students learning to build.
@@ -96,24 +96,24 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: index * 0.12 }}
-                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 p-8 lg:p-10 flex flex-col justify-between transition-all duration-300 relative rounded-2xl shadow-xl group hover:-translate-y-1.5"
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 p-8 lg:p-10 flex flex-col justify-between transition-all duration-300 relative rounded-2xl shadow-xl group hover:-translate-y-1.5"
               >
                 {/* Visual Corner Tag */}
-                <div className="absolute top-6 right-6 text-xs font-sans font-bold tracking-wider uppercase py-1 px-2.5 rounded-md bg-[#131b2e] border border-[#1e293b] text-[#e5b927]">
+                <div className="absolute top-6 right-6 text-xs font-sans font-bold tracking-wider uppercase py-1 px-2.5 rounded-md bg-[#131b2e] border border-[#1e293b] text-[#00a8ff]">
                   {card.badge}
                 </div>
 
                 <div>
                   {/* Icon Block */}
-                  <div className="w-14 h-14 bg-[#131b2e] border border-[#1e293b] flex items-center justify-center rounded-xl mb-6 transition-transform duration-300 group-hover:scale-105 text-[#e5b927]">
+                  <div className="w-14 h-14 bg-[#131b2e] border border-[#1e293b] flex items-center justify-center rounded-xl mb-6 transition-transform duration-300 group-hover:scale-105 text-[#00a8ff]">
                     <Icon className="w-7 h-7" />
                   </div>
 
                   {/* Title & Tagline */}
-                  <h3 className="text-2xl font-display font-extrabold uppercase tracking-tight text-white mb-2 group-hover:text-[#e5b927] transition-colors">
+                  <h3 className="text-2xl font-display font-extrabold uppercase tracking-tight text-white mb-2 group-hover:text-[#00a8ff] transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#e5b927] mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#00a8ff] mb-4">
                     {card.tagline}
                   </p>
 
@@ -130,8 +130,8 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                   <ul className="space-y-2.5 mb-8">
                     {card.outcomes.map((outcome, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-[#e5b927]/10 flex items-center justify-center shrink-0 mt-0.5">
-                          <Check className="w-3 h-3 text-[#e5b927]" />
+                        <span className="w-4 h-4 rounded-full bg-[#00a8ff]/10 flex items-center justify-center shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 text-[#00a8ff]" />
                         </span>
                         <span className="text-xs text-[#d4d4d4] font-sans font-medium">
                           {outcome}
@@ -144,7 +144,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                 {/* "Learn More" Button */}
                 <button
                   onClick={() => handleAudienceClick(card.id)}
-                  className="w-full py-3.5 px-5 bg-[#131b2e] border border-[#1e293b] group-hover:bg-[#e5b927] group-hover:text-black group-hover:border-[#e5b927] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-5 bg-[#131b2e] border border-[#1e293b] group-hover:bg-[#00a8ff] group-hover:text-black group-hover:border-[#00a8ff] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Learn More</span>
                   <ArrowRight className="w-4 h-4" />
@@ -174,11 +174,11 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] mb-4">
                 <activeData.icon className="w-6 h-6" />
               </div>
 
-              <span className="text-xs font-sans text-[#e5b927] uppercase font-bold tracking-wider block mb-1">
+              <span className="text-xs font-sans text-[#00a8ff] uppercase font-bold tracking-wider block mb-1">
                 {activeData.badge}
               </span>
               <h3 className="text-2xl font-display font-extrabold text-white uppercase mb-2">
@@ -194,7 +194,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
               <ul className="space-y-2 mb-6">
                 {activeData.outcomes.map((o, i) => (
                   <li key={i} className="flex items-center gap-2 text-xs text-slate-300">
-                    <Check className="w-4 h-4 text-[#e5b927] shrink-0" />
+                    <Check className="w-4 h-4 text-[#00a8ff] shrink-0" />
                     <span>{o}</span>
                   </li>
                 ))}
@@ -203,7 +203,7 @@ export function WhoIsThisFor({ onNavigate }: WhoIsThisForProps) {
               <div className="flex gap-3">
                 <button
                   onClick={() => handleDirectContact(activeData.title)}
-                  className="flex-1 py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all text-center"
+                  className="flex-1 py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all text-center"
                 >
                   {activeData.ctaText}
                 </button>

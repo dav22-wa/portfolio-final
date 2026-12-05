@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ApexLogoSvg } from './BrandLogo';
+import { submitInquiry, buildWhatsAppUrl } from '../utils/inquiry';
 
 interface WaihenyaFoundationProps {
   onNavigate?: (page: string) => void;
@@ -58,32 +59,59 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
     notes: ''
   });
 
-  const handleAppSubmit = (e: React.FormEvent) => {
+  const handleAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!appForm.name || !appForm.email) return;
+    if (!appForm.name.trim() || !appForm.email.trim()) return;
     setApplicationStatus('submitting');
-    setTimeout(() => {
+    const result = await submitInquiry({
+      type: 'foundation-apply',
+      name: appForm.name,
+      email: appForm.email,
+      subject: `Foundation Student Application: ${appForm.name}`,
+      message: appForm.statement || `County: ${appForm.county}, Level: ${appForm.currentSkill}`,
+      details: {
+        county: appForm.county,
+        age: appForm.age,
+        currentSkill: appForm.currentSkill,
+      },
+    });
+    if (result.ok) {
       setApplicationStatus('submitted');
       setTimeout(() => {
         setApplicationStatus('idle');
         setAppForm({ name: '', email: '', county: '', age: '', currentSkill: 'Beginner (Zero or little coding)', statement: '' });
         setActiveModal(null);
       }, 3000);
-    }, 1200);
+    } else {
+      setApplicationStatus('idle');
+    }
   };
 
-  const handlePartnerSubmit = (e: React.FormEvent) => {
+  const handlePartnerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!partnerForm.organization || !partnerForm.email) return;
+    if (!partnerForm.organization.trim() || !partnerForm.email.trim()) return;
     setPartnerStatus('submitting');
-    setTimeout(() => {
+    const result = await submitInquiry({
+      type: 'foundation-partner',
+      name: partnerForm.contactName || partnerForm.organization,
+      email: partnerForm.email,
+      subject: `Foundation Partnership: ${partnerForm.organization}`,
+      message: partnerForm.notes || partnerForm.partnershipType,
+      details: {
+        organization: partnerForm.organization,
+        partnershipType: partnerForm.partnershipType,
+      },
+    });
+    if (result.ok) {
       setPartnerStatus('submitted');
       setTimeout(() => {
         setPartnerStatus('idle');
         setPartnerForm({ organization: '', contactName: '', email: '', partnershipType: 'Hardware & Laptop Donation', notes: '' });
         setActiveModal(null);
       }, 3000);
-    }, 1200);
+    } else {
+      setPartnerStatus('idle');
+    }
   };
 
   const scrollToInitiatives = () => {
@@ -127,7 +155,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
   };
 
   return (
-    <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#e5b927] selection:text-black">
+    <div className="w-full bg-[#04060d] text-[#d4d4d4] selection:bg-[#00a8ff] selection:text-black">
       
       {/* 1. HERO SECTION (Matching Dan Martell Ventures Hero Style) */}
       <section className="relative w-full min-h-[80vh] sm:min-h-[85vh] lg:min-h-[92vh] flex items-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-36 lg:pt-40 overflow-hidden border-b border-[#1e293b]">
@@ -151,9 +179,9 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-xs sm:text-sm font-sans font-bold tracking-wider text-[#e5b927] uppercase mb-4 flex items-center gap-2"
+              className="text-xs sm:text-sm font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-4 flex items-center gap-2"
             >
-              <Heart className="w-4 h-4 text-[#e5b927]" />
+              <Heart className="w-4 h-4 text-[#00a8ff]" />
               <span>THE WAIHENYA FOUNDATION · PHILANTHROPY & SOCIAL IMPACT</span>
             </motion.p>
 
@@ -165,7 +193,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               className="font-sans font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white uppercase tracking-tight leading-[0.98] sm:leading-[0.95] mb-5 sm:mb-6 drop-shadow-2xl"
             >
               INVESTING IN <br />
-              <span className="text-[#e5b927]">AFRICA’S BUILDERS.</span>
+              <span className="text-[#00a8ff]">AFRICA’S BUILDERS.</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -187,17 +215,17 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             >
               <button
                 onClick={scrollToInitiatives}
-                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-[#e5b927] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(229, 185, 39,0.4)] cursor-pointer text-center"
+                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-[#00a8ff] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all shadow-[0_0_25px_rgba(0, 168, 255,0.4)] cursor-pointer text-center"
               >
                 Explore Foundation Initiatives
               </button>
 
               <button
                 onClick={() => setActiveModal('apply-modal')}
-                className="w-full sm:w-auto px-6 py-3.5 sm:py-4 bg-[#11192d] border border-[#1e293b] hover:border-[#e5b927] text-white hover:text-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3.5 sm:py-4 bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] text-white hover:text-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Apply for 2026 Fellowship</span>
-                <ArrowRight className="w-4 h-4 text-[#e5b927]" />
+                <ArrowRight className="w-4 h-4 text-[#00a8ff]" />
               </button>
 
               {onSwitchToVentures && (
@@ -223,7 +251,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             {/* Metric 1 */}
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <div className="flex items-center gap-2 text-white font-sans font-black text-2xl sm:text-3xl">
-                <Users className="w-6 h-6 text-[#e5b927]" />
+                <Users className="w-6 h-6 text-[#00a8ff]" />
                 <span>1,200+</span>
               </div>
               <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
@@ -234,7 +262,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             {/* Metric 2 */}
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <div className="flex items-center gap-2 text-white font-sans font-black text-2xl sm:text-3xl">
-                <Laptop className="w-6 h-6 text-[#e5b927]" />
+                <Laptop className="w-6 h-6 text-[#00a8ff]" />
                 <span>150+</span>
               </div>
               <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
@@ -245,7 +273,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             {/* Metric 3 */}
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <div className="flex items-center gap-2 text-white font-sans font-black text-2xl sm:text-3xl">
-                <Wifi className="w-6 h-6 text-[#e5b927]" />
+                <Wifi className="w-6 h-6 text-[#00a8ff]" />
                 <span>12 Hubs</span>
               </div>
               <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
@@ -256,7 +284,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             {/* Metric 4 */}
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <div className="flex items-center gap-2 text-white font-sans font-black text-2xl sm:text-3xl">
-                <Award className="w-6 h-6 text-[#e5b927]" />
+                <Award className="w-6 h-6 text-[#00a8ff]" />
                 <span>100%</span>
               </div>
               <p className="text-xs font-sans text-slate-400 uppercase tracking-wider mt-1 font-medium">
@@ -275,7 +303,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
           {/* Header Row (Two columns exactly matching screenshot style) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 lg:mb-20">
             <div className="lg:col-span-7">
-              <span className="text-xs font-sans font-bold tracking-wider text-[#b4850a] uppercase mb-2 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#0284c7] uppercase mb-2 block">
                 CORE INITIATIVES
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -292,7 +320,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             
             {/* CARD 1 (Top Left / Wide Card): Zero-to-One Rural Coding Bootcamps (Interactive Curriculum Explorer) */}
-            <div className="md:col-span-12 lg:col-span-8 bg-[#f8fafc] border border-slate-200 rounded-3xl p-8 sm:p-12 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:border-[#b4850a]/50 transition-all">
+            <div className="md:col-span-12 lg:col-span-8 bg-[#f8fafc] border border-slate-200 rounded-3xl p-8 sm:p-12 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:border-[#0284c7]/50 transition-all">
               
               <div>
                 {/* Brand Header */}
@@ -321,7 +349,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                         onClick={() => setSelectedCurriculumTab(tab)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
                           selectedCurriculumTab === tab 
-                            ? 'bg-[#e5b927] text-black shadow-md' 
+                            ? 'bg-[#00a8ff] text-black shadow-md' 
                             : 'text-slate-400 hover:text-white bg-slate-800/60'
                         }`}
                       >
@@ -336,7 +364,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                   {/* Tab Content Display */}
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-7 text-left">
-                      <div className="flex items-center gap-2 text-xs font-sans font-medium text-[#e5b927] mb-1">
+                      <div className="flex items-center gap-2 text-xs font-sans font-medium text-[#00a8ff] mb-1">
                         <span>{curriculumDetails[selectedCurriculumTab].duration}</span>
                         <span>·</span>
                         <span>{curriculumDetails[selectedCurriculumTab].badge}</span>
@@ -359,7 +387,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
                     {/* Capstone Project Outcome Card */}
                     <div className="md:col-span-5 bg-slate-900/80 rounded-xl border border-slate-800 p-5 text-left">
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#e5b927] block mb-2">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#00a8ff] block mb-2">
                         Capstone Outcome
                       </span>
                       <p className="text-xs sm:text-sm text-white font-medium leading-relaxed">
@@ -397,7 +425,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             </div>
 
             {/* CARD 2 (Top Right / Dark Card): Hardware & Starlink Connectivity Grants */}
-            <div className="md:col-span-12 lg:col-span-4 bg-[#0a0e18] border border-[#1e293b] rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#e5b927]/60 transition-all text-white">
+            <div className="md:col-span-12 lg:col-span-4 bg-[#0a0e18] border border-[#1e293b] rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#00a8ff]/60 transition-all text-white">
               
               <div>
                 {/* Brand Header */}
@@ -405,7 +433,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                   <span className="font-sans font-black text-xl text-white uppercase tracking-wider">
                     Hardware & Connectivity
                   </span>
-                  <span className="text-xs font-sans uppercase bg-[#e5b927]/15 text-[#e5b927] px-2.5 py-1 rounded-full border border-[#e5b927]/30 font-bold tracking-wider">
+                  <span className="text-xs font-sans uppercase bg-[#00a8ff]/15 text-[#00a8ff] px-2.5 py-1 rounded-full border border-[#00a8ff]/30 font-bold tracking-wider">
                     Direct Tools
                   </span>
                 </div>
@@ -425,8 +453,8 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                     <div className="w-full h-full rounded-xl overflow-hidden relative border border-[#1e293b] bg-slate-900/80 p-4 flex flex-col justify-around text-left">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[#e5b927]/20 border border-[#e5b927]/40 flex items-center justify-center">
-                            <Laptop className="w-5 h-5 text-[#e5b927]" />
+                          <div className="w-10 h-10 rounded-xl bg-[#00a8ff]/20 border border-[#00a8ff]/40 flex items-center justify-center">
+                            <Laptop className="w-5 h-5 text-[#00a8ff]" />
                           </div>
                           <div>
                             <p className="text-xs font-bold text-white">Refurbished ThinkPads</p>
@@ -474,7 +502,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2">
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     INFRASTRUCTURE &amp; ACCESS
                   </p>
                   <h3 className="font-sans font-black text-xl sm:text-2xl text-white uppercase tracking-tight mb-2">
@@ -490,7 +518,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               <div className="pt-4 border-t border-[#1e293b]">
                 <button
                   onClick={() => setActiveModal('partner-modal')}
-                  className="w-full py-3 rounded-full bg-[#131a2c] border border-[#1e293b] hover:border-[#e5b927] hover:text-[#e5b927] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                  className="w-full py-3 rounded-full bg-[#131a2c] border border-[#1e293b] hover:border-[#00a8ff] hover:text-[#00a8ff] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   Donate Hardware or Hub Space
                 </button>
@@ -520,7 +548,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
               {/* Bottom Text Content & Button */}
               <div className="relative z-10 text-left">
-                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2">
+                <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                   RESPONSIBLE AI / INDIGENOUS DATA SOVEREIGNTY
                 </p>
                 <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
@@ -531,7 +559,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 </p>
                 <button
                   onClick={() => setActiveModal('ethics-modal')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-[#e5b927] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xl"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-[#00a8ff] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xl"
                 >
                   <span>Explore Ethics Lab Syllabus</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -540,18 +568,18 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             </div>
 
             {/* CARD 4 (Bottom Right / Builder Fellowship & Micro-Grants) */}
-            <div className="md:col-span-12 lg:col-span-7 bg-[#080d1a] border border-[#1e293b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#e5b927]/60 transition-all text-white">
+            <div className="md:col-span-12 lg:col-span-7 bg-[#080d1a] border border-[#1e293b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-[#00a8ff]/60 transition-all text-white">
               
               <div>
                 {/* Brand Header */}
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-2.5">
-                    <Compass className="w-6 h-6 text-[#e5b927]" />
+                    <Compass className="w-6 h-6 text-[#00a8ff]" />
                     <span className="font-sans font-black text-xl text-white uppercase tracking-wider">
                       WAIHENYA BUILDER FELLOWSHIP
                     </span>
                   </div>
-                  <span className="text-xs font-sans uppercase bg-[#e5b927]/15 text-[#e5b927] px-2.5 py-1 rounded-full border border-[#e5b927]/30 font-bold tracking-wider">
+                  <span className="text-xs font-sans uppercase bg-[#00a8ff]/15 text-[#00a8ff] px-2.5 py-1 rounded-full border border-[#00a8ff]/30 font-bold tracking-wider">
                     Seed Micro-Grants
                   </span>
                 </div>
@@ -563,7 +591,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       2025–2026 Micro-Grant Cohort
                     </span>
-                    <span className="text-[#e5b927]">$500 – $2,500 Equity-Free</span>
+                    <span className="text-[#00a8ff]">$500 – $2,500 Equity-Free</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -576,7 +604,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
                     {/* Grant 2 */}
                     <div className="bg-[#0b1020] border border-[#1e293b] rounded-xl p-3.5 flex flex-col justify-between text-left gap-1">
-                      <span className="text-xs text-[#e5b927] uppercase font-bold">Health Track</span>
+                      <span className="text-xs text-[#00a8ff] uppercase font-bold">Health Track</span>
                       <p className="text-xs font-bold text-white">Cold-Chain Vaccine SMS Dispatch</p>
                       <span className="text-xs text-slate-400 mt-1">Granted $2,000</span>
                     </div>
@@ -592,7 +620,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
                 {/* Content Block */}
                 <div className="text-left">
-                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2">
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     VENTURE INCUBATION / APPLIED PROBLEM SOLVING
                   </p>
                   <h3 className="font-sans font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-3">
@@ -608,7 +636,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               <div className="pt-4 border-t border-[#1e293b] flex items-center justify-between">
                 <button
                   onClick={() => setActiveModal('apply-modal')}
-                  className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#e5b927] hover:text-[#e5b927] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                  className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] hover:text-[#00a8ff] text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   Apply for Seed Fellowship
                 </button>
@@ -630,12 +658,12 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             
             {/* Left Column: Portrait photo of David Waihenya */}
             <div className="lg:col-span-6 flex flex-col text-left">
-              <span className="text-xs font-sans font-bold tracking-wider text-[#e5b927] uppercase mb-3 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3 block">
                 WHY WE BUILD &amp; GIVE
               </span>
               <h2 className="font-sans font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[0.94] mb-8">
                 PEOPLE WHO CARE. <br />
-                <span className="text-[#e5b927]">FUTURES THAT CHANGE.</span>
+                <span className="text-[#00a8ff]">FUTURES THAT CHANGE.</span>
               </h2>
 
               {/* Subject Portrait Photo */}
@@ -647,7 +675,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04060d] via-transparent to-transparent opacity-85" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-xs font-sans tracking-wider text-[#e5b927] uppercase font-bold">
+                  <p className="text-xs font-sans tracking-wider text-[#00a8ff] uppercase font-bold">
                     FOUNDER &amp; PHILANTHROPIC TRUSTEE
                   </p>
                   <p className="text-xl font-sans font-black text-white uppercase">David Waihenya</p>
@@ -667,7 +695,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               {/* Principle 01 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-sans font-black text-[#e5b927]">01</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">01</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Born from profound gratitude.
                   </h3>
@@ -680,7 +708,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               {/* Principle 02 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-sans font-black text-[#e5b927]">02</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">02</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Direct leverage over bureaucracy.
                   </h3>
@@ -693,7 +721,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               {/* Principle 03 */}
               <div className="border-t border-[#1e293b] pt-6 group">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-sm font-sans font-black text-[#e5b927]">03</span>
+                  <span className="text-sm font-sans font-black text-[#00a8ff]">03</span>
                   <h3 className="font-sans font-black text-xl text-white uppercase tracking-tight">
                     Competence is true dignity.
                   </h3>
@@ -707,7 +735,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => setActiveModal('partner-modal')}
-                  className="px-8 py-3.5 bg-white text-black hover:bg-[#e5b927] hover:text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-xl cursor-pointer inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black hover:bg-[#00a8ff] hover:text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-xl cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>Partner With The Foundation</span>
                   <ArrowRight className="w-4 h-4" />
@@ -715,9 +743,9 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
                 <button
                   onClick={() => setActiveModal('donate-modal')}
-                  className="px-6 py-3.5 bg-[#11192d] border border-[#1e293b] hover:border-[#e5b927] text-white hover:text-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer inline-flex items-center gap-2"
+                  className="px-6 py-3.5 bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] text-white hover:text-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer inline-flex items-center gap-2"
                 >
-                  <Heart className="w-4 h-4 text-[#e5b927]" />
+                  <Heart className="w-4 h-4 text-[#00a8ff]" />
                   <span>Sponsor a Student ($50/mo)</span>
                 </button>
               </div>
@@ -736,7 +764,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
             
             {/* Left Headline */}
             <div className="lg:col-span-7 text-left">
-              <span className="text-xs font-sans font-bold tracking-wider text-[#b4850a] uppercase mb-2 block">
+              <span className="text-xs font-sans font-bold tracking-wider text-[#0284c7] uppercase mb-2 block">
                 GET INVOLVED TODAY
               </span>
               <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl text-slate-950 uppercase tracking-tight leading-[0.95]">
@@ -753,7 +781,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => setActiveModal('partner-modal')}
-                  className="px-8 py-4 bg-[#e5b927] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-slate-950 hover:text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
+                  className="px-8 py-4 bg-[#00a8ff] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-slate-950 hover:text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
                 >
                   <span>Become a Partner</span>
                   <ArrowRight className="w-4 h-4" />
@@ -777,7 +805,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 text-center md:text-left">
             <div className="w-10 h-10 rounded-xl bg-[#0c101d] border border-[#1e293b] flex items-center justify-center p-2 shrink-0">
-              <GraduationCap className="w-5 h-5 text-[#e5b927]" />
+              <GraduationCap className="w-5 h-5 text-[#00a8ff]" />
             </div>
             <div>
               <p className="font-sans font-bold text-white text-sm sm:text-base">
@@ -792,9 +820,9 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveModal('donate-modal')}
-              className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#e5b927] text-white hover:text-[#e5b927] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#11192d] border border-[#1e293b] hover:border-[#00a8ff] text-white hover:text-[#00a8ff] font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
             >
-              <Heart className="w-3.5 h-3.5 text-[#e5b927]" />
+              <Heart className="w-3.5 h-3.5 text-[#00a8ff]" />
               <span>Direct Student Sponsorship</span>
             </button>
           </div>
@@ -818,7 +846,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 2026 Cohort Application
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -846,7 +874,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                       value={appForm.name}
                       onChange={(e) => setAppForm({ ...appForm, name: e.target.value })}
                       placeholder="e.g. Kelvin Mwangi"
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                     />
                   </div>
 
@@ -859,7 +887,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                         value={appForm.email}
                         onChange={(e) => setAppForm({ ...appForm, email: e.target.value })}
                         placeholder="you@email.com"
-                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                       />
                     </div>
                     <div>
@@ -870,7 +898,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                         value={appForm.county}
                         onChange={(e) => setAppForm({ ...appForm, county: e.target.value })}
                         placeholder="e.g. Embu / Nairobi"
-                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                       />
                     </div>
                   </div>
@@ -880,7 +908,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                     <select
                       value={appForm.currentSkill}
                       onChange={(e) => setAppForm({ ...appForm, currentSkill: e.target.value })}
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#e5b927]"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#00a8ff]"
                     >
                       <option>Beginner (Zero or little coding)</option>
                       <option>Intermediate (Know some Python or HTML/JS)</option>
@@ -896,14 +924,14 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                       value={appForm.statement}
                       onChange={(e) => setAppForm({ ...appForm, statement: e.target.value })}
                       placeholder="Tell us about the agricultural, educational, or business challenge in your community that you want to fix..."
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927] resize-none"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff] resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={applicationStatus === 'submitting'}
-                    className="w-full py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
+                    className="w-full py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
                   >
                     {applicationStatus === 'submitting' ? (
                       <>
@@ -941,7 +969,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Institutional &amp; Corporate Partnership
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -969,7 +997,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                       value={partnerForm.organization}
                       onChange={(e) => setPartnerForm({ ...partnerForm, organization: e.target.value })}
                       placeholder="e.g. Acme Tech Kenya / Tech Non-Profit"
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                     />
                   </div>
 
@@ -982,7 +1010,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                         value={partnerForm.contactName}
                         onChange={(e) => setPartnerForm({ ...partnerForm, contactName: e.target.value })}
                         placeholder="Your name"
-                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                       />
                     </div>
                     <div>
@@ -993,7 +1021,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                         value={partnerForm.email}
                         onChange={(e) => setPartnerForm({ ...partnerForm, email: e.target.value })}
                         placeholder="you@company.com"
-                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                        className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                       />
                     </div>
                   </div>
@@ -1003,7 +1031,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                     <select
                       value={partnerForm.partnershipType}
                       onChange={(e) => setPartnerForm({ ...partnerForm, partnershipType: e.target.value })}
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#e5b927]"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#00a8ff]"
                     >
                       <option>Hardware & Laptop Donation (Bulk Devices)</option>
                       <option>Starlink / Internet Bandwidth Sponsorship</option>
@@ -1020,14 +1048,14 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                       value={partnerForm.notes}
                       onChange={(e) => setPartnerForm({ ...partnerForm, notes: e.target.value })}
                       placeholder="Specify device counts, locations, or how your team would like to collaborate..."
-                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927] resize-none"
+                      className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff] resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={partnerStatus === 'submitting'}
-                    className="w-full py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
+                    className="w-full py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
                   >
                     {partnerStatus === 'submitting' ? (
                       <>
@@ -1065,7 +1093,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Direct Impact Giving
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -1084,7 +1112,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                     onClick={() => { setDonationAmount(amt); setCustomDonation(''); }}
                     className={`py-3 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
                       donationAmount === amt && !customDonation
-                        ? 'bg-[#e5b927] text-black shadow-md'
+                        ? 'bg-[#00a8ff] text-black shadow-md'
                         : 'bg-[#060813] border border-[#1e293b] text-slate-300 hover:border-slate-500'
                     }`}
                   >
@@ -1100,7 +1128,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                   value={customDonation}
                   onChange={(e) => setCustomDonation(e.target.value)}
                   placeholder="Enter custom amount..."
-                  className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#e5b927]"
+                  className="w-full bg-[#060813] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#00a8ff]"
                 />
               </div>
 
@@ -1116,11 +1144,19 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
               <div className="space-y-3">
                 <a
-                  href="mailto:contact@davidwaihenya.dev?subject=Waihenya%20Foundation%20Sponsorship&body=Hello%20David%2C%20I%20would%20like%20to%20support%20the%20Waihenya%20Foundation%20with%20a%20student%20sponsorship."
-                  className="w-full py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2"
+                  href={`mailto:davidwaihenya254@gmail.com?subject=${encodeURIComponent(`Waihenya Foundation Sponsorship ($${customDonation || donationAmount})`)}&body=${encodeURIComponent(`Hello David, I would like to support the Waihenya Foundation with a $${customDonation || donationAmount} student sponsorship.`)}`}
+                  className="w-full py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Initiate Sponsorship via Email</span>
+                  <span>Sponsor via Email</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl(`Hi David, I'd like to support the Waihenya Foundation with a $${customDonation || donationAmount} student sponsorship.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 bg-[#060813] border border-[#1e293b] hover:border-[#00a8ff] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Coordinate via WhatsApp</span>
                 </a>
                 <button
                   onClick={() => setActiveModal(null)}
@@ -1151,7 +1187,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider mb-2 block">
+              <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider mb-2 block">
                 Responsible AI &amp; Mozilla Foundation
               </span>
               <h3 className="font-sans font-black text-2xl text-white uppercase tracking-tight mb-2">
@@ -1163,7 +1199,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
 
               <div className="space-y-4 text-xs font-sans">
                 <div className="p-3 bg-[#060813] border border-[#1e293b] rounded-xl">
-                  <p className="text-[#e5b927] font-bold text-xs uppercase mb-1">Module 1: Data Sovereignty &amp; Consent</p>
+                  <p className="text-[#00a8ff] font-bold text-xs uppercase mb-1">Module 1: Data Sovereignty &amp; Consent</p>
                   <p className="text-slate-300 text-xs leading-relaxed">How African agricultural and clinical data is collected, labeled, and protected under local data protection laws (ODPC Kenya).</p>
                 </div>
 
@@ -1186,7 +1222,7 @@ export function WaihenyaFoundation({ onNavigate, onSwitchToVentures }: WaihenyaF
               <div className="mt-6 pt-4 border-t border-[#1e293b] flex items-center justify-between">
                 <button
                   onClick={() => { setActiveModal('apply-modal'); }}
-                  className="px-6 py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                  className="px-6 py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                 >
                   Apply to Ethics Cohort
                 </button>

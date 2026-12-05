@@ -7,11 +7,19 @@ import {
   Cpu
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { ContactPrefill } from './Contact';
+import { submitInquiry } from '../utils/inquiry';
 
-export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicatedPage?: boolean; onNavigate?: (page: string) => void }) {
+export function BookSection({
+  isDedicatedPage = true,
+  onNavigate,
+}: {
+  isDedicatedPage?: boolean;
+  onNavigate?: (page: string, prefill?: ContactPrefill) => void;
+}) {
   const [selectedBook, setSelectedBook] = useState<'book2' | 'book3' | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'subscribed'>('idle');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'subscribed'>('idle');
 
   const openBookModal = (bookKey: 'book2' | 'book3') => {
     setSelectedBook(bookKey);
@@ -21,14 +29,14 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
     book2: {
       coverBg: 'bg-gradient-to-br from-[#0c1222] via-[#0f172a] to-[#030712]',
       spineBg: 'bg-gradient-to-r from-[#030712] via-[#0c1222] to-[#1e293b]',
-      borderColor: 'border-[#e5b927]/40',
+      borderColor: 'border-[#00a8ff]/40',
       titleColor: 'text-white',
-      subtitleColor: 'text-[#f3d058]',
-      eyebrowColor: 'text-[#e5b927]',
-      accentHex: '#e5b927',
-      iconBg: 'bg-[#e5b927]/10 text-[#e5b927] border-[#e5b927]/40',
-      glowColor: 'bg-[#e5b927]/30',
-      buttonHover: 'hover:bg-[#e5b927]'
+      subtitleColor: 'text-[#38bdf8]',
+      eyebrowColor: 'text-[#00a8ff]',
+      accentHex: '#00a8ff',
+      iconBg: 'bg-[#00a8ff]/10 text-[#00a8ff] border-[#00a8ff]/40',
+      glowColor: 'bg-[#00a8ff]/30',
+      buttonHover: 'hover:bg-[#00a8ff]'
     }
   };
 
@@ -53,7 +61,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
     book2: {
       id: 'book2',
       eyebrow: 'THE AI BUSINESS PLAYBOOK FOR AFRICA',
-      headlinePrefix: 'HOW YOUNG DEVELOPERS CAN USE APPLIED AI TO ',
+      headlinePrefix: 'HOW YOUNG BUILDERS CAN USE APPLIED AI TO ',
       headlineEmphasis: 'SOLVE REAL BUSINESS PROBLEMS',
       description: 'Stop building generic demo apps. This practical manual helps African builders spot real operational bottlenecks in agriculture, retail, logistics, and finance—and create smart AI tools and automated workflows that businesses gladly pay for.',
       badgeText: 'AI BUSINESS PLAYBOOK',
@@ -86,7 +94,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
       coverImage: '/assets/aistudio/h_7f6d673a.jpg',
       author: 'DAVID WAIHENYA',
       tag: 'Author · AI Systems Builder · Founder, Davamos Tech',
-      accentHex: '#e5b927',
+      accentHex: '#00a8ff',
       chapters: [
         { num: '01', title: 'The Silent Transaction: Hours for Survival', summary: 'Examining the unspoken contract that turns our sharpest years into someone else’s recurring schedule.' },
         { num: '02', title: 'The Illusion of the Safe Paycheck', summary: 'Why trading time linearly caps both your income and your autonomy—and how inflation quietly erodes fixed wages.' },
@@ -100,14 +108,23 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
     }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
+    if (!newsletterEmail.trim()) return;
+    setNewsletterStatus('submitting');
+    const result = await submitInquiry({
+      type: 'newsletter',
+      email: newsletterEmail,
+      subject: 'Book Page Newsletter Signup',
+    });
+    if (result.ok) {
       setNewsletterStatus('subscribed');
+      setNewsletterEmail('');
       setTimeout(() => {
         setNewsletterStatus('idle');
-        setNewsletterEmail('');
       }, 5000);
+    } else {
+      setNewsletterStatus('idle');
     }
   };
 
@@ -131,14 +148,14 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
         <div className="relative z-10 max-w-[1360px] mx-auto px-6 lg:px-12 py-16 lg:py-24 w-full">
           <div className="max-w-3xl">
             {/* Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00a8ff] mb-3">
               BOOKS &amp; PRACTICAL PLAYBOOKS
             </p>
 
             {/* Headline */}
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.04] mb-5">
               ROADMAPS FOR <br />
-              <span className="text-[#e5b927]">THE NEXT GENERATION.</span>
+              <span className="text-[#00a8ff]">THE NEXT GENERATION.</span>
             </h1>
 
             {/* Subtitle */}
@@ -153,8 +170,8 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
       <section className="relative w-full py-20 lg:py-32 border-b border-[#1e293b] overflow-hidden bg-[#060813]">
         {/* Warm Cyan/Indigo Bokeh circles */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-1/4 left-1/3 w-[350px] h-[350px] rounded-full bg-[#f3d058]/10 blur-[120px]" />
-          <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] rounded-full bg-[#e5b927]/10 blur-[140px]" />
+          <div className="absolute top-1/4 left-1/3 w-[350px] h-[350px] rounded-full bg-[#38bdf8]/10 blur-[120px]" />
+          <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] rounded-full bg-[#00a8ff]/10 blur-[140px]" />
           <div className="absolute -bottom-10 left-10 w-[250px] h-[250px] rounded-full bg-[#6366f1]/10 blur-[100px]" />
         </div>
 
@@ -214,14 +231,14 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
                         transformOrigin: 'left center'
                       }}
                     >
-                      <span className="text-[9px] font-sans font-bold tracking-wider text-[#f3d058] uppercase rotate-90 origin-center translate-y-6">
+                      <span className="text-[9px] font-sans font-bold tracking-wider text-[#38bdf8] uppercase rotate-90 origin-center translate-y-6">
                         WAIHENYA
                       </span>
                       <span className="text-[10px] font-display font-black tracking-widest text-white uppercase rotate-90 origin-center truncate w-[270px] translate-y-12">
                         THE AI BUSINESS PLAYBOOK FOR AFRICA
                       </span>
                       <div className="w-5 h-5 mx-auto rounded bg-black/50 border border-white/20 flex items-center justify-center">
-                        <Cpu className="w-3 h-3 text-[#f3d058]" />
+                        <Cpu className="w-3 h-3 text-[#38bdf8]" />
                       </div>
                     </div>
 
@@ -275,7 +292,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
       <section className="relative w-full py-20 lg:py-32 border-b border-[#1e293b] overflow-hidden bg-[#060813]">
         {/* Subtle warm sunset & gold ambient glow matching cover art */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] rounded-full bg-[#e5b927]/10 blur-[140px]" />
+          <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] rounded-full bg-[#00a8ff]/10 blur-[140px]" />
           <div className="absolute bottom-10 right-1/4 w-[320px] h-[320px] rounded-full bg-[#dc2626]/10 blur-[130px]" />
         </div>
 
@@ -291,7 +308,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
                 {/* 3D Hardcover Book Body */}
                 <div className="relative perspective-[1200px]">
                   {/* Ground Shadow */}
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[260px] h-[30px] bg-[#e5b927]/25 rounded-full blur-xl group-hover:scale-110 transition-all duration-500" />
+                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[260px] h-[30px] bg-[#00a8ff]/25 rounded-full blur-xl group-hover:scale-110 transition-all duration-500" />
 
                   {/* Book 3D Box */}
                   <div 
@@ -300,25 +317,25 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
                   >
                     {/* Spine */}
                     <div 
-                      className="absolute left-0 top-0 bottom-0 w-[36px] bg-gradient-to-r from-[#091224] via-[#132238] to-[#1e293b] border-y border-l border-[#e5b927]/30 flex flex-col justify-between py-6 px-1 text-center shadow-2xl rounded-l-sm"
+                      className="absolute left-0 top-0 bottom-0 w-[36px] bg-gradient-to-r from-[#091224] via-[#132238] to-[#1e293b] border-y border-l border-[#00a8ff]/30 flex flex-col justify-between py-6 px-1 text-center shadow-2xl rounded-l-sm"
                       style={{
                         transform: 'rotateY(-90deg) translateZ(18px)',
                         transformOrigin: 'left center'
                       }}
                     >
-                      <span className="text-[9px] font-sans font-bold tracking-wider text-[#e5b927] uppercase rotate-90 origin-center translate-y-6">
+                      <span className="text-[9px] font-sans font-bold tracking-wider text-[#00a8ff] uppercase rotate-90 origin-center translate-y-6">
                         WAIHENYA
                       </span>
                       <span className="text-[10px] font-display font-black tracking-widest text-white uppercase rotate-90 origin-center truncate w-[270px] translate-y-12">
                         WHY ARE WE SELLING OUR TIME?
                       </span>
-                      <div className="w-5 h-5 mx-auto rounded bg-black/50 border border-[#e5b927]/40 flex items-center justify-center">
-                        <BookOpen className="w-3 h-3 text-[#e5b927]" />
+                      <div className="w-5 h-5 mx-auto rounded bg-black/50 border border-[#00a8ff]/40 flex items-center justify-center">
+                        <BookOpen className="w-3 h-3 text-[#00a8ff]" />
                       </div>
                     </div>
 
                     {/* Front Cover with Attached Book Cover Artwork */}
-                    <div className="absolute inset-0 bg-[#0b1324] border border-[#e5b927]/40 rounded-r-md rounded-l-xs shadow-[25px_25px_60px_rgba(0,0,0,0.9)] overflow-hidden">
+                    <div className="absolute inset-0 bg-[#0b1324] border border-[#00a8ff]/40 rounded-r-md rounded-l-xs shadow-[25px_25px_60px_rgba(0,0,0,0.9)] overflow-hidden">
                       <img
                         src={booksData.book3.coverImage}
                         alt="Why Are We Selling Our Time? by David Waihenya"
@@ -336,7 +353,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
             {/* Right Column: Eyebrow, Giant Condensed Headline, Cover Quote, Description, Action Buttons */}
             <div className="lg:col-span-7">
               {/* Eyebrow */}
-              <p className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#e5b927] mb-4">
+              <p className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#00a8ff] mb-4">
                 {booksData.book3.eyebrow}
               </p>
 
@@ -347,7 +364,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
               </h2>
 
               {/* Cover Quote Callout */}
-              <p className="text-sm sm:text-base font-sans italic font-semibold text-[#e5b927] border-l-2 border-[#e5b927] pl-4 mb-5">
+              <p className="text-sm sm:text-base font-sans italic font-semibold text-[#00a8ff] border-l-2 border-[#00a8ff] pl-4 mb-5">
                 “{booksData.book3.quote}”
               </p>
 
@@ -360,7 +377,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => openBookModal('book3')}
-                  className="px-8 py-3.5 rounded-full bg-white text-black font-display font-extrabold text-sm uppercase tracking-wider hover:bg-[#e5b927] hover:text-black transition-all duration-300 shadow-xl cursor-pointer"
+                  className="px-8 py-3.5 rounded-full bg-white text-black font-display font-extrabold text-sm uppercase tracking-wider hover:bg-[#00a8ff] hover:text-black transition-all duration-300 shadow-xl cursor-pointer"
                 >
                   Buy the Book
                 </button>
@@ -385,7 +402,7 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
                 <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white uppercase tracking-tight">
                   THE WAIHENYA METHOD
                 </h3>
-                <p className="text-xs sm:text-sm text-[#e5b927] font-medium">
+                <p className="text-xs sm:text-sm text-[#00a8ff] font-medium">
                   The 5 minute email that could save you 5 years.
                 </p>
               </div>
@@ -400,12 +417,12 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Email"
-                  className="w-full bg-[#0a0f1d] border border-[#1e293b] rounded-full px-5 py-3 text-sm text-white placeholder-[#64748b] focus:outline-none focus:border-[#e5b927] transition-colors"
+                  className="w-full bg-[#0a0f1d] border border-[#1e293b] rounded-full px-5 py-3 text-sm text-white placeholder-[#64748b] focus:outline-none focus:border-[#00a8ff] transition-colors"
                 />
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-full bg-[#e5b927] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#f3d058] transition-colors shrink-0 cursor-pointer shadow-lg"
+                className="px-6 py-3 rounded-full bg-[#00a8ff] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#38bdf8] transition-colors shrink-0 cursor-pointer shadow-lg"
               >
                 {newsletterStatus === 'subscribed' ? 'Subscribed!' : 'Subscribe for Free'}
               </button>
@@ -444,12 +461,18 @@ export function BookSection({ isDedicatedPage = true, onNavigate }: { isDedicate
 
                 <button
                   onClick={() => {
+                    const book = booksData[selectedBook];
                     setSelectedBook(null);
                     if (onNavigate) {
-                      onNavigate('contact');
+                      onNavigate('contact', {
+                        inquiryType: 'Book Order & Inquiry',
+                        budgetKES: 'Under KES 50,000 / Book Order',
+                        subject: `Book Order: ${book.title}`,
+                        message: `Hi David, I would like to order or inquire about "${book.title}". Please share available copies, pricing, and delivery options.`,
+                      });
                     }
                   }}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#e5b927] text-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#f3d058] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#00a8ff] text-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#38bdf8] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                 >
                   <span>Order or Inquire</span>
                   <ArrowRight className="w-4 h-4" />

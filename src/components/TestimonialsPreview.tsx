@@ -91,10 +91,10 @@ export function TestimonialsPreview({ onNavigate }: TestimonialsPreviewProps) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927]">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff]">
                     {item.category}
                   </span>
-                  <span className="text-xs font-semibold text-[#e5b927] bg-[#e5b927]/10 px-2.5 py-0.5 rounded-full border border-[#e5b927]/30">
+                  <span className="text-xs font-semibold text-[#00a8ff] bg-[#00a8ff]/10 px-2.5 py-0.5 rounded-full border border-[#00a8ff]/30">
                     {item.outcome}
                   </span>
                 </div>

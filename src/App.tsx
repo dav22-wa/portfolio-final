@@ -6,16 +6,8 @@
 import { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HomePage } from './components/HomePage';
-import { Hero } from './components/Hero';
-import { WhoIsThisFor } from './components/WhoIsThisFor';
-import { About } from './components/About';
-import { FeaturedProject } from './components/FeaturedProject';
-import { Ventures } from './components/Ventures';
-import { Achievements } from './components/Achievements';
-import { Projects } from './components/Projects';
 import { BlogPreview } from './components/BlogPreview';
-import { Newsletter } from './components/Newsletter';
-import { Contact } from './components/Contact';
+import { Contact, ContactPrefill } from './components/Contact';
 import { Footer } from './components/Footer';
 import { MyStory } from './components/MyStory';
 import { Speaking } from './components/Speaking';
@@ -28,6 +20,7 @@ import { Careers } from './components/Careers';
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
   const [postId, setPostId] = useState<string | null>(null);
+  const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
 
   // Sync with URL query param or hash on mount and on popstate
   useEffect(() => {
@@ -61,7 +54,8 @@ export default function App() {
     };
   }, []);
 
-  const handleNavigate = (page: string) => {
+  const handleNavigate = (page: string, prefill?: ContactPrefill) => {
+    setContactPrefill(prefill ?? null);
     setCurrentPage(page);
     setPostId(null);
     if (page === 'home') {
@@ -97,7 +91,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#e5b927] selection:text-black">
+    <div className="min-h-screen bg-[#060813] text-[#d4d4d4] flex flex-col selection:bg-[#00a8ff] selection:text-black">
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       
       <main id="main" className="flex-1">
@@ -141,7 +135,7 @@ export default function App() {
 
         {currentPage === 'contact' && (
           <div className="pt-24 pb-12">
-            <Contact />
+            <Contact prefill={contactPrefill} />
           </div>
         )}
       </main>

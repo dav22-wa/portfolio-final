@@ -17,7 +17,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
       stack: ["AI Assistants", "Document Search", "Workflow Automation"],
       metric: "98.4% Accuracy",
       link: "https://ai-solution-studio.vercel.app/",
-      accent: "#e5b927",
+      accent: "#00a8ff",
       icon: Cpu
     },
     {
@@ -30,7 +30,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
       stack: ["Live Audio", "Safety Screening", "Instant Alerts"],
       metric: "Instant Protection",
       link: "https://github.com/dav22-wa",
-      accent: "#f3d058",
+      accent: "#38bdf8",
       icon: Shield
     },
     {
@@ -43,7 +43,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
       stack: ["Web Platforms", "Mobile Tools", "M-Pesa Integration"],
       metric: "100% On-Time Delivery",
       link: "https://davamos.vercel.app/",
-      accent: "#e5b927",
+      accent: "#00a8ff",
       icon: Globe
     }
   ];
@@ -57,7 +57,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
           <div className="max-w-2xl text-left">
             <span className="section-kicker">VENTURES &amp; INITIATIVES</span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white uppercase tracking-tight leading-tight">
-              COMPANIES I'M <span className="text-[#e5b927]">BUILDING</span>.
+              COMPANIES I'M <span className="text-[#00a8ff]">BUILDING</span>.
             </h2>
             <p className="text-[#94a3b8] font-sans text-base sm:text-lg leading-relaxed mt-4">
               I believe in building equity, not just collecting billable hours. Here are the companies and software services I am growing from the ground up.
@@ -66,7 +66,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
 
           <button
             onClick={() => onNavigate ? onNavigate('contact') : window.location.assign('/#contact')}
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:text-[#e5b927] border border-[#1e293b] px-6 py-3.5 hover:border-[#e5b927] bg-[#0e1424] hover:bg-[#131b2e] transition-all rounded-full cursor-pointer self-start lg:self-end"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:text-[#00a8ff] border border-[#1e293b] px-6 py-3.5 hover:border-[#00a8ff] bg-[#0e1424] hover:bg-[#131b2e] transition-all rounded-full cursor-pointer self-start lg:self-end"
           >
             <span>Partner on a Venture</span>
             <ArrowRight className="w-4 h-4" />
@@ -84,27 +84,27 @@ export function Ventures({ onNavigate }: VenturesProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
-                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 p-8 lg:p-10 flex flex-col justify-between rounded-2xl shadow-xl transition-all duration-300 group hover:-translate-y-1.5 relative"
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 p-8 lg:p-10 flex flex-col justify-between rounded-2xl shadow-xl transition-all duration-300 group hover:-translate-y-1.5 relative"
               >
                 <div>
                   {/* Top status & icon */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#e5b927] group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-[#131b2e] border border-[#1e293b] flex items-center justify-center text-[#00a8ff] group-hover:scale-105 transition-transform">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-xs font-sans font-bold tracking-wider text-[#e5b927] bg-[#e5b927]/10 px-3 py-1 rounded-full uppercase border border-[#e5b927]/20">
+                    <span className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] bg-[#00a8ff]/10 px-3 py-1 rounded-full uppercase border border-[#00a8ff]/20">
                       {venture.status}
                     </span>
                   </div>
 
                   {/* Title & Role */}
-                  <h3 className="text-2xl font-display font-extrabold uppercase text-white group-hover:text-[#e5b927] transition-colors leading-tight mb-1">
+                  <h3 className="text-2xl font-display font-extrabold uppercase text-white group-hover:text-[#00a8ff] transition-colors leading-tight mb-1">
                     {venture.name}
                   </h3>
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                     {venture.role}
                   </p>
-                  <p className="text-xs font-sans font-semibold text-[#e5b927] mb-4">
+                  <p className="text-xs font-sans font-semibold text-[#00a8ff] mb-4">
                     {venture.tagline}
                   </p>
 
@@ -133,7 +133,7 @@ export function Ventures({ onNavigate }: VenturesProps) {
                     href={venture.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#131b2e] group-hover:bg-[#e5b927] group-hover:text-black text-white text-xs font-bold uppercase rounded-lg transition-all"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#131b2e] group-hover:bg-[#00a8ff] group-hover:text-black text-white text-xs font-bold uppercase rounded-lg transition-all"
                   >
                     <span>Visit</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

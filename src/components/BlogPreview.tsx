@@ -12,6 +12,7 @@ import {
   CheckCircle2, 
   ArrowUpRight 
 } from 'lucide-react';
+import { submitInquiry } from '../utils/inquiry';
 
 interface BlogPreviewProps {
   onSelectPost?: (postId: string) => void;
@@ -22,6 +23,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [newsletterEmail, setNewsletterEmail] = useState<string>('');
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState<boolean>(false);
   const [newsletterSubscribed, setNewsletterSubscribed] = useState<boolean>(false);
 
   // Extract unique categories and counts from articles
@@ -80,13 +82,21 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
     }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail) {
+    if (!newsletterEmail.trim()) return;
+    setNewsletterSubmitting(true);
+    const result = await submitInquiry({
+      type: 'newsletter',
+      email: newsletterEmail,
+      subject: 'Blog Dispatch Signup',
+    });
+    setNewsletterSubmitting(false);
+    if (result.ok) {
       setNewsletterSubscribed(true);
+      setNewsletterEmail('');
       setTimeout(() => {
         setNewsletterSubscribed(false);
-        setNewsletterEmail('');
       }, 5000);
     }
   };
@@ -103,11 +113,11 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 lg:mb-16 gap-8">
           <div className="max-w-3xl text-left">
-            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-3 block">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-3 block">
               ESSAYS &amp; FIELD NOTES
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white uppercase tracking-tight leading-tight">
-              THOUGHTS ON AI, <span className="text-[#e5b927]">BUILDING</span> &amp; VENTURES.
+              THOUGHTS ON AI, <span className="text-[#00a8ff]">BUILDING</span> &amp; VENTURES.
             </h2>
             <p className="text-slate-400 font-sans text-base sm:text-lg leading-relaxed mt-4 max-w-2xl">
               Authentic field notes on machine learning systems, navigating campus to First Class Honours, and scaling software ventures from Kenya.
@@ -124,7 +134,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Escape') setSearchQuery(''); }}
                 placeholder="Search essays by keyword..."
-                className="w-full bg-[#0e1424] border border-[#1e293b] rounded-full pl-10 pr-9 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#e5b927] transition-colors"
+                className="w-full bg-[#0e1424] border border-[#1e293b] rounded-full pl-10 pr-9 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#00a8ff] transition-colors"
                 aria-label="Search essays"
               />
               {searchQuery && (
@@ -151,7 +161,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-[#e5b927] text-black shadow-md shadow-[#e5b927]/20'
+                      ? 'bg-[#00a8ff] text-black shadow-md shadow-[#00a8ff]/20'
                       : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#94a3b8]'
                   }`}
                 >
@@ -171,7 +181,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
             {(activeCategory !== 'All' || searchQuery) && (
               <button
                 onClick={clearFilters}
-                className="text-[#e5b927] hover:underline font-semibold ml-2 cursor-pointer"
+                className="text-[#00a8ff] hover:underline font-semibold ml-2 cursor-pointer"
               >
                 Reset filters
               </button>
@@ -189,7 +199,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
           >
             <div 
               onClick={() => handlePostClick(featuredPost.id)}
-              className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 rounded-3xl overflow-hidden group cursor-pointer transition-all duration-300 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-0"
+              className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-3xl overflow-hidden group cursor-pointer transition-all duration-300 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-0"
             >
               {/* Featured Image */}
               <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#060813]">
@@ -202,7 +212,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                   />
                 ) : (
                   <div className="w-full h-full min-h-[300px] bg-gradient-to-br from-[#0e1424] to-[#131b2e] flex items-center justify-center p-8">
-                    <span className="text-sm font-sans font-bold text-[#e5b927] uppercase tracking-wider">{featuredPost.category}</span>
+                    <span className="text-sm font-sans font-bold text-[#00a8ff] uppercase tracking-wider">{featuredPost.category}</span>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0e1424]/90 via-transparent to-transparent lg:hidden" />
@@ -213,7 +223,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                 <div>
                   {/* Quiet unboxed metadata */}
                   <div className="flex items-center gap-2.5 text-xs font-sans text-slate-400 mb-4">
-                    <span className="text-[#e5b927] font-bold uppercase tracking-wider">{featuredPost.category}</span>
+                    <span className="text-[#00a8ff] font-bold uppercase tracking-wider">{featuredPost.category}</span>
                     <span aria-hidden="true" className="text-slate-600">·</span>
                     <span>{featuredPost.date}</span>
                     <span aria-hidden="true" className="text-slate-600">·</span>
@@ -225,14 +235,14 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
 
                   {/* Eyebrow Label */}
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="w-2 h-2 rounded-full bg-[#e5b927]" />
+                    <span className="w-2 h-2 rounded-full bg-[#00a8ff]" />
                     <span className="text-xs font-sans font-bold uppercase tracking-wider text-slate-300">
                       FEATURED LEAD ESSAY
                     </span>
                   </div>
 
                   {/* Headline */}
-                  <h3 className="text-2xl sm:text-3xl lg:text-3xl xl:text-4xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#e5b927] transition-colors mb-4">
+                  <h3 className="text-2xl sm:text-3xl lg:text-3xl xl:text-4xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#00a8ff] transition-colors mb-4">
                     {featuredPost.title}
                   </h3>
 
@@ -261,7 +271,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#e5b927] group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00a8ff] group-hover:text-white transition-colors">
                     <span>Read Essay</span>
                     <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -283,7 +293,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
                 onClick={() => handlePostClick(post.id)}
-                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl text-left"
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl text-left"
               >
                 <div>
                   {/* Thumbnail container */}
@@ -298,7 +308,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#0e1424] to-[#131b2e] flex items-center justify-center p-6 text-center">
-                        <span className="text-xs font-sans font-bold text-[#e5b927] uppercase tracking-wider">{post.category}</span>
+                        <span className="text-xs font-sans font-bold text-[#00a8ff] uppercase tracking-wider">{post.category}</span>
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0e1424] via-transparent to-transparent opacity-40" />
@@ -308,7 +318,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                   <div className="p-6 sm:p-7">
                     {/* Quiet unboxed metadata (zero-pill discipline) */}
                     <div className="flex items-center gap-2 text-xs font-sans text-slate-400 mb-3">
-                      <span className="text-[#e5b927] font-bold uppercase tracking-wider">{post.category}</span>
+                      <span className="text-[#00a8ff] font-bold uppercase tracking-wider">{post.category}</span>
                       <span aria-hidden="true" className="text-slate-600">·</span>
                       <span>{post.date}</span>
                       <span aria-hidden="true" className="text-slate-600">·</span>
@@ -316,7 +326,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg sm:text-xl font-display font-extrabold text-white uppercase leading-snug mb-3 group-hover:text-[#e5b927] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-display font-extrabold text-white uppercase leading-snug mb-3 group-hover:text-[#00a8ff] transition-colors">
                       {post.title}
                     </h3>
 
@@ -329,9 +339,9 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
 
                 {/* Bottom Card Action */}
                 <div className="px-6 sm:px-7 pb-6 pt-2">
-                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#e5b927] transition-colors uppercase tracking-wider">
+                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#00a8ff] transition-colors uppercase tracking-wider">
                     <span>Read Article</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#e5b927]" />
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#00a8ff]" />
                   </div>
                 </div>
 
@@ -348,7 +358,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
             </p>
             <button
               onClick={clearFilters}
-              className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
+              className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
             >
               Reset Filters &amp; View All
             </button>
@@ -358,7 +368,7 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
         {/* 3. NEWSLETTER STRIP (The Waihenya Dispatch) */}
         <div className="mt-20 lg:mt-28 p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#0c101d] via-[#11192e] to-[#0c101d] border border-[#1e293b] relative overflow-hidden">
           <div className="max-w-2xl mx-auto text-center relative z-10">
-            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
               WEEKLY BLUEPRINT
             </span>
             <h3 className="text-2xl sm:text-3xl font-display font-black text-white uppercase tracking-tight mb-3">
@@ -381,13 +391,14 @@ export function BlogPreview({ onSelectPost }: BlogPreviewProps) {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your work email"
-                  className="w-full bg-[#060813] border border-[#1e293b] rounded-full px-5 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#e5b927]"
+                  className="w-full bg-[#060813] border border-[#1e293b] rounded-full px-5 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#00a8ff]"
                 />
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-7 py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer shrink-0"
+                  disabled={newsletterSubmitting}
+                  className="w-full sm:w-auto px-7 py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer shrink-0 disabled:opacity-60"
                 >
-                  Subscribe
+                  {newsletterSubmitting ? 'Joining...' : 'Subscribe'}
                 </button>
               </form>
             )}

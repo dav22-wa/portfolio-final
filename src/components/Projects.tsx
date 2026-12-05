@@ -81,7 +81,7 @@ export function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="section-kicker">PRODUCTION REPOSITORY</span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight mb-3 uppercase tracking-tight">
-            ENGINEERED <span className="text-[#e5b927]">SYSTEMS</span>.
+            ENGINEERED <span className="text-[#00a8ff]">SYSTEMS</span>.
           </h2>
           <p className="text-base sm:text-lg text-[#94a3b8] font-sans leading-relaxed">
             Software built with purpose. From localized computer vision for agricultural cooperatives to real-time cybersecurity audio guardians and commercial agencies.
@@ -95,8 +95,8 @@ export function Projects() {
                 onClick={() => setActiveFilter(filter)}
                 className={`px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
                   activeFilter === filter 
-                    ? 'bg-[#e5b927] text-black shadow-md' 
-                    : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#e5b927]'
+                    ? 'bg-[#00a8ff] text-black shadow-md' 
+                    : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#00a8ff]'
                 }`}
               >
                 {filter}
@@ -116,20 +116,20 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
+                className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-sans text-[#94a3b8] mb-4">
                     <span className="font-medium">{project.category}</span>
-                    <span className="text-[#e5b927] font-semibold bg-[#e5b927]/10 border border-[#e5b927]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
+                    <span className="text-[#00a8ff] font-semibold bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
                   </div>
 
-                  <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#e5b927] transition-colors mb-3">
+                  <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#00a8ff] transition-colors mb-3">
                     {project.title}
                   </h3>
 
                   {/* Tech stack: clean unboxed text with subtle separators */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#e5b927] font-medium font-sans mb-4">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#00a8ff] font-medium font-sans mb-4">
                     {project.stack.map((tech, idx) => (
                       <span key={idx}>
                         {tech}{idx < project.stack.length - 1 ? ' ·' : ''}
@@ -149,7 +149,7 @@ export function Projects() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#e5b927] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#00a8ff] transition-colors cursor-pointer"
                     >
                       <span>{link.label}</span>
                     </a>

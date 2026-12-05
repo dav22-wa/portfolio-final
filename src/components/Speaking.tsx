@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mic, MapPin, Calendar, Users, DollarSign, CheckCircle2, ArrowRight, X, Sparkles, Globe, Plane, Award, Send } from 'lucide-react';
+import { Mic, MapPin, Calendar, Users, DollarSign, CheckCircle2, ArrowRight, X, Sparkles, Globe, Plane, Award, Send, Download, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { submitInquiry, buildWhatsAppUrl, downloadSpeakerMediaKit } from '../utils/inquiry';
 
 interface SpeakingProps {
   onNavigate?: (page: string) => void;
@@ -9,7 +10,8 @@ interface SpeakingProps {
 
 export function Speaking({ onNavigate }: SpeakingProps) {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [bookingStatus, setBookingStatus] = useState<'idle' | 'success'>('idle');
+  const [bookingStatus, setBookingStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [bookingError, setBookingError] = useState('');
   const [currency, setCurrency] = useState<'KES' | 'USD'>('KES');
   const [formData, setFormData] = useState({
     name: '',
@@ -24,8 +26,30 @@ export function Speaking({ onNavigate }: SpeakingProps) {
     notes: ''
   });
 
-  const handleSubmitBooking = (e: React.FormEvent) => {
+  const handleSubmitBooking = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBookingError('');
+    setBookingStatus('submitting');
+    const result = await submitInquiry({
+      type: 'speaking',
+      name: formData.name,
+      email: formData.email,
+      subject: `Speaking Booking: ${formData.organization || formData.eventDate}`,
+      message: formData.notes || `Keynote topic: ${formData.topic}`,
+      details: {
+        organization: formData.organization,
+        eventDate: formData.eventDate,
+        format: formData.format,
+        audienceSize: formData.audienceSize,
+        location: formData.location,
+        topic: formData.topic,
+      },
+    });
+    if (!result.ok) {
+      setBookingStatus('idle');
+      setBookingError(result.error || 'Could not submit booking request. Try WhatsApp below.');
+      return;
+    }
     setBookingStatus('success');
   };
 
@@ -57,14 +81,14 @@ export function Speaking({ onNavigate }: SpeakingProps) {
           <div className="max-w-2xl text-left">
             
             {/* Cyan Kicker */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00a8ff] mb-3">
               KEYNOTES &amp; TECHNICAL WORKSHOPS
             </p>
 
             {/* Headline */}
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.04] mb-5">
               FROM ZERO EXPERIENCE <br />
-              <span className="text-[#e5b927]">TO FIRST CLASS IMPACT.</span>
+              <span className="text-[#00a8ff]">TO FIRST CLASS IMPACT.</span>
             </h1>
 
             {/* Subtitle description */}
@@ -77,13 +101,23 @@ export function Speaking({ onNavigate }: SpeakingProps) {
               "Technology is not just something to consume—it is something to build."
             </p>
 
-            {/* Pill CTA button (White background, black text, rounded-full) */}
-            <button
-              onClick={() => setIsBookingModalOpen(true)}
-              className="px-9 py-4 bg-white text-black font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-[#e5b927] hover:text-black hover:shadow-[0_0_30px_rgba(229, 185, 39,0.4)] transition-all cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0 shadow-2xl"
-            >
-              Book Dave to Speak
-            </button>
+            {/* Pill CTA buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => setIsBookingModalOpen(true)}
+                className="px-9 py-4 bg-white text-black font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-[#00a8ff] hover:text-black hover:shadow-[0_0_30px_rgba(0,168,255,0.4)] transition-all cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0 shadow-2xl"
+              >
+                Book Dave to Speak
+              </button>
+
+              <button
+                onClick={downloadSpeakerMediaKit}
+                className="px-7 py-4 bg-[#0e1424] text-white border border-[#1e293b] hover:border-[#00a8ff] hover:text-[#00a8ff] font-bold rounded-full text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-2 shadow-xl"
+              >
+                <Download className="w-4 h-4" />
+                <span>Speaker Media Kit</span>
+              </button>
+            </div>
 
           </div>
         </div>
@@ -115,7 +149,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
               <svg className="absolute inset-0 w-full h-full opacity-35" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <pattern id="dotPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <circle cx="2" cy="2" r="1.5" fill="#f3d058" fillOpacity="0.4" />
+                    <circle cx="2" cy="2" r="1.5" fill="#38bdf8" fillOpacity="0.4" />
                   </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill="url(#dotPattern)" />
@@ -125,7 +159,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
               <div 
                 className="absolute inset-0 opacity-20 pointer-events-none"
                 style={{
-                  backgroundImage: `radial-gradient(circle at 50% 65%, rgba(229, 185, 39, 0.25), transparent 70%)`
+                  backgroundImage: `radial-gradient(circle at 50% 65%, rgba(0, 168, 255, 0.25), transparent 70%)`
                 }}
               />
 
@@ -143,18 +177,18 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                   </linearGradient>
                   <linearGradient id="arcGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#f3d058" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.6" />
                   </linearGradient>
                   <linearGradient id="arcGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#f3d058" stopOpacity="0.7" />
-                    <stop offset="100%" stopColor="#e5b927" stopOpacity="0.5" />
+                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.7" />
+                    <stop offset="100%" stopColor="#00a8ff" stopOpacity="0.5" />
                   </linearGradient>
                   <linearGradient id="arcGrad4" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#e5b927" stopOpacity="0.55" />
-                    <stop offset="100%" stopColor="#b4850a" stopOpacity="0.4" />
+                    <stop offset="0%" stopColor="#00a8ff" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#0284c7" stopOpacity="0.4" />
                   </linearGradient>
                   <linearGradient id="arcGrad5" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#b4850a" stopOpacity="0.4" />
+                    <stop offset="0%" stopColor="#0284c7" stopOpacity="0.4" />
                     <stop offset="100%" stopColor="#075985" stopOpacity="0.25" />
                   </linearGradient>
                 </defs>
@@ -219,7 +253,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
 
               {/* Pin & Info Card at Home Base (Center bottom) */}
               <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20">
-                <div className="bg-[#b4850a]/95 backdrop-blur-md text-white border border-amber-200/40 rounded-xl px-4 sm:px-6 py-3 sm:py-3.5 shadow-2xl text-center min-w-[260px] sm:min-w-[320px]">
+                <div className="bg-[#0284c7]/95 backdrop-blur-md text-white border border-sky-200/40 rounded-xl px-4 sm:px-6 py-3 sm:py-3.5 shadow-2xl text-center min-w-[260px] sm:min-w-[320px]">
                   
                   {/* Location Pin */}
                   <div className="flex items-center justify-center gap-2 mb-1">
@@ -229,7 +263,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                     </span>
                   </div>
                   
-                  <p className="text-xs font-sans tracking-wider text-amber-100 uppercase font-semibold">
+                  <p className="text-xs font-sans tracking-wider text-sky-100 uppercase font-semibold">
                     KENYA, EAST AFRICA
                   </p>
 
@@ -237,9 +271,9 @@ export function Speaking({ onNavigate }: SpeakingProps) {
 
                   {/* Fee & Scope */}
                   <p className="font-display font-extrabold text-base sm:text-lg text-white uppercase tracking-tight">
-                    KES 80k - 150k <span className="text-xs font-sans font-bold text-amber-100">IN PERSON</span>
+                    KES 80k - 150k <span className="text-xs font-sans font-bold text-sky-100">IN PERSON</span>
                   </p>
-                  <p className="text-[10px] text-amber-100 font-sans font-medium">
+                  <p className="text-[10px] text-sky-100 font-sans font-medium">
                     &lt; 2 Hour Drive from Embu / Nairobi
                   </p>
                 </div>
@@ -257,7 +291,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
           <div className="text-center mt-12 sm:mt-16">
             <button
               onClick={() => setIsBookingModalOpen(true)}
-              className="px-10 py-4 bg-white text-black font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-[#e5b927] hover:text-black hover:shadow-[0_0_30px_rgba(229, 185, 39,0.4)] transition-all cursor-pointer shadow-2xl transform hover:-translate-y-0.5 active:translate-y-0"
+              className="px-10 py-4 bg-white text-black font-extrabold rounded-full text-xs sm:text-sm uppercase tracking-wider hover:bg-[#00a8ff] hover:text-black hover:shadow-[0_0_30px_rgba(0, 168, 255,0.4)] transition-all cursor-pointer shadow-2xl transform hover:-translate-y-0.5 active:translate-y-0"
             >
               Book Dave to Speak
             </button>
@@ -286,28 +320,39 @@ export function Speaking({ onNavigate }: SpeakingProps) {
 
               {bookingStatus === 'success' ? (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-[#e5b927]/10 border border-[#e5b927] flex items-center justify-center text-[#e5b927] mx-auto mb-6">
+                  <div className="w-16 h-16 rounded-full bg-[#00a8ff]/10 border border-[#00a8ff] flex items-center justify-center text-[#00a8ff] mx-auto mb-6">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-white mb-2">
                     Speaking Request Received
                   </h3>
                   <p className="font-sans text-[#94a3b8] text-sm max-w-md mx-auto mb-8">
-                    Thank you. Dave Waihenya's team reviews all keynote inquiries within 24 hours to confirm date availability and coordinate technical requirements.
+                    Thank you. Dave Waihenya's team reviews all keynote inquiries within 24 hours to confirm date availability and coordinate event details.
                   </p>
-                  <button
-                    onClick={() => {
-                      setIsBookingModalOpen(false);
-                      setBookingStatus('idle');
-                    }}
-                    className="px-8 py-3.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
-                  >
-                    Done
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl(`Hi David, I just submitted a speaking inquiry for ${formData.organization || 'our event'} (${formData.eventDate || 'upcoming date'}).`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-3.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all inline-flex items-center gap-2"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Confirm via WhatsApp</span>
+                    </a>
+                    <button
+                      onClick={() => {
+                        setIsBookingModalOpen(false);
+                        setBookingStatus('idle');
+                      }}
+                      className="px-8 py-3.5 bg-[#060813] border border-[#1e293b] text-white font-bold text-xs uppercase tracking-wider rounded-full hover:border-[#00a8ff] transition-all cursor-pointer"
+                    >
+                      Done
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2">
+                  <div className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2">
                     <Mic className="w-4 h-4" />
                     <span>EVENT COORDINATION &amp; KEYNOTE BOOKING</span>
                   </div>
@@ -331,7 +376,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Alex Mwangi"
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none"
                         />
                       </div>
 
@@ -345,7 +390,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="alex@company.com"
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none"
                         />
                       </div>
                     </div>
@@ -361,7 +406,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                           value={formData.organization}
                           onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                           placeholder="e.g. East Africa Tech Summit"
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none"
                         />
                       </div>
 
@@ -375,7 +420,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                           value={formData.eventDate}
                           onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
                           placeholder="e.g. November 2026"
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none"
                         />
                       </div>
                     </div>
@@ -388,7 +433,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                         <select
                           value={formData.format}
                           onChange={(e) => setFormData({ ...formData, format: e.target.value })}
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
                         >
                           <option value="In-Person Keynote">In-Person Keynote (Mainstage)</option>
                           <option value="Half-Day Practical Masterclass">Half-Day Practical Masterclass</option>
@@ -404,7 +449,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                         <select
                           value={formData.audienceSize}
                           onChange={(e) => setFormData({ ...formData, audienceSize: e.target.value })}
-                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
+                          className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
                         >
                           <option value="Under 100 attendees">Under 100 attendees</option>
                           <option value="100 - 500 attendees">100 - 500 attendees</option>
@@ -421,7 +466,7 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                       <select
                         value={formData.topic}
                         onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none cursor-pointer"
                       >
                         <option value="Real Stories. Real Tactics: Building Applied AI from Kenya">
                           Real Stories. Real Tactics: Building Applied AI from Kenya
@@ -447,15 +492,22 @@ export function Speaking({ onNavigate }: SpeakingProps) {
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                         placeholder="City, country, venue details, and specific outcomes you want Dave to deliver..."
-                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#e5b927] rounded-xl px-4 py-3 text-white text-sm outline-none resize-none"
+                        className="w-full bg-[#060813] border border-[#1e293b] focus:border-[#00a8ff] rounded-xl px-4 py-3 text-white text-sm outline-none resize-none"
                       />
                     </div>
 
+                    {bookingError && (
+                      <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-xs font-medium">
+                        {bookingError}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full py-4 bg-[#e5b927] text-black font-extrabold uppercase tracking-wider text-xs rounded-full hover:bg-white transition-all cursor-pointer shadow-lg mt-2"
+                      disabled={bookingStatus === 'submitting'}
+                      className="w-full py-4 bg-[#00a8ff] text-black font-extrabold uppercase tracking-wider text-xs rounded-full hover:bg-white transition-all cursor-pointer shadow-lg mt-2 disabled:opacity-60"
                     >
-                      Submit Speaking Inquiry
+                      {bookingStatus === 'submitting' ? 'Sending...' : 'Submit Speaking Inquiry'}
                     </button>
                   </form>
                 </div>

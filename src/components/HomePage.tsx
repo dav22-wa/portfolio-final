@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { data } from '../data';
+import { submitInquiry, downloadSpeakerMediaKit } from '../utils/inquiry';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -52,65 +53,108 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
   // Form states
   const [privateListEmail, setPrivateListEmail] = useState('');
-  const [privateListStatus, setPrivateListStatus] = useState<'idle' | 'subscribed'>('idle');
+  const [privateListStatus, setPrivateListStatus] = useState<'idle' | 'submitting' | 'subscribed'>('idle');
   const [stripEmail, setStripEmail] = useState('');
-  const [stripStatus, setStripStatus] = useState<'idle' | 'subscribed'>('idle');
+  const [stripStatus, setStripStatus] = useState<'idle' | 'submitting' | 'subscribed'>('idle');
   const [rsvpName, setRsvpName] = useState('');
   const [rsvpEmail, setRsvpEmail] = useState('');
-  const [rsvpStatus, setRsvpStatus] = useState<'idle' | 'success'>('idle');
+  const [rsvpStatus, setRsvpStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [speakerForm, setSpeakerForm] = useState({ name: '', email: '', event: '', date: '', location: '' });
-  const [speakerStatus, setSpeakerStatus] = useState<'idle' | 'submitted'>('idle');
+  const [speakerStatus, setSpeakerStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
 
-  const handlePrivateListSubmit = (e: React.FormEvent) => {
+  const handlePrivateListSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (privateListEmail.trim()) {
+    if (!privateListEmail.trim()) return;
+    setPrivateListStatus('submitting');
+    const result = await submitInquiry({
+      type: 'newsletter',
+      email: privateListEmail,
+      subject: 'Private List Signup',
+    });
+    if (result.ok) {
       setPrivateListStatus('subscribed');
+      setPrivateListEmail('');
       setTimeout(() => {
         setPrivateListStatus('idle');
-        setPrivateListEmail('');
         setActiveModal(null);
       }, 3500);
+    } else {
+      setPrivateListStatus('idle');
     }
   };
 
-  const handleStripSubmit = (e: React.FormEvent) => {
+  const handleStripSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (stripEmail.trim()) {
+    if (!stripEmail.trim()) return;
+    setStripStatus('submitting');
+    const result = await submitInquiry({
+      type: 'newsletter',
+      email: stripEmail,
+      subject: 'Home Dispatch Signup',
+    });
+    if (result.ok) {
       setStripStatus('subscribed');
+      setStripEmail('');
       setTimeout(() => {
         setStripStatus('idle');
-        setStripEmail('');
       }, 4000);
+    } else {
+      setStripStatus('idle');
     }
   };
 
-  const handleRsvpSubmit = (e: React.FormEvent) => {
+  const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (rsvpName && rsvpEmail) {
+    if (!rsvpName.trim() || !rsvpEmail.trim()) return;
+    setRsvpStatus('submitting');
+    const result = await submitInquiry({
+      type: 'rsvp',
+      name: rsvpName,
+      email: rsvpEmail,
+      subject: 'Apex Builders Club Application',
+    });
+    if (result.ok) {
       setRsvpStatus('success');
+      setRsvpName('');
+      setRsvpEmail('');
       setTimeout(() => {
         setRsvpStatus('idle');
-        setRsvpName('');
-        setRsvpEmail('');
         setActiveModal(null);
       }, 3500);
+    } else {
+      setRsvpStatus('idle');
     }
   };
 
-  const handleSpeakerSubmit = (e: React.FormEvent) => {
+  const handleSpeakerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (speakerForm.name && speakerForm.email) {
+    if (!speakerForm.name.trim() || !speakerForm.email.trim()) return;
+    setSpeakerStatus('submitting');
+    const result = await submitInquiry({
+      type: 'speaking',
+      name: speakerForm.name,
+      email: speakerForm.email,
+      subject: `Speaker Kit & Inquiry: ${speakerForm.event || speakerForm.name}`,
+      details: {
+        event: speakerForm.event,
+        date: speakerForm.date,
+        location: speakerForm.location,
+      },
+    });
+    if (result.ok) {
       setSpeakerStatus('submitted');
+      setSpeakerForm({ name: '', email: '', event: '', date: '', location: '' });
       setTimeout(() => {
         setSpeakerStatus('idle');
-        setSpeakerForm({ name: '', email: '', event: '', date: '', location: '' });
         setActiveModal(null);
       }, 3500);
+    } else {
+      setSpeakerStatus('idle');
     }
   };
 
   return (
-    <div className="w-full bg-[#060813] text-[#d4d4d4] selection:bg-[#e5b927] selection:text-black">
+    <div className="w-full bg-[#060813] text-[#d4d4d4] selection:bg-[#00a8ff] selection:text-black">
 
       {/* 1. HERO SECTION */}
       <section className="relative w-full min-h-[92vh] lg:min-h-screen flex items-end overflow-hidden pb-16 lg:pb-24 pt-36 lg:pt-40">
@@ -134,7 +178,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-[#e5b927] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 font-sans"
+              className="text-[#00a8ff] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3 font-sans"
             >
               Computer Science Graduate · First Class Honours · AI Builder
             </motion.p>
@@ -147,7 +191,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.04] mb-5 drop-shadow-2xl"
             >
               BECOMING DANGEROUS <br />
-              <span className="text-[#e5b927]">THROUGH COMPETENCE.</span>
+              <span className="text-[#00a8ff]">THROUGH COMPETENCE.</span>
             </motion.h1>
 
             {/* Subtitle line featuring Dave's actual words */}
@@ -167,7 +211,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300 font-sans"
             >
-              <span className="px-3.5 py-1.5 rounded-full bg-[#e5b927]/15 text-[#e5b927] border border-[#e5b927]/30 font-sans font-bold text-xs uppercase tracking-wider">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#00a8ff]/15 text-[#00a8ff] border border-[#00a8ff]/30 font-sans font-bold text-xs uppercase tracking-wider">
                 The Story I Am Still Building
               </span>
               <span className="text-slate-400">
@@ -179,7 +223,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
       </section>
 
       {/* 2. "FOR THE AMBITIOUS ONES..." 3-COLUMN SPOTLIGHT GRID */}
-      <section className="relative w-full py-20 lg:py-28 bg-[#03050c] border-b border-[#1e293b]">
+      <section id="who-i-help" className="relative w-full py-20 lg:py-28 bg-[#03050c] border-b border-[#1e293b]">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
           
           {/* Centered Eyebrow & Title */}
@@ -187,7 +231,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-2">
               FOR THOSE READY TO BUILD...
             </h2>
-            <p className="text-[#e5b927] font-sans font-medium text-sm sm:text-base tracking-normal">
+            <p className="text-[#00a8ff] font-sans font-medium text-sm sm:text-base tracking-normal">
               ...turning raw knowledge into real software, businesses &amp; income.
             </p>
           </div>
@@ -196,7 +240,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             
             {/* Card 1: Developers Ready to Build */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: Modern developer team in collaborative engineering session */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -209,7 +253,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               {/* Card Top: Arrow icon top-left & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Developers <br />Ready to Build
                 </h3>
@@ -222,7 +266,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-entrepreneurs')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -230,7 +274,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             </div>
 
             {/* Card 2: African Business Builders */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: African enterprise tech stage */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -243,7 +287,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               {/* Card Top: Arrow icon & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Business Builders
                 </h3>
@@ -256,7 +300,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-builders')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -264,7 +308,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             </div>
 
             {/* Card 3: Young Builders */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#e5b927]/60 transition-all duration-500 shadow-2xl">
+            <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] flex flex-col justify-between p-6 sm:p-8 bg-[#090e1a] border border-[#1e293b] hover:border-[#00a8ff]/60 transition-all duration-500 shadow-2xl">
               {/* Background Photo: Young students in coding workshop */}
               <div className="absolute inset-0 z-0">
                 <img 
@@ -277,7 +321,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               {/* Card Top: Arrow icon & Title */}
               <div className="relative z-10">
-                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#e5b927] transition-colors" />
+                <ArrowDownLeft className="w-7 h-7 text-white mb-4 transform rotate-180 group-hover:text-[#00a8ff] transition-colors" />
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">
                   Young Builders
                 </h3>
@@ -290,7 +334,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                 </p>
                 <button
                   onClick={() => setActiveModal('ambitious-youth')}
-                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-lg"
+                  className="px-6 py-2.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-lg"
                 >
                   Learn More
                 </button>
@@ -320,12 +364,12 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             
             {/* Left Column: Authentic Autobiographical Story */}
             <div className="lg:col-span-6 xl:col-span-7 max-w-xl text-left">
-              <div className="text-xs font-sans font-bold tracking-wider text-[#e5b927] uppercase mb-3">
+              <div className="text-xs font-sans font-bold tracking-wider text-[#00a8ff] uppercase mb-3">
                 THE STORY I AM STILL BUILDING
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-6">
                 THE JOURNEY BEHIND <br />
-                <span className="text-[#e5b927]">THE FIRST CLASS</span>
+                <span className="text-[#00a8ff]">THE FIRST CLASS</span>
               </h2>
 
               <div className="space-y-4 text-base sm:text-lg text-slate-200 font-sans leading-relaxed">
@@ -354,7 +398,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                   But here's what I learned... <strong className="text-white">it was all preparation.</strong>
                 </p>
                 <p>
-                  Preparation to stop waiting for someone to come save my career, and ask the only question that matters: <em className="text-[#e5b927]">"How can I create something valuable enough that people want to pay for it?"</em>
+                  Preparation to stop waiting for someone to come save my career, and ask the only question that matters: <em className="text-[#00a8ff]">"How can I create something valuable enough that people want to pay for it?"</em>
                 </p>
                 <p>
                   Because I am not interested in becoming successful overnight. <strong className="text-white">I am interested in becoming dangerous through competence.</strong>
@@ -367,7 +411,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               <div className="mt-8">
                 <button
                   onClick={() => onNavigate('story')}
-                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
                 >
                   <span>Read My Story</span>
                   <ArrowRight className="w-4 h-4" />
@@ -399,7 +443,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="max-w-2xl text-left">
             
             {/* Sky-blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
               THE WAIHENYA DISPATCH · WEEKLY BUILDER BLUEPRINT
             </p>
 
@@ -417,7 +461,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             {/* White pill button: Join The Private List */}
             <button
               onClick={() => setActiveModal('newsletter')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Join The Private List</span>
               <ArrowRight className="w-4 h-4" />
@@ -435,7 +479,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             {/* Left Column: Book Copy & CTA Buttons */}
             <div className="lg:col-span-6 text-left">
               {/* Eyebrow */}
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
                 FEATURED BOOK · NEW RELEASE
               </p>
 
@@ -453,7 +497,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => onNavigate('book')}
-                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
                 >
                   <span>Get The Book Now</span>
                   <ArrowRight className="w-4 h-4" />
@@ -461,7 +505,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
                 <button
                   onClick={() => setActiveModal('book-preview')}
-                  className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
+                  className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
                 >
                   Quick Preview
                 </button>
@@ -474,7 +518,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                 className="relative cursor-pointer group"
                 onClick={() => onNavigate('book')}
               >
-                <div className="relative w-[280px] sm:w-[320px] aspect-[1/1.45] rounded-r-xl rounded-l-sm bg-[#0b1324] shadow-[20px_25px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(229,185,39,0.2)] border border-[#e5b927]/40 transform lg:-rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden select-none">
+                <div className="relative w-[280px] sm:w-[320px] aspect-[1/1.45] rounded-r-xl rounded-l-sm bg-[#0b1324] shadow-[20px_25px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(0, 168, 255,0.2)] border border-[#00a8ff]/40 transform lg:-rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden select-none">
                   <img
                     src="/assets/aistudio/h_7f6d673a.jpg"
                     alt="Why Are We Selling Our Time? by David Waihenya"
@@ -506,7 +550,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
               FREE KENYAN YOUTH &amp; BUILDER INITIATIVE
             </p>
 
@@ -523,7 +567,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             {/* White pill button */}
             <button
               onClick={() => setActiveModal('kings-club')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Join The Builders Club</span>
               <ArrowRight className="w-4 h-4" />
@@ -550,7 +594,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
               OUR COMPANIES &amp; STUDIOS
             </p>
 
@@ -567,7 +611,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             {/* White pill button */}
             <button
               onClick={() => setActiveModal('companies')}
-              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
             >
               <span>Explore Our Companies</span>
               <ArrowRight className="w-4 h-4" />
@@ -594,7 +638,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="max-w-2xl text-left">
             
             {/* Sky Blue Eyebrow */}
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#e5b927] mb-3">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00a8ff] mb-3">
               SPEAKING &amp; KEYNOTES
             </p>
 
@@ -612,7 +656,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={() => onNavigate('speaking')}
-                className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#e5b927] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-full hover:bg-[#00a8ff] hover:text-black transition-all cursor-pointer shadow-xl inline-flex items-center gap-2"
               >
                 <span>Book Dave</span>
                 <ArrowRight className="w-4 h-4" />
@@ -620,7 +664,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               <button
                 onClick={() => setActiveModal('speaker')}
-                className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#e5b927] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
+                className="px-6 py-3.5 bg-[#0e1424] text-slate-300 border border-[#1e293b] hover:text-white hover:border-[#00a8ff] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all cursor-pointer"
               >
                 Request Speaker Kit
               </button>
@@ -637,7 +681,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
             <div className="text-left max-w-2xl">
-              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                 ESSAYS &amp; FIELD NOTES
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-3">
@@ -650,7 +694,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
             <button
               onClick={() => onNavigate('blog')}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e5b927] hover:text-white transition-colors cursor-pointer self-start md:self-end"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] hover:text-white transition-colors cursor-pointer self-start md:self-end"
             >
               <span>View All Essays</span>
               <ArrowRight className="w-4 h-4" />
@@ -669,7 +713,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                     onNavigate('blog');
                   }
                 }}
-                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#e5b927]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between text-left"
+                className="bg-[#0e1424] border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between text-left"
               >
                 <div>
                   {/* Thumbnail Container */}
@@ -699,7 +743,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-[#e5b927] transition-colors leading-snug mb-3 uppercase">
+                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-[#00a8ff] transition-colors leading-snug mb-3 uppercase">
                       {post.title}
                     </h3>
 
@@ -712,9 +756,9 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
                 {/* Bottom Card Action */}
                 <div className="px-6 sm:px-7 pb-6 pt-2">
-                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#e5b927] transition-colors uppercase tracking-wider">
+                  <div className="w-full pt-4 border-t border-[#1e293b] flex items-center justify-between text-xs font-bold text-white group-hover:text-[#00a8ff] transition-colors uppercase tracking-wider">
                     <span>Read Article</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#e5b927]" />
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform text-[#00a8ff]" />
                   </div>
                 </div>
               </article>
@@ -725,7 +769,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           <div className="mt-12 text-center">
             <button
               onClick={() => onNavigate('blog')}
-              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#e5b927] hover:text-[#e5b927] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#00a8ff] hover:text-[#00a8ff] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
             >
               <span>Explore All {data.blog.length} Essays &amp; Field Notes</span>
               <ArrowRight className="w-4 h-4" />
@@ -843,13 +887,14 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                   value={stripEmail}
                   onChange={(e) => setStripEmail(e.target.value)}
                   required
-                  className="flex-1 bg-[#090d16] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-4 py-3 rounded-full outline-none transition-colors"
+                  className="flex-1 bg-[#090d16] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-4 py-3 rounded-full outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer shadow-lg shrink-0"
+                  disabled={stripStatus === 'submitting'}
+                  className="px-6 py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer shadow-lg shrink-0 disabled:opacity-60"
                 >
-                  Subscribe for Free
+                  {stripStatus === 'submitting' ? 'Joining...' : 'Subscribe for Free'}
                 </button>
               </form>
             )}
@@ -887,7 +932,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 1: AMBITIOUS ENTREPRENEURS / DEVELOPERS */}
               {activeModal === 'ambitious-entrepreneurs' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Mentorship &amp; Roadmaps
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -900,7 +945,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                     <p>
                       This framework teaches you how to move from classroom theory to building useful products that solve real business problems.
                     </p>
-                    <ul className="space-y-2 border-l-2 border-[#e5b927] pl-3 text-white text-xs">
+                    <ul className="space-y-2 border-l-2 border-[#00a8ff] pl-3 text-white text-xs">
                       <li>• Stop following tutorials: build software that solves a specific local friction</li>
                       <li>• Build practical AI tools and digital systems that businesses gladly pay for</li>
                       <li>• Package software solutions for businesses and earn your first million</li>
@@ -912,7 +957,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         setActiveModal(null);
                         onNavigate('book');
                       }}
-                      className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                      className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                     >
                       Get The Book Roadmap
                     </button>
@@ -923,7 +968,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 2: BUSINESS BUILDERS */}
               {activeModal === 'ambitious-builders' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Waihenya Studios &amp; Ventures
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -948,7 +993,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       setActiveModal(null);
                       onNavigate('what-i-do');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Explore What I Do
                   </button>
@@ -958,7 +1003,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 3: YOUNG BUILDERS */}
               {activeModal === 'ambitious-youth' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Namunyiri to First Class
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -977,7 +1022,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       setActiveModal(null);
                       onNavigate('story');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read The Full Journey
                   </button>
@@ -987,7 +1032,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 4: NEWSLETTER */}
               {activeModal === 'newsletter' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Weekly Builder Dispatch
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1010,13 +1055,14 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         value={privateListEmail}
                         onChange={(e) => setPrivateListEmail(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
+                        disabled={privateListStatus === 'submitting'}
+                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer disabled:opacity-60"
                       >
-                        Subscribe to The Private List
+                        {privateListStatus === 'submitting' ? 'Subscribing...' : 'Subscribe to The Private List'}
                       </button>
                     </form>
                   )}
@@ -1026,13 +1072,13 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 5: BOOK PREVIEW */}
               {activeModal === 'book-preview' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Quick Book Preview
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
                     Why Are We Selling Our Time?
                   </h3>
-                  <p className="text-xs text-[#e5b927] font-semibold mb-4">
+                  <p className="text-xs text-[#00a8ff] font-semibold mb-4">
                     Rethinking Work, Money, Freedom and the Life We Are Trading Away
                   </p>
                   <div className="space-y-3 text-xs text-slate-300 font-sans max-h-60 overflow-y-auto pr-2 mb-6">
@@ -1059,7 +1105,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         setActiveModal(null);
                         onNavigate('book');
                       }}
-                      className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                      className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                     >
                       View Books Page
                     </button>
@@ -1070,7 +1116,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 6: APEX BUILDERS CLUB RSVP */}
               {activeModal === 'kings-club' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Youth Community
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
@@ -1093,7 +1139,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         value={rsvpName}
                         onChange={(e) => setRsvpName(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <input
                         type="email"
@@ -1101,13 +1147,14 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         value={rsvpEmail}
                         onChange={(e) => setRsvpEmail(e.target.value)}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-sm px-4 py-3 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-sm px-4 py-3 rounded-xl outline-none"
                       />
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer"
+                        disabled={rsvpStatus === 'submitting'}
+                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer disabled:opacity-60"
                       >
-                        Claim Free Invitation
+                        {rsvpStatus === 'submitting' ? 'Sending...' : 'Claim Free Invitation'}
                       </button>
                     </form>
                   )}
@@ -1117,7 +1164,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODAL 7: COMPANIES PORTFOLIO */}
               {activeModal === 'companies' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Waihenya Ventures Portfolio
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-4">
@@ -1131,7 +1178,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                           href="https://ai-solution-studio.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#e5b927] hover:text-white flex items-center gap-1 text-xs font-semibold"
+                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1149,7 +1196,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                           href="https://davamos.vercel.app/" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[#e5b927] hover:text-white flex items-center gap-1 text-xs font-semibold"
+                          className="text-[#00a8ff] hover:text-white flex items-center gap-1 text-xs font-semibold"
                         >
                           <span>Live App</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1172,25 +1219,34 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       setActiveModal(null);
                       onNavigate('what-i-do');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     View All Services &amp; Capabilities
                   </button>
                 </div>
               )}
 
-              {/* MODAL 8: SPEAKER INQUIRY */}
+              {/* MODAL 8: SPEAKER INQUIRY & KIT */}
               {activeModal === 'speaker' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
-                    Keynote Inquiry
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                    Keynote Inquiry &amp; Media Kit
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-2">
                     Book Dave Waihenya
                   </h3>
-                  <p className="text-sm text-slate-300 font-sans mb-6">
+                  <p className="text-sm text-slate-300 font-sans mb-4">
                     Deliver a high-impact, practical keynote on Applied AI, academic discipline, and African tech entrepreneurship for your summit or university.
                   </p>
+                  <div className="mb-5">
+                    <button
+                      type="button"
+                      onClick={downloadSpeakerMediaKit}
+                      className="px-5 py-2.5 bg-[#0e1424] border border-[#00a8ff]/40 text-[#00a8ff] hover:bg-[#00a8ff] hover:text-black font-bold text-xs uppercase tracking-wider rounded-full transition-colors cursor-pointer"
+                    >
+                      Download Speaker Media Kit
+                    </button>
+                  </div>
 
                   {speakerStatus === 'submitted' ? (
                     <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs font-bold flex items-center gap-2">
@@ -1206,7 +1262,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                           value={speakerForm.name}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, name: e.target.value })}
                           required
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                         <input
                           type="email"
@@ -1214,7 +1270,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                           value={speakerForm.email}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, email: e.target.value })}
                           required
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                       <input
@@ -1223,7 +1279,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                         value={speakerForm.event}
                         onChange={(e) => setSpeakerForm({ ...speakerForm, event: e.target.value })}
                         required
-                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                        className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                       />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <input
@@ -1231,21 +1287,22 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                           placeholder="Proposed Date"
                           value={speakerForm.date}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, date: e.target.value })}
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                         <input
                           type="text"
                           placeholder="Location / Virtual"
                           value={speakerForm.location}
                           onChange={(e) => setSpeakerForm({ ...speakerForm, location: e.target.value })}
-                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#e5b927] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
+                          className="bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer mt-2"
+                        disabled={speakerStatus === 'submitting'}
+                        className="w-full py-3 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all cursor-pointer mt-2 disabled:opacity-60"
                       >
-                        Submit Speaker Inquiry
+                        {speakerStatus === 'submitting' ? 'Sending...' : 'Submit Speaker Inquiry'}
                       </button>
                     </form>
                   )}
@@ -1255,7 +1312,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               {/* MODALS 9-11: BLOG ESSAYS */}
               {activeModal === 'blog-1' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Career &amp; Wealth
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1278,7 +1335,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       if (onSelectPost) onSelectPost('1');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>
@@ -1287,7 +1344,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               {activeModal === 'blog-2' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Reality &amp; Action
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1307,7 +1364,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       if (onSelectPost) onSelectPost('2');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>
@@ -1316,7 +1373,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
 
               {activeModal === 'blog-3' && (
                 <div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#e5b927] mb-2 block">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
                     Applied AI
                   </span>
                   <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mb-3">
@@ -1336,7 +1393,7 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
                       if (onSelectPost) onSelectPost('3');
                       else onNavigate('blog');
                     }}
-                    className="px-6 py-2.5 bg-[#e5b927] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-all cursor-pointer"
                   >
                     Read Full Essay
                   </button>
