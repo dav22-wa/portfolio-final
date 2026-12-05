@@ -48,6 +48,11 @@ export function Footer({ onNavigate }: FooterProps) {
               </h4>
               <ul className="space-y-3 text-xs font-bold uppercase tracking-wider text-[#94a3b8]">
                 <li>
+                  <button onClick={() => handleLinkClick('projects')} className="hover:text-white transition-colors cursor-pointer">
+                    Projects
+                  </button>
+                </li>
+                <li>
                   <button onClick={() => handleLinkClick('blog')} className="hover:text-white transition-colors cursor-pointer">
                     Blog
                   </button>

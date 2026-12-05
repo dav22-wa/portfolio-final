@@ -1,166 +1,214 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ExternalLink, Github, ArrowRight, Code2, ArrowUpRight } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { motion } from 'motion/react';
+import { Search, X, Star, FolderKanban } from 'lucide-react';
+import {
+  PROJECTS,
+  PROJECT_CATEGORIES,
+  ProjectCategory,
+  ProjectItem,
+  getFeaturedProjects,
+} from '../data/projects';
+import { ProjectCard } from './ProjectCard';
+import { ProjectDetailModal } from './ProjectDetailModal';
+import { ContactPrefill } from './Contact';
 
-const filters = ["All", "AI & ML", "Web & Cloud", "Cybersecurity"];
+interface ProjectsProps {
+  onNavigate?: (page: string, prefill?: ContactPrefill) => void;
+}
 
-const projects = [
-  {
-    category: "AI & ML · Web & Cloud",
-    title: "AI Solution Studio",
-    stack: ["Smart Interfaces", "Workflow Automation", "Custom AI"],
-    status: "Active Studio",
-    description: "An interactive platform delivering practical AI assistants, smart document tools, and workflow automation for growing businesses.",
-    links: [
-      { label: "Visit Studio ↗", url: "https://ai-solution-studio.vercel.app/" }
-    ]
-  },
-  {
-    category: "Web & Cloud",
-    title: "Davamos Tech",
-    stack: ["Web Platforms", "Mobile Tools", "Business Systems"],
-    status: "Active Agency",
-    description: "Custom digital studio crafting fast websites, mobile tools, and dependable business platforms for founders and organizations.",
-    links: [
-      { label: "Visit Davamos Tech ↗", url: "https://davamos.vercel.app/" }
-    ]
-  },
-  {
-    category: "AI & ML",
-    title: "Potato Early Blight Detection System",
-    stack: ["Offline Mobile", "Crop Scanning", "Farmer Guidance"],
-    status: "Agricultural Vision",
-    description: "A mobile crop-scanning tool that spots early blight from leaf photos, helping smallholder Kenyan farmers catch disease weeks before harvest loss.",
-    links: [
-      { label: "View Story →", url: "https://github.com/dav22-wa" }
-    ]
-  },
-  {
-    category: "AI & ML · Cybersecurity",
-    title: "AI Voice Guardian (Velox AI)",
-    stack: ["Live Audio", "Safety Screening", "Instant Alerts"],
-    status: "Real-Time Security",
-    description: "Real-time safety system that monitors live conversations, flags verbal harassment or threats, and triggers instant moderation protections.",
-    links: [
-      { label: "Learn More →", url: "https://github.com/dav22-wa" }
-    ]
-  },
-  {
-    category: "AI & ML",
-    title: "Short-Form Video Virality Predictor",
-    stack: ["Content Insights", "Trend Scoring", "Creator Tools"],
-    status: "Predictive Analytics",
-    description: "An analytics tool that forecasts whether short-form video content is Rising, Declining, Seasonal, or Stable using real audience engagement signals.",
-    links: [
-      { label: "Learn More →", url: "https://github.com/dav22-wa" }
-    ]
-  },
-  {
-    category: "Web & Cloud",
-    title: "Digital Attendance Management System",
-    stack: ["Campus Portal", "Instant Verification", "Automated Reports"],
-    status: "Institutional Tool",
-    description: "Secure web application built for the University of Embu to replace paper attendance sheets, speed up check-ins, and generate clear reports.",
-    links: [
-      { label: "Learn More →", url: "https://github.com/dav22-wa" }
-    ]
-  }
-];
+type FilterTab = 'All' | 'Featured' | ProjectCategory;
 
-export function Projects() {
-  const [activeFilter, setActiveFilter] = useState("All");
+export function Projects({ onNavigate }: ProjectsProps) {
+  const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const filteredProjects = activeFilter === "All" 
-    ? projects 
-    : projects.filter(p => p.category.includes(activeFilter));
+  const featuredProjects = useMemo(() => getFeaturedProjects(), []);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      All: PROJECTS.length,
+      Featured: featuredProjects.length,
+    };
+    PROJECT_CATEGORIES.forEach((cat) => {
+      counts[cat] = PROJECTS.filter((p) => p.category === cat).length;
+    });
+    return counts;
+  }, [featuredProjects.length]);
+
+  const orderedProjects = useMemo(() => {
+    // Prioritize featured projects first when browsing All, then keep remaining numbered order
+    const featuredSet = new Map<string, number>(featuredProjects.map((p, i) => [p.id, i]));
+    return [...PROJECTS].sort((a, b) => {
+      const aFeat = featuredSet.get(a.id);
+      const bFeat = featuredSet.get(b.id);
+      if (aFeat !== undefined && bFeat !== undefined) return aFeat - bFeat;
+      if (aFeat !== undefined) return -1;
+      if (bFeat !== undefined) return 1;
+      return a.number - b.number;
+    });
+  }, [featuredProjects]);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return orderedProjects.filter((project) => {
+      const matchesFilter =
+        activeFilter === 'All'
+          ? true
+          : activeFilter === 'Featured'
+          ? project.featured
+          : project.category === activeFilter;
+
+      const matchesSearch =
+        !q ||
+        project.title.toLowerCase().includes(q) ||
+        project.category.toLowerCase().includes(q) ||
+        project.summary.toLowerCase().includes(q) ||
+        (project.platform && project.platform.toLowerCase().includes(q)) ||
+        project.technologies.some((t) => t.toLowerCase().includes(q));
+
+      return matchesFilter && matchesSearch;
+    });
+  }, [orderedProjects, activeFilter, searchQuery]);
+
+  const clearFilters = () => {
+    setActiveFilter('All');
+    setSearchQuery('');
+  };
+
+  const filterTabs: FilterTab[] = ['All', 'Featured', ...PROJECT_CATEGORIES];
 
   return (
-    <section id="projects" className="py-24 lg:py-32 w-full bg-[#060813] border-t border-[#1e293b] text-[#d4d4d4]">
+    <section id="projects" className="py-24 lg:py-32 w-full bg-[#060813] text-[#d4d4d4] min-h-screen">
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
-        
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="section-kicker">PRODUCTION REPOSITORY</span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight mb-3 uppercase tracking-tight">
-            ENGINEERED <span className="text-[#00a8ff]">SYSTEMS</span>.
-          </h2>
+
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-14">
+          <span className="section-kicker">COMPLETE PROJECT PORTFOLIO</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white leading-tight mb-4 uppercase tracking-tight">
+            ENGINEERED <span className="text-[#00a8ff]">PROJECTS</span>.
+          </h1>
           <p className="text-base sm:text-lg text-[#94a3b8] font-sans leading-relaxed">
-            Software built with purpose. From localized computer vision for agricultural cooperatives to real-time cybersecurity audio guardians and commercial agencies.
+            A complete archive of {PROJECTS.length} software, AI, automation, marketplace, hospitality, and business technology builds across Kenya and beyond.
           </p>
-          
-          {/* Filter Bar (Zero-pill segmented buttons) */}
-          <div className="flex flex-wrap justify-center gap-2 mt-10">
-            {filters.map(filter => (
+        </div>
+
+        {/* Search + Filter Controls */}
+        <div className="mb-12 space-y-6">
+          {/* Search Input */}
+          <div className="max-w-xl mx-auto relative">
+            <Search className="w-4 h-4 text-[#00a8ff] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search all ${PROJECTS.length} projects by name, category, or focus...`}
+              aria-label="Search projects"
+              className="w-full bg-[#0e1424] border border-[#1e293b] focus:border-[#00a8ff] rounded-full pl-11 pr-10 py-3.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors shadow-lg"
+            />
+            {searchQuery && (
               <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
-                  activeFilter === filter 
-                    ? 'bg-[#00a8ff] text-black shadow-md' 
-                    : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#00a8ff]'
-                }`}
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-full cursor-pointer"
               >
-                {filter}
+                <X className="w-4 h-4" />
               </button>
-            ))}
+            )}
+          </div>
+
+          {/* Category Filter Bar */}
+          <div className="flex flex-wrap justify-center gap-2">
+            {filterTabs.map((tab) => {
+              const isActive = activeFilter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveFilter(tab)}
+                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-[#00a8ff] text-black shadow-md'
+                      : 'bg-[#0e1424] text-[#94a3b8] border border-[#1e293b] hover:text-white hover:border-[#00a8ff]'
+                  }`}
+                >
+                  {tab === 'Featured' && <Star className="w-3 h-3 fill-current" />}
+                  <span>{tab}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                      isActive ? 'bg-black/15 text-black' : 'bg-[#060813] text-slate-400'
+                    }`}
+                  >
+                    {categoryCounts[tab]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Results Summary */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94a3b8] border-b border-[#1e293b] pb-3">
+            <span>
+              Showing <strong className="text-white">{filteredProjects.length}</strong> of{' '}
+              <strong className="text-white">{PROJECTS.length}</strong> projects
+              {activeFilter !== 'All' ? ` in ${activeFilter}` : ''}
+              {searchQuery ? ` matching "${searchQuery}"` : ''}
+            </span>
+            {(activeFilter !== 'All' || searchQuery) && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="text-[#00a8ff] hover:text-white font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Project Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
+        {/* Project Grid or Empty State */}
+        {filteredProjects.length > 0 ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          >
             {filteredProjects.map((project) => (
-              <motion.div
-                key={project.title}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
-                className="group flex flex-col justify-between bg-[#0e1424] p-8 transition-all duration-300 relative border border-[#1e293b] hover:border-[#00a8ff]/60 rounded-2xl shadow-xl hover:-translate-y-1.5"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-sans text-[#94a3b8] mb-4">
-                    <span className="font-medium">{project.category}</span>
-                    <span className="text-[#00a8ff] font-semibold bg-[#00a8ff]/10 border border-[#00a8ff]/20 px-2.5 py-0.5 rounded-full text-xs">{project.status}</span>
-                  </div>
-
-                  <h3 className="text-2xl font-display font-extrabold text-white uppercase tracking-tight leading-tight group-hover:text-[#00a8ff] transition-colors mb-3">
-                    {project.title}
-                  </h3>
-
-                  {/* Tech stack: clean unboxed text with subtle separators */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#00a8ff] font-medium font-sans mb-4">
-                    {project.stack.map((tech, idx) => (
-                      <span key={idx}>
-                        {tech}{idx < project.stack.length - 1 ? ' ·' : ''}
-                      </span>
-                    ))}
-                  </div>
-
-                  <p className="font-sans text-[#94a3b8] text-xs sm:text-sm leading-relaxed mb-6">
-                    {project.description}
-                  </p>
-                </div>
-                
-                <div className="pt-4 border-t border-[#1e293b] mt-auto flex flex-wrap gap-4">
-                  {project.links.map(link => (
-                    <a 
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#00a8ff] transition-colors cursor-pointer"
-                    >
-                      <span>{link.label}</span>
-                    </a>
-                  ))}
-                </div>
-              </motion.div>
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onSelect={setSelectedProject}
+              />
             ))}
-          </AnimatePresence>
-        </motion.div>
-
+          </motion.div>
+        ) : (
+          <div className="py-20 text-center bg-[#0e1424] border border-[#1e293b] rounded-3xl p-8 max-w-xl mx-auto">
+            <FolderKanban className="w-12 h-12 text-slate-500 mx-auto mb-4" />
+            <h3 className="text-xl font-display font-bold text-white uppercase mb-2">
+              No Matching Projects
+            </h3>
+            <p className="text-sm text-slate-400 font-sans mb-6">
+              No projects matched {searchQuery ? `"${searchQuery}"` : 'your current selection'} in {activeFilter}.
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="px-6 py-2.5 bg-[#00a8ff] text-black font-extrabold text-xs uppercase tracking-wider rounded-full hover:bg-white transition-colors cursor-pointer"
+            >
+              View All {PROJECTS.length} Projects
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* Reusable Detail Modal */}
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onNavigate={onNavigate}
+      />
     </section>
   );
 }

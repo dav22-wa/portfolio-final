@@ -16,6 +16,7 @@ import { WhatIDo } from './components/WhatIDo';
 import { BookSection } from './components/BookSection';
 import { BlogPost } from './components/BlogPost';
 import { Careers } from './components/Careers';
+import { Projects } from './components/Projects';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -38,7 +39,7 @@ export default function App() {
         setCurrentPage('what-i-do');
       } else if (['foundation', 'waihenya-foundation'].includes(hash)) {
         setCurrentPage('foundation');
-      } else if (['story', 'speaking', 'testimonials', 'book', 'what-i-do', 'contact', 'blog', 'careers', 'foundation'].includes(hash)) {
+      } else if (['story', 'speaking', 'testimonials', 'book', 'what-i-do', 'projects', 'contact', 'blog', 'careers', 'foundation'].includes(hash)) {
         setCurrentPage(hash);
       } else {
         setCurrentPage('home');
@@ -121,6 +122,10 @@ export default function App() {
 
         {currentPage === 'foundation' && (
           <WhatIDo onNavigate={handleNavigate} initialTab="foundation" />
+        )}
+
+        {currentPage === 'projects' && (
+          <Projects onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'careers' && (

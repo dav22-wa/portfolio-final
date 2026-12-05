@@ -28,13 +28,18 @@ import {
 import { BrandLogo } from './BrandLogo';
 import { data } from '../data';
 import { submitInquiry, downloadSpeakerMediaKit } from '../utils/inquiry';
+import { ContactPrefill } from './Contact';
+import { getFeaturedProjects, PROJECTS, ProjectItem } from '../data/projects';
+import { ProjectCard } from './ProjectCard';
+import { ProjectDetailModal } from './ProjectDetailModal';
 
 interface HomePageProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string, prefill?: ContactPrefill) => void;
   onSelectPost?: (postId: string) => void;
 }
 
 export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   // Modal states
   const [activeModal, setActiveModal] = useState<
     'ambitious-entrepreneurs' | 
@@ -617,6 +622,53 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
               <ArrowRight className="w-4 h-4" />
             </button>
 
+          </div>
+        </div>
+      </section>
+
+      {/* 7B. FEATURED PROJECTS PORTFOLIO PREVIEW */}
+      <section id="featured-projects" className="relative w-full py-20 lg:py-28 bg-[#060813] border-b border-[#1e293b]">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
+            <div className="text-left max-w-2xl">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#00a8ff] mb-2 block">
+                FEATURED BUILDS &amp; SYSTEMS
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-tight mb-3">
+                SELECTED ENGINEERING WORK
+              </h2>
+              <p className="text-slate-400 font-sans text-base sm:text-lg">
+                Priority systems across AI automation, agricultural inspection, collaboration networks, and commercial platforms.
+              </p>
+            </div>
+
+            <button
+              onClick={() => onNavigate('projects')}
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00a8ff] hover:text-white transition-colors cursor-pointer self-start md:self-end"
+            >
+              <span>View All {PROJECTS.length} Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {getFeaturedProjects().slice(0, 6).map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => onNavigate('projects')}
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0e1424] border border-[#1e293b] text-white hover:border-[#00a8ff] hover:text-[#00a8ff] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
+            >
+              <span>Explore All {PROJECTS.length} Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </section>
@@ -1404,6 +1456,12 @@ export function HomePage({ onNavigate, onSelectPost }: HomePageProps) {
           </div>
         )}
       </AnimatePresence>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onNavigate={onNavigate}
+      />
 
     </div>
   );

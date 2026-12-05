@@ -222,6 +222,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               </AnimatePresence>
             </div>
 
+            {/* Projects */}
+            <button
+              onClick={() => handleNavClick('projects')}
+              className={`text-xs font-bold uppercase tracking-wider transition-colors py-2 cursor-pointer ${
+                currentPage === 'projects' ? 'text-[#00a8ff]' : 'text-[#d4d4d4] hover:text-[#00a8ff]'
+              }`}
+            >
+              Projects
+            </button>
+
             {/* Events */}
             <button
               onClick={() => handleNavClick('speaking')}
@@ -415,6 +425,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 className="text-left text-sm font-bold uppercase tracking-wider text-[#d4d4d4] hover:text-[#00a8ff] py-2 cursor-pointer"
               >
                 What I Do
+              </button>
+
+              <button
+                onClick={() => handleNavClick('projects')}
+                className={`text-left text-sm font-bold uppercase tracking-wider py-2 cursor-pointer ${
+                  currentPage === 'projects' ? 'text-[#00a8ff]' : 'text-[#d4d4d4] hover:text-[#00a8ff]'
+                }`}
+              >
+                Projects
               </button>
 
               <button
